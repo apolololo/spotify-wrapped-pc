@@ -2,7 +2,7 @@
 
 # Yearly Rewind: Wrapped for Spotify on PC
 
-Yearly Rewind is a [Spicetify](https://spicetify.app) extension that tracks your listening and turns it into **listening stats** and an animated **Wrapped-style year in review**, any time of the year: minutes listened, top artists, top songs, top albums, genres and a shareable card.
+Yearly Rewind is a [Spicetify](https://spicetify.app) extension that tracks your music, podcasts and audiobooks and turns it into **listening stats** and an animated **Wrapped-style year in review**, any time of the year: minutes listened, top artists, top songs, top albums, genres and a shareable card.
 
 Website: [apolololo.github.io/spotify-wrapped-pc](https://apolololo.github.io/spotify-wrapped-pc/)
 
@@ -10,24 +10,61 @@ Made by [@justttapo](https://x.com/justttapo) · Not affiliated with, or endorse
 
 ![Yearly Rewind stories (fictional data)](https://raw.githubusercontent.com/apolololo/spotify-wrapped-pc/main/docs/stories.png)
 
+## Contents
+[Features](#features) · [Install, step by step](#install) · [Already installed?](#already-installed-check-update-or-repair) · [Turn off or remove](#turn-off-back-on-or-remove) · [Report a bug](#questions-bugs-and-ideas) · [Update](#update) · [Your data](#your-data) · [Privacy](#privacy-and-safety)
+
 ## Features
-- Listening time, top artists, songs and albums
-- Animated stories: top artists, top songs, albums, genres, listening calendar, habits, time machine and a full summary
-- A share card that sums up your year (PNG)
-- Continuous automatic backup, restore and merge (subfolders are searched for you)
-- No spoilers: in the My year menu, numbers and top lists stay blurred until you click and confirm, and are hidden again every time you close the menu
-- Update notifications
-- English and French
+- **Music, podcasts and audiobooks** are detected. Music drives the top artists, songs, albums and listening age. Podcasts and audiobooks are counted separately, with their own stories and a split of your listening time. Audiobook detection relies on what Spotify reports to the app, so an audiobook may sometimes be counted as a podcast.
+- **A real calendar year**: each year starts on January 1 at 00:00 (your local time). The current year is shown as in progress and you can watch your Rewind whenever you like. On January 1 of the next year, a notification announces the final Rewind while the new year starts counting.
+- Animated stories: top artists, top songs, albums, genres, listening calendar, habits, time machine and a full summary, with calm backgrounds so the numbers stay the main thing.
+- A share card that sums up your year (PNG).
+- Continuous automatic backup, restore and merge (subfolders are searched for you).
+- No spoilers: in the My year menu, numbers and top lists stay blurred until you click and confirm, and are hidden again every time you close the menu.
+- A bug button in the menu to report a problem or suggest an idea in one click.
+- Update notifications, English and French.
 
 <img src="https://raw.githubusercontent.com/apolololo/spotify-wrapped-pc/main/docs/share-card.png" alt="Share card" width="320">
 
 ## Install
+There are three steps. Each one tells you how to check if it is already done.
 
-### Marketplace (recommended)
-Open the Spicetify Marketplace, search **Yearly Rewind** (or **wrapped**) and click **Install**.
+**Step 0: open a terminal** (for the commands below). Every command in this README goes in a terminal.
+- Windows: press the Windows key, type `PowerShell`, press Enter. Paste with Ctrl+V (or right-click), then Enter.
+- macOS: press Cmd+Space, type `Terminal`, press Enter. Paste with Cmd+V, then Enter.
+- Linux: press Ctrl+Alt+T. Paste with Ctrl+Shift+V, then Enter.
 
-### Without the Marketplace (one command)
-Spicetify must already be installed. The command downloads `yearly-rewind.js` from this repository, puts it in the right folder, enables it and applies the change.
+**Step 1: Spicetify.** Yearly Rewind is an extension for [Spicetify](https://spicetify.app). Spotify must be the desktop version downloaded from spotify.com (on Windows not the Microsoft Store version, on Linux not the Snap version; Flatpak needs extra permissions, see the [Spicetify guide](https://spicetify.app/docs/getting-started)).
+
+Check if you already have it:
+```
+spicetify -v
+```
+If a version number appears, go to step 2. If the command is not found, install Spicetify, then close and reopen the terminal.
+
+Windows (PowerShell):
+```powershell
+iwr -useb https://raw.githubusercontent.com/spicetify/cli/main/install.ps1 | iex
+```
+Linux and macOS:
+```bash
+curl -fsSL https://raw.githubusercontent.com/spicetify/cli/main/install.sh | sh
+```
+These are the official Spicetify commands. Answer Yes if it offers to install the Marketplace.
+
+**Step 2: add Yearly Rewind.** Pick one way.
+
+*A. Marketplace (easiest).* In Spotify, open the **Marketplace** (shopping bag icon on the left), open **Extensions**, search **Yearly Rewind** (or **wrapped**) and click **Install**. If you do not see the Marketplace, install it, then reopen Spotify:
+
+Windows:
+```powershell
+iwr -useb https://raw.githubusercontent.com/spicetify/marketplace/main/resources/install.ps1 | iex
+```
+Linux and macOS:
+```bash
+curl -fsSL https://raw.githubusercontent.com/spicetify/marketplace/main/resources/install.sh | sh
+```
+
+*B. One command (without the Marketplace).* It downloads `yearly-rewind.js` from this repository, puts it in the right folder, enables it and applies the change. Spotify restarts by itself at the end.
 
 Windows (PowerShell):
 ```powershell
@@ -37,12 +74,33 @@ Linux and macOS (terminal):
 ```bash
 curl -fsSL https://raw.githubusercontent.com/apolololo/spotify-wrapped-pc/main/tools/install.sh | bash
 ```
-You can read both scripts in [`tools`](tools). Restart Spotify afterwards if it was open.
+You can read both scripts in [`tools`](tools).
 
-### From a release file
-Download `yearly-rewind.js` from the [latest release](https://github.com/apolololo/spotify-wrapped-pc/releases/latest), then:
-1. Put it in the Spicetify `Extensions` folder (run `spicetify path userdata` to find it, then open its `Extensions` folder).
-2. Run `spicetify config extensions yearly-rewind.js` then `spicetify apply`.
+*C. From a file.* Download `yearly-rewind.js` from the [latest release](https://github.com/apolololo/spotify-wrapped-pc/releases/latest). Run `spicetify path userdata` and put the file in the `Extensions` folder inside it. Then run these two commands, one after the other:
+```
+spicetify config extensions yearly-rewind.js
+spicetify apply
+```
+
+**Step 3: first launch.** After Spotify reloads, a round **Yearly Rewind** button appears in the top bar. Click it, choose your language, then (recommended) a backup folder. Counting starts right away.
+
+### Already installed? Check, update or repair
+Is the extension file there?
+
+Windows:
+```powershell
+Test-Path "$(spicetify path userdata)\Extensions\yearly-rewind.js"
+```
+Linux and macOS:
+```bash
+test -f "$(spicetify path userdata)/Extensions/yearly-rewind.js" && echo "Installed" || echo "Not installed"
+```
+- `True` or `Installed`: the file is there. If the top bar button is missing, run `spicetify config extensions`: the list must contain `yearly-rewind.js` without a dash at the end, then run `spicetify apply`.
+- `False` or `Not installed`: go back to step 2.
+- Installed with the Marketplace: open the Marketplace, **Installed** tab.
+- **Update:** you do nothing, a popup shows what is new and nothing is installed until you click **Update**. To force a reinstall, run the one-command install again.
+- **Installed both ways by mistake?** Remove the manual file (next section) and keep the Marketplace one, otherwise your listens are counted twice.
+- **Spotify updated and the button disappeared?** Run `spicetify backup apply`, then reopen Spotify. If it fails, run `spicetify update` then `spicetify restore backup apply`.
 
 ### Turn off, back on, or remove
 Open **Settings → Manual install and uninstall** (at the bottom) in the app. It detects how Yearly Rewind was installed (manual copy, Marketplace, or both) and shows copy-paste commands for your system (PowerShell on Windows, terminal on Linux and macOS).
@@ -68,7 +126,7 @@ spicetify apply
 On Linux and macOS, use `&&` between commands and `rm -f "$(spicetify path userdata)/Extensions/yearly-rewind.js"` instead of `Remove-Item`. The `-` at the end of the first command is intentional. A Marketplace install is removed from the Marketplace itself (Installed tab). Your listening data is not stored in this file.
 
 ## Questions, bugs and ideas
-The **bug button** at the top right of the menu (and **Report a bug** and **Suggest an idea** in **Settings**) open a small form. It reads your Spotify, Spicetify and system versions for you. If a version cannot be read, type it or tick **I don't know the version**. You pick your system in a scrolling list, including many Linux distributions, then builds a tidy message with your text at the top and the details below. You can open it on GitHub, already filled in, or copy it. A free GitHub account is needed to post; you can paste a screenshot with Ctrl+V on the GitHub page. No account? Copy the message and send it to [@justttapo](https://x.com/justttapo).
+The **bug button** at the top right of the menu (and **Report a bug** and **Suggest an idea** in **Settings**) open a small form. It reads your Spotify, Spicetify and system versions for you and locks what it detected. Your system and the install type are drop-down menus with the detected value selected by default, including many Linux distributions. If a version cannot be read, you can type it if you know it, or leave it empty, then builds a tidy message with your text at the top and the details below. You can open it on GitHub, already filled in, or copy it. A free GitHub account is needed to post; you can paste a screenshot with Ctrl+V on the GitHub page. No account? Copy the message and send it to [@justttapo](https://x.com/justttapo).
 
 <img src="https://raw.githubusercontent.com/apolololo/spotify-wrapped-pc/main/docs/report-bug.png" alt="Report a bug form" width="420">
 
@@ -149,6 +207,9 @@ Only listening on this computer is tracked. To add the past, [request your data]
 
 ### After reinstalling Spotify or Spicetify
 Turn on the backup again and select the same folder: your history is restored. Nothing is tracked while Spicetify is disabled; `spicetify backup apply` usually brings it back after a Spotify update.
+
+## Mobile
+There is no mobile version: Spicetify only exists for Spotify on Windows, macOS and Linux computers.
 
 ## Privacy
 - Your history stays on your computer (inside Spotify and in your backup folder).

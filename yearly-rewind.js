@@ -1,6 +1,6 @@
 // NAME: Yearly Rewind - Wrapped for PC
 // DESCRIPTION: Listening stats and an animated year-in-review for Spotify. Not affiliated with Spotify.
-// VERSION: 1.0.3
+// VERSION: 1.1.0
 // AUTHOR: justttapo (https://x.com/justttapo)
 // SOURCE: https://github.com/apolololo/spotify-wrapped-pc
 // Copyright (c) 2026 justttapo (apolololo). All rights reserved. See LICENSE.
@@ -21,12 +21,12 @@
 	const AUTHOR_URL = "https://x.com/justttapo";
 	const REPO_URL = "https://github.com/apolololo/spotify-wrapped-pc";
 	const RAW_URL = "https://raw.githubusercontent.com/apolololo/spotify-wrapped-pc/main/";
-	const VERSION = "1.0.3";
+	const VERSION = "1.1.0";
 	const RELEASE = {
 		version: VERSION,
 		changelog: {
-			en: ["Bug button at the top right of the menu to report a problem in one click", "Report form is smoother: choosing an option no longer reloads the window", "You can tick I don't know the version if Spotify or Spicetify versions are not detected", "Removed the Spotify installer question, which was not needed"],
-			fr: ["Bouton bug en haut à droite du menu pour signaler un problème en un clic", "Formulaire de signalement plus fluide : choisir une option ne recharge plus la fenêtre", "Tu peux cocher Je ne connais pas la version si Spotify ou Spicetify ne sont pas détectés", "Question sur l'installateur de Spotify retirée, elle ne servait à rien"],
+			en: ["Podcasts and audiobooks are now detected and counted separately. Your music stats stay music only, and new stories appear when you listen to podcasts or audiobooks", "Your current year is clearly marked in progress. The final Rewind is announced on January 1 of the next year, and you can watch it whenever you want", "Stories: calmer, more neutral backgrounds so your numbers and names stand out", "Report form: drop-down menus with the detected value selected, locked detected versions, clearer buttons", "Smoother app: lighter menus, cards and dialogs", "Settings: every command says where to paste it and what happens next"],
+			fr: ["Les podcasts et les livres audio sont maintenant détectés et comptés à part. Tes stats musique restent uniquement de la musique, et de nouvelles stories apparaissent si tu écoutes des podcasts ou des livres audio", "Ton année en cours est clairement indiquée comme en cours. Le Rewind final est annoncé le 1er janvier de l'année suivante, et tu peux le voir quand tu veux", "Stories : fonds plus calmes et plus neutres pour que tes chiffres et tes noms ressortent", "Formulaire de signalement : menus déroulants avec la valeur détectée sélectionnée, versions détectées verrouillées, boutons mieux rangés", "App plus fluide : menus, cartes et fenêtres allégés", "Réglages : chaque commande indique où la coller et ce qui se passe ensuite"],
 		},
 		fixes: { en: [], fr: [] },
 	};
@@ -157,19 +157,40 @@
 		return v.startsWith("https://") ? v : "";
 	}
 
+	const isMusic = (p) => !p.kind || p.kind === "music";
+	function mediaKind(item, m) {
+		if (/^spotify:track:|^spotify:local:/.test(item.uri)) return "music";
+		if (!/^spotify:(episode|chapter):/.test(item.uri)) return "";
+		const hint = JSON.stringify([item.type, item.mediaType, item.show?.type, item.show?.mediaType, Object.keys(m), m["media.type"], m.show_media_type]);
+		return item.uri.startsWith("spotify:chapter:") || /audiobook|chapter/i.test(hint) ? "audiobook" : "podcast";
+	}
 	function currentTrack() {
 		const item = S.Player.data?.item || S.Player.data?.track;
-		if (!item?.uri || !/^spotify:(track|local):/.test(item.uri)) return null;
+		if (!item?.uri || !/^spotify:(track|local|episode|chapter):/.test(item.uri)) return null;
 		const m = item.metadata || {};
 		if (m.is_advertisement === "true") return null;
+		const kind = mediaKind(item, m);
+		if (kind === "music") {
+			return {
+				uri: item.uri,
+				title: item.name || m.title || "?",
+				artist: item.artists?.[0]?.name || m.artist_name || "?",
+				artistUri: item.artists?.[0]?.uri || m.artist_uri || "",
+				album: item.album?.name || m.album_title || "",
+				albumUri: item.album?.uri || m.album_uri || "",
+				img: imageUrl(m.image_xlarge_url || m.image_url || item.album?.images?.[0]?.url || item.images?.[0]?.url),
+				dur: Number(item.duration?.milliseconds ?? m.duration ?? 0),
+			};
+		}
 		return {
+			kind,
 			uri: item.uri,
 			title: item.name || m.title || "?",
-			artist: item.artists?.[0]?.name || m.artist_name || "?",
-			artistUri: item.artists?.[0]?.uri || m.artist_uri || "",
-			album: item.album?.name || m.album_title || "",
-			albumUri: item.album?.uri || m.album_uri || "",
-			img: imageUrl(m.image_xlarge_url || m.image_url || item.album?.images?.[0]?.url || item.images?.[0]?.url),
+			artist: item.show?.name || m.show_title || m.album_title || m.artist_name || m.publisher || "?",
+			artistUri: item.show?.uri || m.show_uri || m.album_uri || "",
+			album: "",
+			albumUri: "",
+			img: imageUrl(m.image_xlarge_url || m.image_url || item.show?.images?.[0]?.url || item.images?.[0]?.url),
 			dur: Number(item.duration?.milliseconds ?? m.duration ?? 0),
 		};
 	}
@@ -316,7 +337,16 @@
 		for (const r of rows) {
 			if (!r || typeof r !== "object") continue;
 			let p = null;
-			if ("ms_played" in r) {
+			if ("ms_played" in r && !r.master_metadata_track_name && (r.episode_name || r.audiobook_title)) {
+				const book = !!r.audiobook_title;
+				p = {
+					kind: book ? "audiobook" : "podcast",
+					ts: Date.parse(r.ts), ms: Number(r.ms_played),
+					uri: (book ? r.audiobook_chapter_uri || r.audiobook_uri : r.spotify_episode_uri) || "",
+					title: (book ? r.audiobook_chapter_title : r.episode_name) || "?",
+					artist: (book ? r.audiobook_title : r.episode_show_name) || "?", album: "",
+				};
+			} else if ("ms_played" in r) {
 				if (!r.master_metadata_track_name) continue;
 				p = {
 					ts: Date.parse(r.ts), ms: Number(r.ms_played),
@@ -616,7 +646,32 @@
 
 	const dayKey = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 
-	function compute(plays, year) {
+	function mediaStats(all, year) {
+		const out = { music: { ms: 0 }, podcast: { ms: 0, shows: [], episodes: 0 }, audiobook: { ms: 0, shows: [], episodes: 0 } };
+		const groups = { podcast: new Map(), audiobook: new Map() };
+		for (const p of all) {
+			if (new Date(p.ts).getFullYear() !== year) continue;
+			const kind = isMusic(p) ? "music" : p.kind;
+			if (!out[kind]) continue;
+			out[kind].ms += p.ms;
+			if (kind === "music") continue;
+			const key = norm(p.artist);
+			let e = groups[kind].get(key);
+			if (!e) groups[kind].set(key, (e = { name: p.artist, ms: 0, ids: new Set(), img: "" }));
+			e.ms += p.ms;
+			e.ids.add(p.uri);
+			e.img ||= p.img;
+		}
+		for (const kind of ["podcast", "audiobook"]) {
+			out[kind].shows = [...groups[kind].values()].map((e) => ({ name: e.name, ms: e.ms, episodes: e.ids.size, img: e.img })).sort((a, b) => b.ms - a.ms);
+			out[kind].episodes = out[kind].shows.reduce((a, e) => a + e.episodes, 0);
+		}
+		return out;
+	}
+
+	function compute(all, year) {
+		const media = mediaStats(all, year);
+		const plays = all.filter(isMusic);
 		const list = plays.filter((p) => new Date(p.ts).getFullYear() === year).sort((a, b) => a.ts - b.ts);
 		const artists = new Map(), tracks = new Map(), albums = new Map(), days = new Map();
 		const months = Array(12).fill(0), hours = Array(24).fill(0), weekdays = Array(7).fill(0);
@@ -677,7 +732,7 @@
 			? { totalMs: earlier.reduce((a, p) => a + p.ms, 0), artistCount: earlierArtists.size }
 			: null;
 		return {
-			previous, albumCount: listened(albums).length,
+			media, previous, albumCount: listened(albums).length,
 			year, totalMs, count, months, hours, weekdays, days, repeat, streak,
 			artistTopTrack: best ? ranked.find((x) => norm(x.artist) === norm(best.name)) : null,
 			activeDays: days.size,
@@ -1469,6 +1524,33 @@ a.yr-primary,a.yr-primary:hover{color:#04210f}
 .yr-cardwrap .yr-sumcard.c3{height:min(112cqw,58cqh)}
 .yr-install{display:inline-block;margin:8px 0 4px;padding:6px 12px;border-radius:999px;background:rgba(46,230,255,.16);border:1px solid rgba(46,230,255,.5);font-weight:700;font-size:13px}
 .yr-install.warn{background:rgba(255,94,122,.18);border-color:rgba(255,94,122,.7)}
+.yr-ractions{display:flex;flex-direction:column;gap:12px;width:100%;margin-top:4px}
+.yr-rmain{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.yr-rmain .yr-btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;width:100%;text-align:center;box-sizing:border-box}
+.yr-rsub{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:10px;border-top:1px solid rgba(255,255,255,.1)}
+.yr-rhelp{font-size:12px;opacity:.85;text-align:left}
+.yr-overlay{backdrop-filter:none!important;background:rgba(5,4,12,.8)}
+.yr-confirm{backdrop-filter:none!important;background:rgba(8,6,14,.82)}
+.yr-card,.yr-box,.yr-stat,.yr-mini,.yr-btn,.yr-chip{backdrop-filter:none!important}
+.yr-sec::after{opacity:.12}
+.yr-rib{opacity:.68;filter:blur(5cqw) saturate(.62)}
+.yr-tear{opacity:.18;filter:none}
+.yr-glow{opacity:.24}
+.yr-glow.g2{opacity:.26}
+.yr-scene::after{background:linear-gradient(180deg,rgba(6,4,12,.52),rgba(6,4,12,.4) 45%,rgba(6,4,12,.64))}
+.yr-bg{filter:blur(11cqw) brightness(.28) saturate(.75)}
+.yr-deco{opacity:.5}
+.yr-rselect{appearance:auto;cursor:pointer}
+.yr-rselect option{background:#14101f;color:#fff}
+.yr-rbox>label em{font-style:normal;font-weight:500;opacity:.65}
+.yr-rfield:disabled{opacity:.7;cursor:not-allowed}
+.yr-mxlist{display:flex;flex-direction:column;gap:2.4cqh;width:100%;max-width:80cqw}
+.yr-mxrow{display:grid;grid-template-columns:1fr;gap:.8cqh;text-align:left}
+.yr-mxrow b{font:800 4.2cqw var(--disp);text-transform:capitalize}
+.yr-mxtrack{height:2.4cqw;border-radius:99px;background:rgba(255,255,255,.14);overflow:hidden}
+.yr-mxtrack i{display:block;height:100%;border-radius:99px;background:var(--ink)}
+.yr-mxrow span{font:600 3.4cqw var(--disp);opacity:.85}
+.yr-yearnote{font-size:12px;margin:-2px 0 10px}
 @media (prefers-reduced-motion:reduce){.yr-sec.on .yr-rib{animation:none}}
 @media (prefers-reduced-motion:reduce){.yr-in,.yr-pop,.yr-col i,.yr-blob,.yr-fill{animation:none}}
 `;
@@ -1914,6 +1996,30 @@ a.yr-primary,a.yr-primary:hover{color:#04210f}
 				note(t("de temps d'écoute", "listening time"), 3),
 				div("yr-pair", rise(stat(`${minutes(s.previous.totalMs)} min`, String(s.year - 1)), 4), rise(stat(`${minutes(s.totalMs)} min`, String(s.year)), 5)),
 				finish(t(`Selon les données enregistrées pour ${s.year - 1}.`, `Based on the data recorded for ${s.year - 1}.`), 6)] });
+		}
+
+		const spoken = s.media.podcast.ms + s.media.audiobook.ms;
+		const MEDIA_MIN = 10 * 60000;
+		if (spoken >= MEDIA_MIN) {
+			const parts = [["music", t("musique", "music"), s.media.music.ms], ["podcast", "podcasts", s.media.podcast.ms], ["audiobook", t("livres audio", "audiobooks"), s.media.audiobook.ms]].filter((x) => x[2] > 0);
+			const all = parts.reduce((a, x) => a + x[2], 0);
+			add({ kind: "rings", theme: themeOf(null, 3), nodes: [
+				kick(t("Musique, podcasts et livres audio", "Music, podcasts and audiobooks")),
+				head(t("Ton année ne s'écoute pas qu'en musique", "Your year was not only music"), 1, 8),
+				div("yr-mxlist", parts.map(([key, name, ms], i) => rise(div("yr-mxrow", el("b", {}, name), div("yr-mxtrack", el("i", { style: `width:${Math.max(4, Math.round((ms / all) * 100))}%` })), el("span", {}, `${minutes(ms)} min · ${Math.round((ms / all) * 100)} %`)), i + 2))),
+				finish(t("Seule la musique compte dans le reste de ton Rewind.", "Only music counts in the rest of your Rewind."), 6)] });
+		}
+		for (const [key, label, many] of [["podcast", t("Tes podcasts", "Your podcasts"), t("podcasts", "podcasts")], ["audiobook", t("Tes livres audio", "Your audiobooks"), t("livres audio", "audiobooks")]]) {
+			const data = s.media[key];
+			if (data.ms < MEDIA_MIN || !data.shows.length) continue;
+			const top = data.shows[0];
+			add({ kind: "paper", light: true, theme: key === "podcast" ? ["#efe4cf", "#e0cfae", "#2b59c3"] : ["#f1e7d3", "#e3d3b3", "#d94f2b"], nodes: [
+				kick(label),
+				rise(picture(top.img, "yr-bigcover"), 1, "pop"),
+				fit(rise(div("yr-hd yr-left", el("span", {}, top.name)), 2), top.name, 8.5, 5),
+				note(t(`${minutes(top.ms)} minutes sur ${many === "podcasts" ? "ton podcast" : "ton livre"} n°1`, `${minutes(top.ms)} minutes on your #1 ${key === "podcast" ? "podcast" : "audiobook"}`), 3),
+				data.shows.length > 1 ? div("yr-simple", data.shows.slice(0, 4).map((x, i) => rise(div("yr-ln", el("i", {}, String(i + 1)), el("b", {}, x.name), el("span", {}, `${minutes(x.ms)} min`)), i + 4))) : null,
+				finish(t(`${minutes(data.ms)} minutes au total`, `${minutes(data.ms)} minutes in total`), 8)] });
 		}
 
 		add(finalSection(s, genres, api, themeOf, age, archeName, placeName));
@@ -3482,6 +3588,7 @@ a.yr-primary,a.yr-primary:hover{color:#04210f}
 				div("yr-row yr-toolbar", select,
 					button(t("▶ Voir mon Rewind", "▶ Play my Rewind"), () => launch(year), true), backupChip),
 				statusLine,
+				div("yr-muted yr-yearnote", year === now ? t(`${year} est en cours : tu peux déjà voir ton Rewind quand tu veux. La version finale sera prête le 1er janvier ${year + 1}.`, `${year} is in progress: you can already watch your Rewind whenever you like. The final version will be ready on January 1, ${year + 1}.`) : year < now ? t(`${year} est terminée : ton Rewind est complet.`, `${year} is over: your Rewind is complete.`) : ""),
 				div("yr-cards",
 					card("minutes", t("minutes écoutées", "minutes listened"), () => minutes(figures().totalMs)),
 					card("artists", t("artistes", "artists"), () => num(figures().artistCount)),
@@ -3529,19 +3636,22 @@ a.yr-primary,a.yr-primary:hover{color:#04210f}
 			const freq = [["always", t("À chaque fois", "Every time")], ["sometimes", t("Parfois", "Sometimes")], ["once", t("Une seule fois", "Only once")]];
 			const installs = [["market", "Marketplace"], ["manual", t("Manuelle", "Manual")], ["unknown", t("Je ne sais pas", "Not sure")]];
 			const { manual, market } = installInfo();
-			const s = {
-				title: "", msg: "", where: "", freq: "",
+			const found = {
 				os: OS === "win" ? "win" : OS === "mac" ? "mac" : "linux",
 				install: market ? "market" : manual ? "manual" : "unknown",
 				spotify: String(window.Spicetify?.Platform?.version || "").trim(),
 				spicetify: String(window.Spicetify?.Config?.version || "").trim(),
-				noSpotify: false, noSpicetify: false,
 			};
+			const s = { title: "", msg: "", where: "", freq: "", os: "auto", install: "auto", spotify: found.spotify, spicetify: found.spicetify };
 			const labelOf = (list, v) => Object.fromEntries(list)[v] || "";
 			const clean = (x) => String(x || "").replace(/\r/g, "").trim();
-			const ver = (v, no) => no ? "unknown (user does not know)" : clean(v) || "unknown";
+			const osValue = () => (s.os === "auto" ? found.os : s.os);
+			const installValue = () => (s.install === "auto" ? found.install : s.install);
 			const message = () => {
-				const rows = [["Extension", VERSION], ["Spotify", ver(s.spotify, s.noSpotify)], ["Spicetify", ver(s.spicetify, s.noSpicetify)], ["System", labelOf(osList, s.os)], ["Install", { market: "Marketplace", manual: "Manual", unknown: "Not sure" }[s.install]], ["Language", lang === "fr" ? "Français" : "English"]];
+				const rows = [["Extension", VERSION]];
+				if (clean(s.spotify)) rows.push(["Spotify", clean(s.spotify)]);
+				if (clean(s.spicetify)) rows.push(["Spicetify", clean(s.spicetify)]);
+				rows.push(["System", labelOf(osList, osValue())], ["Install", { market: "Marketplace", manual: "Manual", unknown: "Not sure" }[installValue()]], ["Language", lang === "fr" ? "Français" : "English"]);
 				if (bug && s.where) rows.push(["Where", labelOf(where, s.where)]);
 				if (bug && s.freq) rows.push(["Happens", labelOf(freq, s.freq)]);
 				return [bug ? "## What happened" : "## Idea", clean(s.msg) || "_(no message)_", "", "## Details", "| | |", "|---|---|", ...rows.map(([k, v]) => `| ${k} | ${v} |`), "", "_Sent from Yearly Rewind_"].join("\n");
@@ -3564,27 +3674,30 @@ a.yr-primary,a.yr-primary:hover{color:#04210f}
 				preview.value = message();
 				send.href = issue().url;
 			};
-			const pills = (list, key, optional) => {
-				const row = div("yr-rpills");
-				const buttons = list.map(([v, text]) => el("button", { type: "button", class: "yr-rpill", onclick: () => { s[key] = optional && s[key] === v ? "" : v; row.update(); sync(); } }, text));
-				row.update = () => buttons.forEach((x, i) => { const on = s[key] === list[i][0]; x.classList.toggle("on", on); x.setAttribute("aria-pressed", String(on)); });
-				row.append(...buttons);
-				row.update();
-				return row;
+			const pick = (key, options, first) => {
+				const node = el("select", { class: "yr-rfield yr-rselect", onchange: (e) => { s[key] = e.target.value; sync(); } },
+					el("option", { value: first[0] }, first[1]), ...options.map(([v, text]) => el("option", { value: v }, text)));
+				node.value = s[key];
+				return node;
 			};
 			const text = (key, max, ph) => el("input", { type: "text", class: "yr-rfield", maxlength: max, placeholder: ph, oninput: (e) => { s[key] = e.target.value; sync(); } });
-			const versionField = (label, key, flag, ph) => {
+			const versionField = (label, key, ph) => {
 				const input = text(key, 40, ph);
+				const locked = !!found[key];
 				input.value = s[key];
-				const box = el("input", { type: "checkbox", onchange: (e) => { s[flag] = e.target.checked; input.disabled = s[flag]; sync(); } });
-				return div("yr-rbox", el("label", {}, label), input, el("label", { class: "yr-rcheck" }, box, t("Je ne connais pas la version", "I don't know the version")));
+				input.disabled = locked;
+				return div("yr-rbox", el("label", {}, label, locked ? el("em", {}, t(" · détectée", " · detected")) : el("em", {}, t(" · optionnel", " · optional"))), input);
 			};
 			const area = el("textarea", { class: "yr-rfield yr-rarea", maxlength: LIMIT.msg, rows: 5, placeholder: bug ? t("Ce que tu as fait, ce que tu as vu, ce que tu attendais.", "What you did, what you saw, what you expected.") : t("Ce que tu aimerais voir, et pourquoi.", "What you would like to see, and why."), oninput: (e) => { s.msg = e.target.value; sync(); } });
-			const osRow = pills(osList, "os");
+			const osSelect = pick("os", osList, ["auto", t("Détecté : ", "Detected: ") + labelOf(osList, found.os)]);
+			const installSelect = pick("install", installs, ["auto", t("Détecté : ", "Detected: ") + labelOf(installs, found.install)]);
 			const titleInput = text("title", LIMIT.title, bug ? t("Ex : les stories ne se lancent pas", "E.g. stories do not start") : t("Ex : une story sur mes artistes du soir", "E.g. a story about my evening artists"));
 			try {
 				navigator.userAgentData?.getHighEntropyValues(["platformVersion"]).then((h) => {
-					if (OS === "win" && s.os === "win") { s.os = parseInt(h.platformVersion, 10) >= 13 ? "win11" : "win10"; osRow.update(); sync(); }
+					if (OS !== "win") return;
+					found.os = parseInt(h.platformVersion, 10) >= 13 ? "win11" : "win10";
+					osSelect.firstChild.textContent = t("Détecté : ", "Detected: ") + labelOf(osList, found.os);
+					sync();
 				}).catch(() => {});
 			} catch {}
 			const box = div("yr-dialog yr-rform",
@@ -3592,15 +3705,15 @@ a.yr-primary,a.yr-primary:hover{color:#04210f}
 				div("yr-muted", bug ? t("Remplis, puis ouvre GitHub : tout est déjà rangé pour toi.", "Fill it in, then open GitHub: everything is already organised for you.") : t("Décris ton idée, le reste est préparé pour toi.", "Describe your idea, the rest is prepared for you.")),
 				div("yr-rbox", el("label", {}, t("Titre court", "Short title")), titleInput),
 				div("yr-rbox", el("label", {}, t("Ton message", "Your message")), area, counter),
-				bug ? div("yr-rbox", el("label", {}, t("Où ça arrive ?", "Where does it happen?")), pills(where, "where", true)) : null,
-				bug ? div("yr-rbox", el("label", {}, t("Fréquence", "How often")), pills(freq, "freq", true)) : null,
-				div("yr-rbox", el("label", {}, t("Ton système (fais défiler)", "Your system (scroll)")), osRow),
-				div("yr-rbox", el("label", {}, t("Installation de l'extension", "Extension install")), pills(installs, "install")),
-				div("yr-rtwin", versionField("Spotify", "spotify", "noSpotify", t("Ex : 1.2.60", "E.g. 1.2.60")), versionField("Spicetify", "spicetify", "noSpicetify", t("Ex : 2.40.0", "E.g. 2.40.0"))),
-				div("yr-muted yr-rnote", t(`Extension ${VERSION} et versions remplies automatiquement quand c'est possible. Sinon, tape-les ou coche « Je ne connais pas la version ».`, `Extension ${VERSION} and versions are filled in automatically when possible. Otherwise type them or tick “I don't know the version”.`)),
+				bug ? div("yr-rtwin", div("yr-rbox", el("label", {}, t("Où ça arrive ?", "Where does it happen?")), pick("where", where, ["", t("Non précisé", "Not specified")])), div("yr-rbox", el("label", {}, t("Fréquence", "How often")), pick("freq", freq, ["", t("Non précisée", "Not specified")]))) : null,
+				div("yr-rtwin", div("yr-rbox", el("label", {}, t("Ton système", "Your system")), osSelect), div("yr-rbox", el("label", {}, t("Installation de l'extension", "Extension install")), installSelect)),
+				div("yr-rtwin", versionField("Spotify", "spotify", t("Ex : 1.2.60", "E.g. 1.2.60")), versionField("Spicetify", "spicetify", t("Ex : 2.40.0", "E.g. 2.40.0"))),
+				div("yr-muted yr-rnote", t(`Extension ${VERSION}. Les infos détectées sont verrouillées. Si une version n'a pas pu être lue, tu peux la saisir si tu la connais, sinon laisse vide.`, `Extension ${VERSION}. Detected info is locked. If a version could not be read, type it if you know it, otherwise leave it empty.`)),
 				el("details", { class: "yr-rprev" }, el("summary", {}, t("Voir le message qui sera envoyé", "See the message that will be sent")), preview),
-				div("yr-muted yr-rnote", t("Il faut un compte GitHub gratuit. Dans la page GitHub, tu peux coller une capture avec Ctrl+V. Pas de compte ? Copie le message et envoie-le moi sur X.", "A free GitHub account is needed. On the GitHub page you can paste a screenshot with Ctrl+V. No account? Copy the message and send it to me on X.")),
-				div("yr-actions", send, dialogButton(t("Copier le message", "Copy the message"), () => { if (!clean(s.msg)) return notify(t("Écris d'abord ton message.", "Write your message first."), true); copyText(message(), t("Message copié ✔", "Message copied ✔")); }), link(t("Me joindre sur X", "Reach me on X"), AUTHOR_URL), dialogButton(t("Fermer", "Close"), () => layer.remove())));
+				div("yr-muted yr-rnote", t("Un compte GitHub gratuit est nécessaire. Sur la page GitHub, colle une capture d'écran avec Ctrl+V.", "A free GitHub account is needed. On the GitHub page, paste a screenshot with Ctrl+V.")),
+				div("yr-ractions",
+					div("yr-rmain", send, dialogButton(t("Copier le message", "Copy the message"), () => { if (!clean(s.msg)) return notify(t("Écris d'abord ton message.", "Write your message first."), true); copyText(message(), t("Message copié ✔", "Message copied ✔")); })),
+					div("yr-rsub", div("yr-rhelp", t("Pas de compte GitHub ? ", "No GitHub account? "), link(t("Écris-moi sur X", "Message me on X"), AUTHOR_URL)), dialogButton(t("Fermer", "Close"), () => layer.remove()))));
 			layer.append(box);
 			sync();
 			panel.closest(".yr-overlay").append(layer);
@@ -3626,17 +3739,23 @@ a.yr-primary,a.yr-primary:hover{color:#04210f}
 					: manual ? t("Installation détectée : copie manuelle (dossier Extensions)", "Install detected: manual copy (Extensions folder)")
 						: t("Installation : non détectée", "Install: not detected");
 			const manualHelp = !market || manual;
+			const terminal = OS === "win" ? t("Ouvrir PowerShell : appuie sur la touche Windows, tape PowerShell, puis Entrée. Colle la commande avec Ctrl+V (ou clic droit), puis appuie sur Entrée.", "Open PowerShell: press the Windows key, type PowerShell, then Enter. Paste the command with Ctrl+V (or right-click), then press Enter.")
+				: OS === "mac" ? t("Ouvrir Terminal : appuie sur Cmd+Espace, tape Terminal, puis Entrée. Colle la commande avec Cmd+V, puis appuie sur Entrée.", "Open Terminal: press Cmd+Space, type Terminal, then Enter. Paste the command with Cmd+V, then press Enter.")
+					: t("Ouvrir un terminal : souvent Ctrl+Alt+T. Colle la commande avec Ctrl+Maj+V, puis appuie sur Entrée.", "Open a terminal: often Ctrl+Alt+T. Paste the command with Ctrl+Shift+V, then press Enter.");
+			const after = t("Spotify se ferme puis se rouvre tout seul à la fin d'une commande. C'est normal.", "Spotify closes and reopens by itself at the end of a command. This is normal.");
 			const box = el("details", { class: "yr-box yr-adv" },
 				el("summary", {}, t("Installation manuelle et désinstallation", "Manual install and uninstall")),
 				div("yr-install" + (both ? " warn" : ""), status),
 				both ? div("yr-muted", t("Les deux versions sont installées : une seule tourne, l'autre est ignorée. Garde le Marketplace et supprime la copie locale avec la commande ci-dessous, puis redémarre Spotify.", "Both versions are installed: only one runs, the other is ignored. Keep Marketplace and delete the local copy with the command below, then restart Spotify.")) : null,
 				both ? command(t("Supprimer la copie locale", "Delete the local copy"), wipe) : null,
 				market ? div("yr-muted", t("Installée depuis le Marketplace : rien à faire ici. Pour la désinstaller, ouvre le Marketplace, onglet Extensions installées, puis la corbeille sur Yearly Rewind.", "Installed from Marketplace: nothing to do here. To uninstall, open Marketplace, Installed extensions, then the bin on Yearly Rewind.")) : null,
-				!manual && !both ? command(t("Installer sans le Marketplace (une commande)", "Install without Marketplace (one command)"), OS === "win" ? "irm https://raw.githubusercontent.com/apolololo/spotify-wrapped-pc/main/tools/install.ps1 | iex" : "curl -fsSL https://raw.githubusercontent.com/apolololo/spotify-wrapped-pc/main/tools/install.sh | bash") : null,
-				manualHelp && !both ? div("yr-muted", t(`Copie manuelle : colle une commande dans ${shell}, puis Entrée. Le fichier est dans ${OS === "win" ? "%appdata%\\spicetify\\Extensions" : "~/.config/spicetify/Extensions"}.`, `Manual copy: paste a command into ${shell}, then press Enter. The file is in ${OS === "win" ? "%appdata%\\spicetify\\Extensions" : "~/.config/spicetify/Extensions"}.`)) : null,
-				manualHelp && !both ? command(t("1. Désactiver (le fichier reste)", "1. Turn off (the file stays)"), off) : null,
-				manualHelp && !both ? command(t("2. Réactiver", "2. Turn back on"), on) : null,
-				manualHelp && !both ? command(t("3. Supprimer pour de bon", "3. Remove for good"), wipe) : null,
+				!manual && !both ? command(t("Pas encore installée ? Installer sans le Marketplace (une seule commande)", "Not installed yet? Install without Marketplace (one command)"), OS === "win" ? "irm https://raw.githubusercontent.com/apolololo/spotify-wrapped-pc/main/tools/install.ps1 | iex" : "curl -fsSL https://raw.githubusercontent.com/apolololo/spotify-wrapped-pc/main/tools/install.sh | bash") : null,
+				div("yr-muted", terminal),
+				div("yr-muted", after),
+				manualHelp && !both ? div("yr-muted", t(`Le fichier de l'extension est dans ${OS === "win" ? "%appdata%\\spicetify\\Extensions" : "~/.config/spicetify/Extensions"}.`, `The extension file is in ${OS === "win" ? "%appdata%\\spicetify\\Extensions" : "~/.config/spicetify/Extensions"}.`)) : null,
+				manualHelp && !both ? command(t("1. Désactiver (le fichier reste, tu pourras réactiver)", "1. Turn off (the file stays, you can turn it back on)"), off) : null,
+				manualHelp && !both ? command(t("2. Réactiver (après une désactivation)", "2. Turn back on (after turning it off)"), on) : null,
+				manualHelp && !both ? command(t("3. Supprimer pour de bon (le fichier est effacé)", "3. Remove for good (the file is deleted)"), wipe) : null,
 				div("yr-muted", t("Cela ne touche jamais à ton historique : les sauvegardes restent dans ton dossier.", "This never touches your history: backups stay in your folder.")));
 			if (both) box.open = true;
 			return box;
@@ -3658,7 +3777,7 @@ a.yr-primary,a.yr-primary:hover{color:#04210f}
 				div("yr-muted", t("Développé par ", "Developed by "), link(`${AUTHOR} (x.com)`, AUTHOR_URL)),
 				div("yr-row", link("GitHub", REPO_URL), link("X / Twitter", AUTHOR_URL)),
 				div("yr-row", button(t("Signaler un bug", "Report a bug"), () => reportDialog("bug")), button(t("Proposer une idée", "Suggest an idea"), () => reportDialog("idea"))),
-				div("yr-muted yr-small", t("Un formulaire prépare un message rangé avec tes versions et ton système, à envoyer sur GitHub.", "A form prepares a tidy message with your versions and system, to send on GitHub."))),
+				div("yr-muted yr-rnote", t("Un formulaire prépare un message rangé avec tes versions et ton système, à envoyer sur GitHub.", "A form prepares a tidy message with your versions and system, to send on GitHub."))),
 				advanced()];
 		}
 
@@ -3686,15 +3805,15 @@ a.yr-primary,a.yr-primary:hover{color:#04210f}
 	}
 
 	async function maybeInvite(now = new Date()) {
-		if (now.getMonth() !== 11) return false;
-		const year = now.getFullYear();
+		if (now.getMonth() > 2) return false;
+		const year = now.getFullYear() - 1;
 		if (store.get("seen:" + year) || document.querySelector(".yr-toast") || !store.get("setup")) return false;
 		if (Number(store.get("snooze") || 0) > now.getTime()) return false;
 		const stats = compute(await snapshot(), year);
 		if (stats.totalMs < 30 * 60000) return false;
 		const toast = div("yr-toast",
 			el("h2", { style: "margin:0 0 6px;color:#fff" }, t(`Ton Rewind ${year} est prêt 🎉`, `Your ${year} Rewind is ready 🎉`)),
-			div("", t("Découvre ton année en musique.", "See your year in music.")),
+			div("", t(`${year} est terminée : découvre ton année en musique.`, `${year} is over: see your year in music.`)),
 			div("yr-row",
 				el("button", { class: "yr-btn yr-primary", onclick: () => { store.set("seen:" + year, "1"); toast.remove(); launch(year); } }, t("Voir", "Watch")),
 				el("button", { class: "yr-btn", onclick: () => { store.set("snooze", String(Date.now() + 86400000)); toast.remove(); } }, t("Plus tard", "Later"))));

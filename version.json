@@ -1,17 +1,21 @@
 {
-	"version": "1.0.3",
+	"version": "1.1.0",
 	"changelog": {
 		"en": [
-			"Bug button at the top right of the menu to report a problem in one click",
-			"Report form is smoother: choosing an option no longer reloads the window",
-			"You can tick I don't know the version if Spotify or Spicetify versions are not detected",
-			"Removed the Spotify installer question, which was not needed"
+			"Podcasts and audiobooks are now detected and counted separately. Your music stats stay music only, and new stories appear when you listen to podcasts or audiobooks",
+			"Your current year is clearly marked in progress. The final Rewind is announced on January 1 of the next year, and you can watch it whenever you want",
+			"Stories: calmer, more neutral backgrounds so your numbers and names stand out",
+			"Report form: drop-down menus with the detected value selected, locked detected versions, clearer buttons",
+			"Smoother app: lighter menus, cards and dialogs",
+			"Settings: every command says where to paste it and what happens next"
 		],
 		"fr": [
-			"Bouton bug en haut à droite du menu pour signaler un problème en un clic",
-			"Formulaire de signalement plus fluide : choisir une option ne recharge plus la fenêtre",
-			"Tu peux cocher Je ne connais pas la version si Spotify ou Spicetify ne sont pas détectés",
-			"Question sur l'installateur de Spotify retirée, elle ne servait à rien"
+			"Les podcasts et les livres audio sont maintenant détectés et comptés à part. Tes stats musique restent uniquement de la musique, et de nouvelles stories apparaissent si tu écoutes des podcasts ou des livres audio",
+			"Ton année en cours est clairement indiquée comme en cours. Le Rewind final est annoncé le 1er janvier de l'année suivante, et tu peux le voir quand tu veux",
+			"Stories : fonds plus calmes et plus neutres pour que tes chiffres et tes noms ressortent",
+			"Formulaire de signalement : menus déroulants avec la valeur détectée sélectionnée, versions détectées verrouillées, boutons mieux rangés",
+			"App plus fluide : menus, cartes et fenêtres allégés",
+			"Réglages : chaque commande indique où la coller et ce qui se passe ensuite"
 		]
 	},
 	"fixes": {

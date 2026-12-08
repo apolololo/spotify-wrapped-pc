@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Yearly Rewind: Spotify Wrapped on PC, any day of the year | Spicetify extension</title>
-<meta name="description" content="Yearly Rewind is a free Spicetify extension that tracks your Spotify listening on PC and gives you a Wrapped-style recap any day of the year: top artists, songs, albums, listening age, quizzes and a shareable card. Windows, Linux and macOS.">
+<meta name="description" content="Yearly Rewind is a free Spicetify extension that tracks your Spotify listening (music, podcasts and audiobooks) on PC and gives you a Wrapped-style recap any day of the year: top artists, songs, albums, listening age, quizzes and a shareable card. Windows, Linux and macOS.">
 <meta name="keywords" content="Spotify Wrapped on PC, Spotify Wrapped alternative, Spicetify extension, Spotify stats, Spotify listening statistics, year in review, Spotify recap, top artists, top songs, Spotify Wrapped anytime, Spicetify Marketplace, Yearly Rewind">
 <meta name="author" content="justttapo">
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
@@ -36,12 +36,11 @@
 ]}]}
 </script>
 <style>
-:root{--bg:#07050d;--ink:#fff;--mute:rgba(255,255,255,.72);--line:rgba(255,255,255,.14);--card:rgba(14,10,24,.78);--a:#b6ff3b;--b:#2ee6ff;--c:#ff5e7a;--d:#7c3aed;--y:#ffd23f;--grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 1.5 0 0 0 -.5'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+:root{--bg:#09070f;--ink:#fff;--mute:rgba(255,255,255,.72);--line:rgba(255,255,255,.14);--card:rgba(20,16,32,.82);--a:#b6ff3b;--b:#2ee6ff;--c:#ff5e7a;--d:#7c3aed;--y:#ffd23f;--grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 1.5 0 0 0 -.5'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth;color-scheme:dark}
 body{background:var(--bg);color:var(--ink);font-family:"Segoe UI Variable Display","Segoe UI",Inter,system-ui,-apple-system,Roboto,sans-serif;line-height:1.55;font-size:17px;overflow-x:hidden}
-body::before{content:"";position:fixed;inset:0;z-index:-2;background:radial-gradient(60% 50% at 10% 0%,rgba(124,58,237,.55),transparent 70%),radial-gradient(50% 45% at 95% 12%,rgba(24,200,230,.4),transparent 70%),radial-gradient(60% 50% at 70% 100%,rgba(255,94,122,.38),transparent 70%),radial-gradient(40% 40% at 0% 90%,rgba(127,214,44,.28),transparent 70%)}
-body::after{content:"";position:fixed;inset:0;z-index:-1;opacity:.38;pointer-events:none;background-image:var(--grain)}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(70% 55% at 8% 0%,rgba(124,58,237,.34),transparent 72%),radial-gradient(60% 50% at 96% 10%,rgba(24,200,230,.22),transparent 72%),radial-gradient(70% 50% at 50% 110%,rgba(255,94,122,.16),transparent 72%),#09070f}
 a{color:inherit}
 img{height:auto}
 .wrap{width:min(1120px,100% - 40px);margin:0 auto}
@@ -111,6 +110,23 @@ footer p{max-width:46em}
 .tri{display:grid;grid-template-columns:1.2fr 1fr;gap:20px;align-items:start}
 @media(max-width:900px){.hero{grid-template-columns:1fr;padding-top:40px}.phones{height:520px;max-width:420px;margin:0 auto;width:100%}.phones img{width:200px}.phones .p2{width:230px;left:90px}.grid,.two,.links,.tri{grid-template-columns:1fr 1fr}nav a:nth-child(n+4){display:none}}
 @media(max-width:560px){.grid,.two,.links,.tri{grid-template-columns:1fr}body{font-size:16px}nav{display:none}.phones{height:440px}.phones img{width:170px}.phones .p2{width:200px;left:80px}.hero{padding-bottom:10px}section{padding:52px 0}}
+.steps{display:flex;flex-direction:column;gap:18px}
+.step{display:grid;grid-template-columns:48px 1fr;gap:18px;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px}
+.num{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:20px;color:#09070f;background:linear-gradient(90deg,var(--a),var(--b))}
+.step h3{font-size:21px;margin-bottom:8px}
+.step p,.step li{color:var(--mute)}
+.step ol,.step ul{padding-left:22px;margin:8px 0}
+.step li{margin:6px 0}
+.note{margin-top:12px;padding:12px 16px;border-radius:14px;background:rgba(255,255,255,.06);border:1px solid var(--line);color:var(--mute);font-size:15px}
+.note b{color:var(--ink)}
+.tabs.sm{margin:14px 0 10px}
+.tabs.sm .tab{padding:9px 14px;font-size:14px}
+.sub{display:none}.sub.on{display:block}
+.pill{display:inline-block;font-weight:800;font-size:12px;letter-spacing:.08em;text-transform:uppercase;padding:4px 10px;border-radius:999px;background:rgba(182,255,59,.16);color:var(--a);margin-left:8px;vertical-align:middle}
+.toc{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+.toc a{text-decoration:none;font-weight:700;font-size:14px;padding:9px 14px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid var(--line);color:var(--mute)}
+.toc a:hover{color:var(--ink);border-color:rgba(182,255,59,.5)}
+@media(max-width:560px){.step{grid-template-columns:1fr}.num{width:40px;height:40px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
@@ -125,7 +141,7 @@ footer p{max-width:46em}
 <div>
 <div class="kick">Spicetify extension</div>
 <h1>Your own <em>Spotify Wrapped</em> on PC. Any day of the year.</h1>
-<p class="lead">Yearly Rewind tracks what you listen to and turns it into scroll-through stories, top artists, songs and albums, a listening age, quizzes and a card made for sharing. Free, for Windows, Linux and macOS.</p>
+<p class="lead">Yearly Rewind tracks the music, podcasts and audiobooks you listen to and turns it into scroll-through stories, top artists, songs and albums, a listening age, quizzes and a card made for sharing. Free, for Windows, Linux and macOS.</p>
 <div class="cta"><a class="btn go" href="#install">Install it</a><a class="btn" href="https://github.com/apolololo/spotify-wrapped-pc" rel="noopener">View on GitHub</a></div>
 <p class="fine">Free and ad-free. Your history stays on your computer. Not affiliated with Spotify.</p>
 </div>
@@ -147,6 +163,9 @@ footer p{max-width:46em}
 <div class="card"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12.5" r="8.5"/><path d="M12 7.5v5l3.4 2"/></svg><h3>Listening age and music status</h3><p>A fun listening age, a music personality such as Night Owl or Repeat King, and your music space.</p></div>
 <div class="card"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg><h3>Shareable card</h3><p>Download a ready-made image of your year, or any single story, with no buttons on it.</p></div>
 <div class="card"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 4v6c0 5-3.500 8.500-8 10-4.500-1.500-8-5-8-10V6z"/></svg><h3>No spoilers</h3><p>Your numbers and top lists are blurred in the menu until you choose to reveal them, so your Rewind stays a surprise.</p></div><div class="card"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 4v6c0 5-3.500 8.500-8 10-4.500-1.500-8-5-8-10V6z"/></svg><h3>Private by design</h3><p>Data stays in a folder you choose, with automatic backup and merge. No account, no server, no tracking.</p></div>
+<div class="card"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a4 4 0 0 0-4 4v5a4 4 0 0 0 8 0V7a4 4 0 0 0-4-4Z"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><h3>Music, podcasts and audiobooks</h3><p>The three kinds are detected. Music drives your top lists, podcasts and audiobooks get their own stories and a split of your listening time.</p></div>
+<div class="card"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg><h3>A real calendar year</h3><p>Each year starts on January 1. Watch your Rewind whenever you like, and the final one is announced on January 1 of the next year.</p></div>
+<div class="card"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2l1.9 1.9M16 2l-1.9 1.9M9 7v-1a3 3 0 0 1 6 0v1"/><path d="M12 20c-3.300 0-6-2.700-6-6v-3a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v3c0 3.300-2.700 6-6 6ZM12 20v-9M3 13h3M18 13h3"/></svg><h3>Built-in bug report</h3><p>A bug button in the menu prepares a tidy message with your versions and system, ready for GitHub.</p></div>
 </div>
 </div></section>
 
@@ -176,60 +195,123 @@ footer p{max-width:46em}
 </div></section>
 
 <section id="install"><div class="wrap">
-<h2>Install Yearly Rewind</h2>
-<p>You need Spotify for desktop with <a href="https://spicetify.app" rel="noopener">Spicetify</a>. Pick the way you prefer.</p>
-<div class="tabs" role="tablist" aria-label="Install method">
-<button class="tab" role="tab" aria-selected="true" data-t="market">Marketplace</button>
-<button class="tab" role="tab" aria-selected="false" data-t="win">Windows command</button>
-<button class="tab" role="tab" aria-selected="false" data-t="unix">Linux and macOS command</button>
-<button class="tab" role="tab" aria-selected="false" data-t="file">Release file</button>
+<h2>Install Yearly Rewind, step by step</h2>
+<p>Three short steps. Each one tells you how to check if you already did it, so you can skip what is done. Works on Windows, macOS and Linux.</p>
+<div class="toc"><a href="#terminal">How to open a terminal</a><a href="#step1">1. Spicetify</a><a href="#step2">2. The extension</a><a href="#step3">3. First launch</a><a href="#already">Already installed?</a></div>
+
+<div class="steps">
+<div class="step" id="terminal"><div class="num">0</div><div>
+<h3>Open a terminal (needed for the commands on this page)</h3>
+<div class="tabs sm" role="tablist" data-group="term" aria-label="Your system">
+<button class="tab" role="tab" aria-selected="true" data-t="win">Windows</button>
+<button class="tab" role="tab" aria-selected="false" data-t="mac">macOS</button>
+<button class="tab" role="tab" aria-selected="false" data-t="lin">Linux</button></div>
+<div class="sub on" data-g="term" id="term-win"><ol><li>Press the <b>Windows</b> key.</li><li>Type <b>PowerShell</b> and press <b>Enter</b>.</li><li>To paste a command, press <b>Ctrl+V</b> (or right-click), then press <b>Enter</b>.</li></ol></div>
+<div class="sub" data-g="term" id="term-mac"><ol><li>Press <b>Cmd+Space</b>.</li><li>Type <b>Terminal</b> and press <b>Enter</b>.</li><li>To paste a command, press <b>Cmd+V</b>, then press <b>Enter</b>.</li></ol></div>
+<div class="sub" data-g="term" id="term-lin"><ol><li>Press <b>Ctrl+Alt+T</b>, or search for <b>Terminal</b> in your applications.</li><li>To paste a command, press <b>Ctrl+Shift+V</b>, then press <b>Enter</b>.</li></ol></div>
+<p class="fine" style="margin-top:10px">Every box with a <b>Copy</b> button on this page is a command: click Copy, paste it in the terminal, press Enter.</p>
+</div></div>
+
+<div class="step" id="step1"><div class="num">1</div><div>
+<h3>Spicetify <span class="pill">Needed</span></h3>
+<p>Yearly Rewind is an extension for <a href="https://spicetify.app" rel="noopener">Spicetify</a>, a free tool that adds extensions to the Spotify desktop app. Spotify must be the desktop version downloaded from spotify.com.</p>
+<p class="label">Do you already have Spicetify? Check:</p>
+<div class="tabs sm" role="tablist" data-group="chk1" aria-label="Your system">
+<button class="tab" role="tab" aria-selected="true" data-t="win">Windows</button>
+<button class="tab" role="tab" aria-selected="false" data-t="unix">macOS and Linux</button></div>
+<div class="sub on" data-g="chk1" id="chk1-win"><div class="cmd"><code>spicetify -v</code><button type="button">Copy</button></div></div>
+<div class="sub" data-g="chk1" id="chk1-unix"><div class="cmd"><code>spicetify -v</code><button type="button">Copy</button></div></div>
+<ul><li>A version number appears (for example 2.40.0): <b>Spicetify is installed, go to step 2.</b></li><li>An error says the command is not found or not recognized: install Spicetify below, then close and reopen the terminal.</li></ul>
+<p class="label">Install Spicetify (only if the check failed)</p>
+<div class="tabs sm" role="tablist" data-group="spi" aria-label="Your system">
+<button class="tab" role="tab" aria-selected="true" data-t="win">Windows</button>
+<button class="tab" role="tab" aria-selected="false" data-t="unix">macOS and Linux</button></div>
+<div class="sub on" data-g="spi" id="spi-win"><div class="cmd"><code>iwr -useb https://raw.githubusercontent.com/spicetify/cli/main/install.ps1 | iex</code><button type="button">Copy</button></div></div>
+<div class="sub" data-g="spi" id="spi-unix"><div class="cmd"><code>curl -fsSL https://raw.githubusercontent.com/spicetify/cli/main/install.sh | sh</code><button type="button">Copy</button></div></div>
+<p class="fine">These are the official Spicetify commands. Answer Yes if it asks to install the Marketplace, it is the easiest way to add Yearly Rewind.</p>
+<div class="note"><b>Good to know.</b> On Windows, use Spotify from spotify.com, not the Microsoft Store version. On Linux, Snap Spotify cannot be modified and Flatpak needs extra permissions: see the <a href="https://spicetify.app/docs/getting-started" rel="noopener">Spicetify guide</a>. When Spotify updates itself, run <code>spicetify backup apply</code> to bring Spicetify back.</div>
+</div></div>
+
+<div class="step" id="step2"><div class="num">2</div><div>
+<h3>Add Yearly Rewind <span class="pill">Pick one way</span></h3>
+<div class="tabs sm" role="tablist" data-group="how" aria-label="Install method">
+<button class="tab" role="tab" aria-selected="true" data-t="market">Marketplace (easiest)</button>
+<button class="tab" role="tab" aria-selected="false" data-t="cmd">One command</button>
+<button class="tab" role="tab" aria-selected="false" data-t="file">Download the file</button></div>
+<div class="sub on" data-g="how" id="how-market">
+<ol><li>Open Spotify. In the left side, open the <b>Marketplace</b> (shopping bag icon).</li><li>In <b>Extensions</b>, search <b>Yearly Rewind</b> and click <b>Install</b>.</li><li>Spotify reloads. Go to step 3.</li></ol>
+<div class="note"><b>No Marketplace in Spotify?</b> Install it with this command, then reopen Spotify.</div>
+<div class="tabs sm" role="tablist" data-group="mk" aria-label="Your system"><button class="tab" role="tab" aria-selected="true" data-t="win">Windows</button><button class="tab" role="tab" aria-selected="false" data-t="unix">macOS and Linux</button></div>
+<div class="sub on" data-g="mk" id="mk-win"><div class="cmd"><code>iwr -useb https://raw.githubusercontent.com/spicetify/marketplace/main/resources/install.ps1 | iex</code><button type="button">Copy</button></div></div>
+<div class="sub" data-g="mk" id="mk-unix"><div class="cmd"><code>curl -fsSL https://raw.githubusercontent.com/spicetify/marketplace/main/resources/install.sh | sh</code><button type="button">Copy</button></div></div>
 </div>
-<div class="panel on" id="t-market">
-<ol><li>Open Spotify and the Spicetify <b>Marketplace</b>.</li><li>Search for <b>Yearly Rewind</b>.</li><li>Click <b>Install</b>. A new button appears in the top bar of Spotify.</li></ol>
-<p class="fine" style="margin-top:12px">First launch: choose your language and, if you want, a backup folder. You can change everything later in the menu.</p>
+<div class="sub" data-g="how" id="how-cmd">
+<p>One command downloads the extension, puts it in the right folder, turns it on and applies the change. Spotify restarts by itself at the end.</p>
+<div class="tabs sm" role="tablist" data-group="app" aria-label="Your system"><button class="tab" role="tab" aria-selected="true" data-t="win">Windows</button><button class="tab" role="tab" aria-selected="false" data-t="unix">macOS and Linux</button></div>
+<div class="sub on" data-g="app" id="app-win"><div class="cmd"><code>irm https://raw.githubusercontent.com/apolololo/spotify-wrapped-pc/main/tools/install.ps1 | iex</code><button type="button">Copy</button></div></div>
+<div class="sub" data-g="app" id="app-unix"><div class="cmd"><code>curl -fsSL https://raw.githubusercontent.com/apolololo/spotify-wrapped-pc/main/tools/install.sh | bash</code><button type="button">Copy</button></div></div>
 </div>
-<div class="panel" id="t-win">
-<p class="fine">Open PowerShell and paste. It downloads the extension, puts it in the right folder, enables it and applies the change.</p>
-<div class="cmd"><code>irm https://raw.githubusercontent.com/apolololo/spotify-wrapped-pc/main/tools/install.ps1 | iex</code><button type="button">Copy</button></div>
+<div class="sub" data-g="how" id="how-file">
+<ol><li>Download <b>yearly-rewind.js</b> from the <a href="https://github.com/apolololo/spotify-wrapped-pc/releases/latest" rel="noopener">latest release</a>, or use the file from the repository.</li><li>Find the Extensions folder: run <code>spicetify path userdata</code>. The file goes in its <b>Extensions</b> subfolder.</li><li>Run these two commands, one after the other:</li></ol>
+<div class="cmd"><code>spicetify config extensions yearly-rewind.js<br>spicetify apply</code><button type="button">Copy</button></div>
 </div>
-<div class="panel" id="t-unix">
-<p class="fine">Open a terminal and paste.</p>
-<div class="cmd"><code>curl -fsSL https://raw.githubusercontent.com/apolololo/spotify-wrapped-pc/main/tools/install.sh | bash</code><button type="button">Copy</button></div>
-</div>
-<div class="panel" id="t-file">
-<ol><li>Download <b>yearly-rewind.js</b> from the <a href="https://github.com/apolololo/spotify-wrapped-pc/releases/latest" rel="noopener">latest release</a>.</li><li>Put it in the Spicetify <b>Extensions</b> folder (run <code>spicetify path userdata</code> to find it).</li><li>Run the two commands below.</li></ol>
-<div class="cmd"><code>spicetify config extensions yearly-rewind.js
-spicetify apply</code><button type="button">Copy</button></div>
+</div></div>
+
+<div class="step" id="step3"><div class="num">3</div><div>
+<h3>First launch</h3>
+<ol><li>After Spotify reloads, look at the <b>top bar</b>: a small <b>Yearly Rewind</b> round button appears. Click it.</li><li>Choose your <b>language</b>.</li><li>Optional but recommended: pick a <b>backup folder</b> (My data tab). Spotify asks for permission once, click Allow.</li><li>Just listen to music, podcasts or audiobooks. Counting starts right away and the first numbers appear after your first listens.</li></ol>
+<div class="note"><b>No button in the top bar?</b> Close Spotify fully (including the tray icon), reopen it, and check the next section.</div>
+</div></div>
+
+<div class="step" id="already"><div class="num">?</div><div>
+<h3>Already installed? Check, update or repair</h3>
+<p class="label">Is the extension installed?</p>
+<div class="tabs sm" role="tablist" data-group="chk2" aria-label="Your system"><button class="tab" role="tab" aria-selected="true" data-t="win">Windows</button><button class="tab" role="tab" aria-selected="false" data-t="unix">macOS and Linux</button></div>
+<div class="sub on" data-g="chk2" id="chk2-win"><div class="cmd"><code>Test-Path "$(spicetify path userdata)\Extensions\yearly-rewind.js"</code><button type="button">Copy</button></div></div>
+<div class="sub" data-g="chk2" id="chk2-unix"><div class="cmd"><code>test -f "$(spicetify path userdata)/Extensions/yearly-rewind.js" &amp;&amp; echo "Installed" || echo "Not installed"</code><button type="button">Copy</button></div></div>
+<ul><li><b>True</b> or <b>Installed</b>: the file is there. If the top bar button is missing, run <code>spicetify config extensions</code>: the list must contain <code>yearly-rewind.js</code> without a dash at the end, then run <code>spicetify apply</code>.</li><li><b>False</b> or <b>Not installed</b>: go back to step 2.</li><li>Installed with the Marketplace: open the Marketplace, <b>Installed</b> tab.</li></ul>
+<p class="label">Update</p>
+<p>You do nothing. The extension checks this repository and a popup shows what is new. Nothing is installed until you click <b>Update</b>, and your data is kept. To force a reinstall, run the one-command install again.</p>
+<p class="label">Installed it two ways by mistake?</p>
+<p>Remove the manual file first (see Help below), then keep only the Marketplace one. Two copies would count your listens twice.</p>
+</div></div>
 </div>
 </div></section>
 
 <section id="help"><div class="wrap">
-<h2>Help and commands</h2>
-<p>Quick answers. The full guide is in the <a href="https://github.com/apolololo/spotify-wrapped-pc#readme" rel="noopener">README</a>.</p>
+<h2>Help, by situation</h2>
+<p>Pick your case. Every answer says what to do and what you should see.</p>
 <details open><summary>How do I turn it off, back on, or remove it?</summary>
-<p>For a Marketplace install, use the Marketplace, Installed tab. For a manual install, paste these commands.</p>
+<p><b>Installed with the Marketplace:</b> Marketplace, <b>Installed</b> tab, then remove it there. <b>Installed with a command or a file:</b> use these commands in a terminal (see step 0 above). Spotify restarts by itself.</p>
 <div class="two">
 <div><div class="label">Windows (PowerShell)</div>
+<p class="fine">Turn off (the file stays):</p>
 <div class="cmd"><code>spicetify config extensions yearly-rewind.js-
 spicetify apply</code><button type="button">Copy</button></div>
-<div class="label">Remove the file for good</div>
+<p class="fine">Remove for good (the file is deleted):</p>
 <div class="cmd"><code>spicetify config extensions yearly-rewind.js-
 Remove-Item "$(spicetify path userdata)\Extensions\yearly-rewind.js"
 spicetify apply</code><button type="button">Copy</button></div></div>
-<div><div class="label">Linux and macOS</div>
+<div><div class="label">macOS and Linux</div>
+<p class="fine">Turn off (the file stays):</p>
 <div class="cmd"><code>spicetify config extensions yearly-rewind.js- && spicetify apply</code><button type="button">Copy</button></div>
-<div class="label">Remove the file for good</div>
+<p class="fine">Remove for good (the file is deleted):</p>
 <div class="cmd"><code>spicetify config extensions yearly-rewind.js- && rm -f "$(spicetify path userdata)/Extensions/yearly-rewind.js" && spicetify apply</code><button type="button">Copy</button></div></div>
 </div>
-<p>To turn it back on, remove the final dash: <code>yearly-rewind.js</code>.</p></details>
-<details><summary>Where is my data and how do I back it up?</summary><p>In the menu, My data, turn on automatic backup and pick a folder. Yearly Rewind creates a YearlyRewind/data folder inside it and updates it within seconds of each listen. You can change the folder, merge another one, or import data from another device.</p></details>
-<details><summary>Spotify does not show the folder permission window</summary><p>Spotify may stop showing it after several refusals. The menu offers a repair command that resets only the stored file permissions, after copying Spotify's settings file. Your history is never touched.</p>
-<div class="cmd"><code>irm https://raw.githubusercontent.com/apolololo/spotify-wrapped-pc/main/tools/reset-folder-access.ps1 | iex</code><button type="button">Copy</button></div>
-<div class="cmd"><code>curl -fsSL https://raw.githubusercontent.com/apolololo/spotify-wrapped-pc/main/tools/reset-folder-access.sh | bash</code><button type="button">Copy</button></div></details>
-<details><summary>How do updates work?</summary><p>The extension checks this repository for new versions. A popup shows what is new, and nothing is installed until you click Update. Your data is kept.</p></details>
-<details><summary>Is it safe? What does it send?</summary><ul><li>Your listening history stays on your computer, in the folder you choose.</li><li>It only contacts GitHub, to check for updates, and public music catalogs for short song previews.</li><li>It only writes inside the single folder you allow.</li></ul></details>
+<p>To turn it back on after turning it off, run <code>spicetify config extensions yearly-rewind.js</code> (no dash) then <code>spicetify apply</code>. Your listening data is never deleted by these commands.</p></details>
+<details><summary>Spotify updated and the Yearly Rewind button disappeared</summary><p>Spotify updates reset Spicetify. Run this in a terminal, then reopen Spotify:</p>
+<div class="cmd"><code>spicetify backup apply</code><button type="button">Copy</button></div>
+<p>If it fails, run <code>spicetify update</code> then <code>spicetify restore backup apply</code>. Your data is not affected.</p></details>
+<details><summary>What does it count: music, podcasts, audiobooks?</summary><p>It detects the three kinds. Music feeds all the usual stats (top artists, songs, albums, listening age). Podcasts and audiobooks are counted separately and get their own stories when you listen to them, with a split of your listening time. Detection of audiobooks relies on what Spotify reports to the app, so an audiobook may sometimes be counted as a podcast.</p></details>
+<details><summary>When does my year start and when is the final Rewind ready?</summary><p>A year runs from January 1 at 00:00 to December 31 at 23:59, in your local time. The current year is shown as in progress and you can watch your Rewind whenever you like. On January 1 of the next year the final Rewind is announced with a notification, and the new year starts counting.</p></details>
+<details><summary>Where is my data and how do I back it up?</summary><p>In the menu, open <b>My data</b>, turn on automatic backup and pick a folder. Yearly Rewind creates a <code>YearlyRewind/data</code> folder inside it and updates it within seconds of each listen. You can change the folder, merge another one, or import data from another device. Without a backup folder, data stays inside Spotify only and can be lost if Spotify data is cleared.</p></details>
+<details><summary>Spotify does not show the folder permission window</summary><p>Spotify may stop showing it after several refusals. The menu offers a repair command that resets only the stored file permissions, after copying Spotify's settings file. Your history is never touched. Close Spotify first, then run:</p>
+<div class="label">Windows</div><div class="cmd"><code>irm https://raw.githubusercontent.com/apolololo/spotify-wrapped-pc/main/tools/reset-folder-access.ps1 | iex</code><button type="button">Copy</button></div>
+<div class="label">macOS and Linux</div><div class="cmd"><code>curl -fsSL https://raw.githubusercontent.com/apolololo/spotify-wrapped-pc/main/tools/reset-folder-access.sh | bash</code><button type="button">Copy</button></div></details>
+<details><summary>Is it safe? What does it send?</summary><ul><li>Your listening history stays on your computer, in the folder you choose.</li><li>It only contacts GitHub, to check for updates, and public music catalogs for short song previews.</li><li>It only writes inside the single folder you allow.</li><li>The code is a single readable file in the repository.</li></ul></details>
 <details><summary>Is it the real Spotify Wrapped?</summary><p>No. Yearly Rewind builds its own statistics from what you play while it is installed. It is an independent project, not affiliated with or endorsed by Spotify.</p></details>
-<details><summary>I found a bug or I have an idea</summary><p>Click the bug button at the top right of the extension menu, or use Report a bug or Suggest an idea in Settings. The form detects your Spotify, Spicetify and system versions (or lets you tick I don't know the version), lets you pick your system from a list, and builds a tidy message you can open on GitHub or copy. A free GitHub account is needed to post. You can also open an issue on <a href="https://github.com/apolololo/spotify-wrapped-pc/issues" rel="noopener">GitHub</a> directly.</p></details>
+<details><summary>Is there a mobile version?</summary><p>No. Spicetify only exists for Spotify on Windows, macOS and Linux computers, so Yearly Rewind has no phone version. The site itself works on your phone.</p></details>
+<details><summary>I found a bug or I have an idea</summary><p>Click the bug button at the top right of the extension menu, or use Report a bug or Suggest an idea in Settings. The form detects your Spotify, Spicetify and system versions, lets you correct them in drop-down menus, and builds a tidy message you can open on GitHub or copy. A free GitHub account is needed to post. You can also open an issue on <a href="https://github.com/apolololo/spotify-wrapped-pc/issues" rel="noopener">GitHub</a> directly, or message <a href="https://x.com/justttapo" rel="noopener">@justttapo</a> on X.</p></details>
 </div></section>
 
 <section id="links"><div class="wrap">
@@ -248,11 +330,11 @@ spicetify apply</code><button type="button">Copy</button></div></div>
 <p><a href="https://github.com/apolololo/spotify-wrapped-pc" rel="noopener">GitHub</a> · <a href="https://x.com/justttapo" rel="noopener">x.com/justttapo</a> · <a href="https://buymeacoffee.com/justttapo" rel="noopener">Support</a></p>
 </div></footer>
 <script>
-document.querySelectorAll(".tab").forEach(function(tab){tab.addEventListener("click",function(){
-document.querySelectorAll(".tab").forEach(function(o){o.setAttribute("aria-selected",o===tab?"true":"false")});
-document.querySelectorAll(".panel").forEach(function(p){p.classList.toggle("on",p.id==="t-"+tab.dataset.t)})})});
+document.querySelectorAll(".tabs").forEach(function(group){var name=group.dataset.group;group.querySelectorAll(".tab").forEach(function(tab){tab.addEventListener("click",function(){
+group.querySelectorAll(".tab").forEach(function(o){o.setAttribute("aria-selected",o===tab?"true":"false")});
+document.querySelectorAll('.sub[data-g="'+name+'"]').forEach(function(p){p.classList.toggle("on",p.id===name+"-"+tab.dataset.t)})})})});
 document.querySelectorAll(".cmd button").forEach(function(button){button.addEventListener("click",function(){
-var text=button.parentNode.querySelector("code").textContent;
+var code=button.parentNode.querySelector("code");var text=code.innerText||code.textContent;
 var done=function(){button.textContent="Copied";setTimeout(function(){button.textContent="Copy"},1600)};
 if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done,function(){})}
 else{var area=document.createElement("textarea");area.value=text;document.body.append(area);area.select();try{document.execCommand("copy");done()}catch(e){}area.remove()}})});

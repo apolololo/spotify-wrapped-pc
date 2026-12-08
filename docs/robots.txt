@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://apolololo.github.io/spotify-wrapped-pc/sitemap.xml

@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Yearly Rewind: Spotify Wrapped on PC, any day of the year | Spicetify extension</title>
+<meta name="description" content="Yearly Rewind is a free Spicetify extension that tracks your Spotify listening on PC and gives you a Wrapped-style recap any day of the year: top artists, songs, albums, listening age, quizzes and a shareable card. Windows, Linux and macOS.">
+<meta name="keywords" content="Spotify Wrapped on PC, Spotify Wrapped alternative, Spicetify extension, Spotify stats, Spotify listening statistics, year in review, Spotify recap, top artists, top songs, Spotify Wrapped anytime, Spicetify Marketplace, Yearly Rewind">
+<meta name="author" content="justttapo">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta name="theme-color" content="#07050d">
+<link rel="canonical" href="https://apolololo.github.io/spotify-wrapped-pc/">
+<link rel="icon" href="site/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="site/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Yearly Rewind">
+<meta property="og:title" content="Yearly Rewind: your own Spotify Wrapped on PC, any day of the year">
+<meta property="og:description" content="Free Spicetify extension. Tracks what you listen to and turns it into scroll-through stories, top lists, quizzes and a shareable card.">
+<meta property="og:url" content="https://apolololo.github.io/spotify-wrapped-pc/">
+<meta property="og:image" content="https://apolololo.github.io/spotify-wrapped-pc/site/og.jpg">
+<meta property="og:image:alt" content="Yearly Rewind stories: top artists, listening age and a summary card">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:creator" content="@justttapo">
+<meta name="twitter:title" content="Yearly Rewind: Spotify Wrapped on PC, any day of the year">
+<meta name="twitter:description" content="Free Spicetify extension for Spotify stats and a Wrapped-style recap, anytime.">
+<meta name="twitter:image" content="https://apolololo.github.io/spotify-wrapped-pc/site/og.jpg">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"SoftwareApplication","name":"Yearly Rewind","alternateName":"Yearly Rewind - Wrapped for PC","applicationCategory":"MultimediaApplication","operatingSystem":"Windows, Linux, macOS","description":"A free Spicetify extension that tracks your Spotify listening on PC and creates a Wrapped-style year in review at any time.","url":"https://apolololo.github.io/spotify-wrapped-pc/","image":"https://apolololo.github.io/spotify-wrapped-pc/site/og.jpg","downloadUrl":"https://github.com/apolololo/spotify-wrapped-pc","codeRepository":"https://github.com/apolololo/spotify-wrapped-pc","author":{"@type":"Person","name":"justttapo","url":"https://x.com/justttapo"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"inLanguage":["en","fr"]},
+{"@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"How do I get Spotify Wrapped on PC at any time of the year?","acceptedAnswer":{"@type":"Answer","text":"Install the free Yearly Rewind extension for Spicetify. It counts your listens as you play music and shows a Wrapped-style recap whenever you want."}},
+{"@type":"Question","name":"Is Yearly Rewind free and safe?","acceptedAnswer":{"@type":"Answer","text":"It is free. Your listening history stays on your computer in a folder you choose, nothing is sent to a server, and updates are only installed when you click Update."}},
+{"@type":"Question","name":"Does Yearly Rewind work on Linux and macOS?","acceptedAnswer":{"@type":"Answer","text":"Yes. It runs wherever Spicetify runs, and the install and removal commands are provided for Windows, Linux and macOS."}},
+{"@type":"Question","name":"How do I install Yearly Rewind without the Spicetify Marketplace?","acceptedAnswer":{"@type":"Answer","text":"Run the one-line install command for your system shown on this page, or download yearly-rewind.js from the latest GitHub release and run spicetify config extensions yearly-rewind.js then spicetify apply."}},
+{"@type":"Question","name":"Does it use my real Spotify Wrapped data?","acceptedAnswer":{"@type":"Answer","text":"No. It builds its own statistics from what you play while the extension is installed. It is not affiliated with Spotify."}}
+]}]}
+</script>
+<style>
+:root{--bg:#07050d;--ink:#fff;--mute:rgba(255,255,255,.72);--line:rgba(255,255,255,.14);--card:rgba(14,10,24,.78);--a:#b6ff3b;--b:#2ee6ff;--c:#ff5e7a;--d:#7c3aed;--y:#ffd23f;--grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 1.5 0 0 0 -.5'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;color-scheme:dark}
+body{background:var(--bg);color:var(--ink);font-family:"Segoe UI Variable Display","Segoe UI",Inter,system-ui,-apple-system,Roboto,sans-serif;line-height:1.55;font-size:17px;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:-2;background:radial-gradient(60% 50% at 10% 0%,rgba(124,58,237,.55),transparent 70%),radial-gradient(50% 45% at 95% 12%,rgba(24,200,230,.4),transparent 70%),radial-gradient(60% 50% at 70% 100%,rgba(255,94,122,.38),transparent 70%),radial-gradient(40% 40% at 0% 90%,rgba(127,214,44,.28),transparent 70%)}
+body::after{content:"";position:fixed;inset:0;z-index:-1;opacity:.38;pointer-events:none;background-image:var(--grain)}
+a{color:inherit}
+img{height:auto}
+.wrap{width:min(1120px,100% - 40px);margin:0 auto}
+header.top{position:sticky;top:0;z-index:20;background:rgba(7,5,13,.72);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+.brand{white-space:nowrap;display:flex;align-items:center;gap:10px;font-weight:900;font-size:19px;text-decoration:none;letter-spacing:-.01em}
+.brand svg{width:30px;height:30px}
+nav{display:flex;gap:6px;flex-wrap:wrap}
+nav a{text-decoration:none;font-weight:700;font-size:14px;padding:8px 12px;border-radius:999px;color:var(--mute)}
+nav a:hover{color:var(--ink);background:rgba(255,255,255,.08)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:800 16px/1 inherit;font-family:inherit;text-decoration:none;border:0;cursor:pointer;border-radius:999px;padding:16px 26px;color:var(--ink);background:rgba(255,255,255,.1);border:1px solid var(--line)}
+.btn:hover{background:rgba(255,255,255,.16)}
+.btn.go{color:#07050d;border:0;background:linear-gradient(90deg,var(--a),var(--b));box-shadow:0 10px 30px rgba(46,230,255,.25)}
+.btn.go:hover{filter:brightness(1.06)}
+.hero{padding:72px 0 40px;display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center}
+.kick{font-weight:800;letter-spacing:.18em;text-transform:uppercase;font-size:13px;color:var(--a)}
+h1{font-size:clamp(44px,7vw,84px);line-height:.98;letter-spacing:-.035em;font-weight:900;margin:14px 0 18px}
+h1 em{font-style:normal;background:linear-gradient(90deg,var(--a),var(--b));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:20px;color:var(--mute);max-width:34em}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin:28px 0 14px}
+.fine{font-size:14px;color:var(--mute)}
+.phones{position:relative;height:620px}
+.phones img{position:absolute;width:250px;border-radius:26px;border:1px solid rgba(255,255,255,.25);box-shadow:0 30px 60px rgba(0,0,0,.6)}
+.phones .p1{left:0;top:70px;transform:rotate(-6deg);z-index:1}
+.phones .p2{left:130px;top:0;z-index:3;width:290px}
+.phones .p3{right:0;top:80px;transform:rotate(6deg);z-index:2}
+section{padding:72px 0}
+h2{font-size:clamp(32px,4.4vw,52px);letter-spacing:-.03em;line-height:1.05;font-weight:900;margin-bottom:12px}
+h2+p{color:var(--mute);max-width:40em;margin-bottom:34px;font-size:18px}
+h3{font-size:19px;font-weight:800;margin-bottom:6px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px}
+.card p{color:var(--mute);font-size:16px}
+.ico{width:44px;height:44px;margin-bottom:14px;color:var(--c)}
+.card:nth-child(3n+2) .ico{color:var(--b)}
+.card:nth-child(3n) .ico{color:var(--a)}
+.shots{display:flex;gap:16px;overflow-x:auto;padding:6px 4px 22px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
+.shots img{flex:none;width:230px;border-radius:24px;border:1px solid rgba(255,255,255,.22);box-shadow:0 20px 40px rgba(0,0,0,.5);scroll-snap-align:start}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.tab{font:800 15px/1 inherit;font-family:inherit;color:var(--mute);background:rgba(255,255,255,.07);border:1px solid var(--line);border-radius:999px;padding:12px 18px;cursor:pointer}
+.tab[aria-selected=true]{color:#07050d;background:linear-gradient(90deg,var(--a),var(--b));border-color:transparent}
+.panel{display:none;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px}
+.panel.on{display:block}
+.panel ol{padding-left:22px;color:var(--mute)}
+.panel li{margin:6px 0}
+.cmd{position:relative;margin:14px 0;background:#04030a;border:1px solid var(--line);border-radius:14px;padding:16px 92px 16px 16px;font:600 14px/1.5 ui-monospace,Consolas,Menlo,monospace;white-space:pre-wrap;overflow-wrap:anywhere;color:#e9ffd0}
+.cmd button{position:absolute;right:10px;top:10px;font:800 13px/1 inherit;font-family:inherit;color:#07050d;background:var(--y);border:0;border-radius:999px;padding:9px 14px;cursor:pointer}
+.label{font-weight:800;font-size:15px;margin-top:18px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+details{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 22px;margin-bottom:12px}
+summary{cursor:pointer;font-weight:800;font-size:18px;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";float:right;color:var(--a);font-size:24px;line-height:1}
+details[open] summary::after{content:"-"}
+details p,details li{color:var(--mute);margin-top:10px}
+details ul{padding-left:22px}
+.links{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.link{display:flex;flex-direction:column;gap:6px;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;min-height:132px}
+.link:hover{border-color:rgba(182,255,59,.6)}
+.link b{font-size:19px}
+.link span{color:var(--mute);font-size:15px}
+.link.k b{color:var(--y)}
+footer{border-top:1px solid var(--line);padding:34px 0 60px;color:var(--mute);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between}
+footer p{max-width:46em}
+.shot{border-radius:18px;border:1px solid var(--line);width:100%;height:auto;display:block}
+.tri{display:grid;grid-template-columns:1.2fr 1fr;gap:20px;align-items:start}
+@media(max-width:900px){.hero{grid-template-columns:1fr;padding-top:40px}.phones{height:520px;max-width:420px;margin:0 auto;width:100%}.phones img{width:200px}.phones .p2{width:230px;left:90px}.grid,.two,.links,.tri{grid-template-columns:1fr 1fr}nav a:nth-child(n+4){display:none}}
+@media(max-width:560px){.grid,.two,.links,.tri{grid-template-columns:1fr}body{font-size:16px}nav{display:none}.phones{height:440px}.phones img{width:170px}.phones .p2{width:200px;left:80px}.hero{padding-bottom:10px}section{padding:52px 0}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+<a class="brand" href="#top" aria-label="Yearly Rewind home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 2.6-6.4L3 8"/><path d="M3 3v5h5"/><path d="M9 14.5v-2M12 15.5v-6M15 15.5v-4" stroke-width="2.2"/></svg>Yearly Rewind</a>
+<nav aria-label="Main"><a href="#features">Features</a><a href="#preview">Preview</a><a href="#install">Install</a><a href="#help">Help</a><a href="#links">Links</a></nav>
+</div></header>
+<main id="top">
+<div class="wrap">
+<div class="hero">
+<div>
+<div class="kick">Spicetify extension</div>
+<h1>Your own <em>Spotify Wrapped</em> on PC. Any day of the year.</h1>
+<p class="lead">Yearly Rewind tracks what you listen to and turns it into scroll-through stories, top artists, songs and albums, a listening age, quizzes and a card made for sharing. Free, for Windows, Linux and macOS.</p>
+<div class="cta"><a class="btn go" href="#install">Install it</a><a class="btn" href="https://github.com/apolololo/spotify-wrapped-pc" rel="noopener">View on GitHub</a></div>
+<p class="fine">Free and ad-free. Your history stays on your computer. Not affiliated with Spotify.</p>
+</div>
+<div class="phones" aria-hidden="true">
+<img class="p1" src="site/top-artists.webp" alt="" width="450" height="800" loading="eager">
+<img class="p2" src="site/top-song.webp" alt="" width="450" height="800" loading="eager">
+<img class="p3" src="site/summary.webp" alt="" width="450" height="800" loading="eager">
+</div>
+</div>
+</div>
+
+<section id="features"><div class="wrap">
+<h2>Everything a Wrapped has, whenever you want it</h2>
+<p>No waiting for December. Yearly Rewind counts your listens as you play music and builds your recap on demand, for any year.</p>
+<div class="grid">
+<div class="card"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 2.6-6.4L3 8"/><path d="M3 3v5h5"/></svg><h3>Wrapped, any day</h3><p>Open your recap in January, in July or in December. It always shows your year so far.</p></div>
+<div class="card"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg><h3>Top lists and minutes</h3><p>Top artists, songs, albums and genres, total minutes, your first song of the year, your best streak.</p></div>
+<div class="card"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M10 18h4"/></svg><h3>Scroll-through stories</h3><p>Vertical stories with animated backgrounds, flip cards, guessing games and short song previews.</p></div>
+<div class="card"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12.5" r="8.5"/><path d="M12 7.5v5l3.4 2"/></svg><h3>Listening age and music status</h3><p>A fun listening age, a music personality such as Night Owl or Repeat King, and your music space.</p></div>
+<div class="card"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg><h3>Shareable card</h3><p>Download a ready-made image of your year, or any single story, with no buttons on it.</p></div>
+<div class="card"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 4v6c0 5-3.500 8.500-8 10-4.500-1.500-8-5-8-10V6z"/></svg><h3>No spoilers</h3><p>Your numbers and top lists are blurred in the menu until you choose to reveal them, so your Rewind stays a surprise.</p></div><div class="card"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 4v6c0 5-3.500 8.500-8 10-4.500-1.500-8-5-8-10V6z"/></svg><h3>Private by design</h3><p>Data stays in a folder you choose, with automatic backup and merge. No account, no server, no tracking.</p></div>
+</div>
+</div></section>
+
+<section id="preview"><div class="wrap">
+<h2>See it in action</h2>
+<p>Real screens from the extension. Scroll sideways to browse the stories.</p>
+<div class="shots" tabindex="0" aria-label="Story screenshots">
+<img src="site/intro.webp" alt="Yearly Rewind intro story showing the year and a scroll hint" width="450" height="800" loading="lazy">
+<img src="site/first-song.webp" alt="Your first song of the year story" width="450" height="800" loading="lazy">
+<img src="site/listening-age.webp" alt="Listening age story" width="450" height="800" loading="lazy">
+<img src="site/top-artists.webp" alt="Top artists collectible cards story" width="450" height="800" loading="lazy">
+<img src="site/quiz.webp" alt="Guess your number one artist quiz story" width="450" height="800" loading="lazy">
+<img src="site/top-song.webp" alt="Your number one song story" width="450" height="800" loading="lazy">
+<img src="site/top-songs.webp" alt="Top songs list story" width="450" height="800" loading="lazy">
+<img src="site/on-repeat.webp" alt="On repeat story" width="450" height="800" loading="lazy">
+<img src="site/music-status.webp" alt="Music status story" width="450" height="800" loading="lazy">
+<img src="site/summary.webp" alt="Summary card story" width="450" height="800" loading="lazy">
+</div>
+<div class="tri" style="margin-top:34px">
+<div><h3>The menu, spoiler-free</h3><p class="fine" style="margin-bottom:12px">Your numbers and top lists stay blurred until you click and confirm, so the Rewind stays a surprise.</p><img class="shot" src="site/menu.webp" alt="Yearly Rewind menu with blurred statistics" width="900" height="688" loading="lazy" style="margin-bottom:14px"><img class="shot" src="site/menu-revealed.webp" alt="Yearly Rewind menu with some statistics revealed" width="900" height="688" loading="lazy"></div>
+<div><h3>The shareable card</h3><p class="fine" style="margin-bottom:12px">One image, ready for your stories.</p><img class="shot" src="site/share-card.webp" alt="Shareable Yearly Rewind card" width="450" height="800" loading="lazy" style="max-width:320px"></div>
+</div>
+</div></section>
+
+<section id="install"><div class="wrap">
+<h2>Install Yearly Rewind</h2>
+<p>You need Spotify for desktop with <a href="https://spicetify.app" rel="noopener">Spicetify</a>. Pick the way you prefer.</p>
+<div class="tabs" role="tablist" aria-label="Install method">
+<button class="tab" role="tab" aria-selected="true" data-t="market">Marketplace</button>
+<button class="tab" role="tab" aria-selected="false" data-t="win">Windows command</button>
+<button class="tab" role="tab" aria-selected="false" data-t="unix">Linux and macOS command</button>
+<button class="tab" role="tab" aria-selected="false" data-t="file">Release file</button>
+</div>
+<div class="panel on" id="t-market">
+<ol><li>Open Spotify and the Spicetify <b>Marketplace</b>.</li><li>Search for <b>Yearly Rewind</b>.</li><li>Click <b>Install</b>. A new button appears in the top bar of Spotify.</li></ol>
+<p class="fine" style="margin-top:12px">First launch: choose your language and, if you want, a backup folder. You can change everything later in the menu.</p>
+</div>
+<div class="panel" id="t-win">
+<p class="fine">Open PowerShell and paste. It downloads the extension, puts it in the right folder, enables it and applies the change.</p>
+<div class="cmd"><code>irm https://raw.githubusercontent.com/apolololo/spotify-wrapped-pc/main/tools/install.ps1 | iex</code><button type="button">Copy</button></div>
+</div>
+<div class="panel" id="t-unix">
+<p class="fine">Open a terminal and paste.</p>
+<div class="cmd"><code>curl -fsSL https://raw.githubusercontent.com/apolololo/spotify-wrapped-pc/main/tools/install.sh | bash</code><button type="button">Copy</button></div>
+</div>
+<div class="panel" id="t-file">
+<ol><li>Download <b>yearly-rewind.js</b> from the <a href="https://github.com/apolololo/spotify-wrapped-pc/releases/latest" rel="noopener">latest release</a>.</li><li>Put it in the Spicetify <b>Extensions</b> folder (run <code>spicetify path userdata</code> to find it).</li><li>Run the two commands below.</li></ol>
+<div class="cmd"><code>spicetify config extensions yearly-rewind.js
+spicetify apply</code><button type="button">Copy</button></div>
+</div>
+</div></section>
+
+<section id="help"><div class="wrap">
+<h2>Help and commands</h2>
+<p>Quick answers. The full guide is in the <a href="https://github.com/apolololo/spotify-wrapped-pc#readme" rel="noopener">README</a>.</p>
+<details open><summary>How do I turn it off, back on, or remove it?</summary>
+<p>For a Marketplace install, use the Marketplace, Installed tab. For a manual install, paste these commands.</p>
+<div class="two">
+<div><div class="label">Windows (PowerShell)</div>
+<div class="cmd"><code>spicetify config extensions yearly-rewind.js-
+spicetify apply</code><button type="button">Copy</button></div>
+<div class="label">Remove the file for good</div>
+<div class="cmd"><code>spicetify config extensions yearly-rewind.js-
+Remove-Item "$(spicetify path userdata)\Extensions\yearly-rewind.js"
+spicetify apply</code><button type="button">Copy</button></div></div>
+<div><div class="label">Linux and macOS</div>
+<div class="cmd"><code>spicetify config extensions yearly-rewind.js- && spicetify apply</code><button type="button">Copy</button></div>
+<div class="label">Remove the file for good</div>
+<div class="cmd"><code>spicetify config extensions yearly-rewind.js- && rm -f "$(spicetify path userdata)/Extensions/yearly-rewind.js" && spicetify apply</code><button type="button">Copy</button></div></div>
+</div>
+<p>To turn it back on, remove the final dash: <code>yearly-rewind.js</code>.</p></details>
+<details><summary>Where is my data and how do I back it up?</summary><p>In the menu, My data, turn on automatic backup and pick a folder. Yearly Rewind creates a YearlyRewind/data folder inside it and updates it within seconds of each listen. You can change the folder, merge another one, or import data from another device.</p></details>
+<details><summary>Spotify does not show the folder permission window</summary><p>Spotify may stop showing it after several refusals. The menu offers a repair command that resets only the stored file permissions, after copying Spotify's settings file. Your history is never touched.</p>
+<div class="cmd"><code>irm https://raw.githubusercontent.com/apolololo/spotify-wrapped-pc/main/tools/reset-folder-access.ps1 | iex</code><button type="button">Copy</button></div>
+<div class="cmd"><code>curl -fsSL https://raw.githubusercontent.com/apolololo/spotify-wrapped-pc/main/tools/reset-folder-access.sh | bash</code><button type="button">Copy</button></div></details>
+<details><summary>How do updates work?</summary><p>The extension checks this repository for new versions. A popup shows what is new, and nothing is installed until you click Update. Your data is kept.</p></details>
+<details><summary>Is it safe? What does it send?</summary><ul><li>Your listening history stays on your computer, in the folder you choose.</li><li>It only contacts GitHub, to check for updates, and public music catalogs for short song previews.</li><li>It only writes inside the single folder you allow.</li></ul></details>
+<details><summary>Is it the real Spotify Wrapped?</summary><p>No. Yearly Rewind builds its own statistics from what you play while it is installed. It is an independent project, not affiliated with or endorsed by Spotify.</p></details>
+<details><summary>I found a bug or I have an idea</summary><p>Use the Report a bug and Suggest an idea links in the extension Settings, or open an issue on <a href="https://github.com/apolololo/spotify-wrapped-pc/issues" rel="noopener">GitHub</a>.</p></details>
+</div></section>
+
+<section id="links"><div class="wrap">
+<h2>Links</h2>
+<p>Made by justttapo. Free to use and to share.</p>
+<div class="links">
+<a class="link" href="https://github.com/apolololo/spotify-wrapped-pc" rel="noopener"><b>GitHub</b><span>Source, releases and issues</span><span>github.com/apolololo/spotify-wrapped-pc</span></a>
+<a class="link" href="https://x.com/justttapo" rel="noopener"><b>x.com/justttapo</b><span>News and updates from the author</span><span>@justttapo</span></a>
+<a class="link" href="https://github.com/apolololo/spotify-wrapped-pc/issues" rel="noopener"><b>Report or suggest</b><span>Bugs and ideas are welcome</span><span>Open an issue</span></a>
+<a class="link k" href="https://buymeacoffee.com/justttapo" rel="noopener"><b>Buy me a coffee</b><span>Free and ad-free. If you enjoy it, a small coffee is appreciated.</span><span>buymeacoffee.com/justttapo</span></a>
+</div>
+</div></section>
+</main>
+<footer><div class="wrap">
+<p>Yearly Rewind is an independent project, not affiliated with or endorsed by Spotify. Spotify Wrapped is a Spotify trademark. Copyright 2026 justttapo (apolololo). Free to use and to share with a link and credit. Modification, republishing and selling are not allowed, see the <a href="https://github.com/apolololo/spotify-wrapped-pc/blob/main/LICENSE" rel="noopener">license</a>.</p>
+<p><a href="https://github.com/apolololo/spotify-wrapped-pc" rel="noopener">GitHub</a> · <a href="https://x.com/justttapo" rel="noopener">x.com/justttapo</a> · <a href="https://buymeacoffee.com/justttapo" rel="noopener">Support</a></p>
+</div></footer>
+<script>
+document.querySelectorAll(".tab").forEach(function(tab){tab.addEventListener("click",function(){
+document.querySelectorAll(".tab").forEach(function(o){o.setAttribute("aria-selected",o===tab?"true":"false")});
+document.querySelectorAll(".panel").forEach(function(p){p.classList.toggle("on",p.id==="t-"+tab.dataset.t)})})});
+document.querySelectorAll(".cmd button").forEach(function(button){button.addEventListener("click",function(){
+var text=button.parentNode.querySelector("code").textContent;
+var done=function(){button.textContent="Copied";setTimeout(function(){button.textContent="Copy"},1600)};
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done,function(){})}
+else{var area=document.createElement("textarea");area.value=text;document.body.append(area);area.select();try{document.execCommand("copy");done()}catch(e){}area.remove()}})});
+</script>
+</body>
+</html>

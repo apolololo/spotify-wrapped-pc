@@ -1,0 +1,10 @@
+{
+	"name": "Yearly Rewind - Wrapped for PC",
+	"description": "Your own Spotify Wrapped, any time of the year: listening stats, top artists, songs, albums and genres, animated stories and a shareable card.",
+	"preview": "preview.png",
+	"main": "yearly-rewind.js",
+	"branch": "main",
+	"readme": "README.md",
+	"authors": [{ "name": "justttapo", "url": "https://x.com/justttapo" }],
+	"tags": ["wrapped", "wrapped pc", "spotify wrapped", "stats", "listening stats", "year in review", "rewind"]
+}

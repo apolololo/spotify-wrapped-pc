@@ -1,17 +1,15 @@
 {
-	"version": "1.0.1",
+	"version": "1.0.2",
 	"changelog": {
 		"en": [
-			"Spoiler protection: your numbers and top lists in My year are blurred until you click and confirm",
-			"They are hidden again every time you close the menu",
-			"Top 5 lists are now perfectly aligned",
-			"Lighter on memory"
+			"New report form in Settings: it detects your Spotify, Spicetify and system versions and prepares a tidy message for GitHub",
+			"Pick your system from a scrolling list (Windows, macOS, many Linux distributions)",
+			"New Suggest an idea form with the same tidy message"
 		],
 		"fr": [
-			"Protection anti-spoil : tes chiffres et tes tops dans Mon année sont floutés jusqu'à ce que tu cliques et confirmes",
-			"Ils sont masqués de nouveau à chaque fermeture du menu",
-			"Les top 5 sont maintenant parfaitement alignés",
-			"Plus léger en mémoire"
+			"Nouveau formulaire de signalement dans les Réglages : il détecte tes versions de Spotify, Spicetify et ton système, puis prépare un message bien rangé pour GitHub",
+			"Choisis ton système dans une liste défilante (Windows, macOS, de nombreuses distributions Linux)",
+			"Nouveau formulaire Proposer une idée avec le même message rangé"
 		]
 	},
 	"fixes": {

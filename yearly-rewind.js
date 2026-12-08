@@ -1,6 +1,6 @@
 // NAME: Yearly Rewind - Wrapped for PC
 // DESCRIPTION: Listening stats and an animated year-in-review for Spotify. Not affiliated with Spotify.
-// VERSION: 1.0.1
+// VERSION: 1.0.2
 // AUTHOR: justttapo (https://x.com/justttapo)
 // SOURCE: https://github.com/apolololo/spotify-wrapped-pc
 // Copyright (c) 2026 justttapo (apolololo). All rights reserved. See LICENSE.
@@ -21,12 +21,12 @@
 	const AUTHOR_URL = "https://x.com/justttapo";
 	const REPO_URL = "https://github.com/apolololo/spotify-wrapped-pc";
 	const RAW_URL = "https://raw.githubusercontent.com/apolololo/spotify-wrapped-pc/main/";
-	const VERSION = "1.0.1";
+	const VERSION = "1.0.2";
 	const RELEASE = {
 		version: VERSION,
 		changelog: {
-			en: ["Spoiler protection: your numbers and top lists in My year are blurred until you click and confirm", "They are hidden again every time you close the menu", "Top 5 lists are now perfectly aligned", "Lighter on memory"],
-			fr: ["Protection anti-spoil : tes chiffres et tes tops dans Mon année sont floutés jusqu'à ce que tu cliques et confirmes", "Ils sont masqués de nouveau à chaque fermeture du menu", "Les top 5 sont maintenant parfaitement alignés", "Plus léger en mémoire"],
+			en: ["New report form in Settings: it detects your Spotify, Spicetify and system versions and prepares a tidy message for GitHub", "Pick your system from a scrolling list (Windows, macOS, many Linux distributions)", "New Suggest an idea form with the same tidy message"],
+			fr: ["Nouveau formulaire de signalement dans les Réglages : il détecte tes versions de Spotify, Spicetify et ton système, puis prépare un message bien rangé pour GitHub", "Choisis ton système dans une liste défilante (Windows, macOS, de nombreuses distributions Linux)", "Nouveau formulaire Proposer une idée avec le même message rangé"],
 		},
 		fixes: { en: [], fr: [] },
 	};
@@ -1065,6 +1065,24 @@ a.yr-primary,a.yr-primary:hover{color:#04210f}
 .yr-dot.on{background:#1ed760}
 .yr-content>*{max-width:100%;min-width:0}
 .yr-sub{overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.yr-rform{align-items:stretch;text-align:left;gap:10px;width:min(560px,94vw)}
+.yr-rform h2{text-align:center}
+.yr-rform>.yr-muted{text-align:center}
+.yr-rbox{display:flex;flex-direction:column;gap:5px;min-width:0}
+.yr-rbox>label{font-size:12px;font-weight:700;opacity:.8}
+.yr-rfield{width:100%;box-sizing:border-box;padding:9px 11px;border-radius:10px;border:1px solid rgba(255,255,255,.16);background:rgba(0,0,0,.35);color:#fff;font:13px/1.4 inherit;outline:none}
+.yr-rfield:focus{border-color:#4cf08a}
+.yr-rarea{resize:vertical;min-height:90px}
+.yr-rpreview{font:11px/1.45 Consolas,monospace;opacity:.85;min-height:150px}
+.yr-rcount{align-self:flex-end;opacity:.6;font-size:11px}
+.yr-rpills{display:flex;gap:6px;overflow-x:auto;padding:2px 0 6px;scrollbar-width:thin}
+.yr-rpill{flex:none;padding:6px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);color:#fff;font-size:12px;font-weight:600;cursor:pointer;white-space:nowrap}
+.yr-rpill:hover{background:rgba(255,255,255,.12)}
+.yr-rpill.on{background:rgba(76,240,138,.22);border-color:#4cf08a}
+.yr-rtwin{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.yr-rnote{font-size:11px;opacity:.7}
+.yr-rprev summary{cursor:pointer;font-size:12px;font-weight:600;opacity:.8;margin-bottom:6px}
+.yr-rform .yr-actions{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center}
 .yr-confirm{z-index:60}
 .yr-big{width:min(54cqw,30cqh);height:min(54cqw,30cqh)}
 .yr-mid{font-size:15cqw}
@@ -1503,7 +1521,7 @@ a.yr-primary,a.yr-primary:hover{color:#04210f}
 		overlay.setAttribute("role", "dialog");
 		overlay.setAttribute("aria-modal", "true");
 		const key = (e) => {
-			if (e.target?.tagName === "INPUT" && e.key !== "Escape") return;
+			if (/^(INPUT|TEXTAREA)$/.test(e.target?.tagName) && e.key !== "Escape") return;
 			e.stopPropagation();
 			const layer = overlay.querySelector(".yr-confirm");
 			if (e.key === "Escape") {
@@ -2670,7 +2688,7 @@ a.yr-primary,a.yr-primary:hover{color:#04210f}
 	const REPAIR_COMMAND = OS === "win" ? "irm https://raw.githubusercontent.com/apolololo/spotify-wrapped-pc/main/tools/reset-folder-access.ps1 | iex" : "curl -fsSL https://raw.githubusercontent.com/apolololo/spotify-wrapped-pc/main/tools/reset-folder-access.sh | bash";
 	const accessFailures = () => Number(store.get("access-failures") || 0);
 
-	async function copyText(text) {
+	async function copyText(text, done) {
 		try { await navigator.clipboard.writeText(text); }
 		catch {
 			const area = el("textarea", {});
@@ -2681,7 +2699,7 @@ a.yr-primary,a.yr-primary:hover{color:#04210f}
 			area.remove();
 			if (!copied) return notify(t("Copie impossible : sélectionne la commande à la main.", "Could not copy: select the command by hand."), true);
 		}
-		notify(t("Commande copiée ✔", "Command copied ✔"));
+		notify(done || t("Commande copiée ✔", "Command copied ✔"));
 	}
 
 	function repairBox() {
@@ -3496,11 +3514,90 @@ a.yr-primary,a.yr-primary:hover{color:#04210f}
 		function command(label, text) {
 			return div("yr-cmd", div("yr-muted", label), div("yr-cmdrow", el("code", {}, text), button(t("Copier", "Copy"), () => copyText(text))));
 		}
-		const issueUrl = (template) => {
+		function reportDialog(kind) {
+			const bug = kind === "bug";
+			const LIMIT = { title: 100, msg: 3000, url: 7000 };
+			const win = [["win11", "Windows 11"], ["win10", "Windows 10"], ["win", t("Windows (autre)", "Windows (other)")]];
+			const lin = [["ubuntu", "Ubuntu"], ["debian", "Debian"], ["fedora", "Fedora"], ["arch", "Arch Linux"], ["mint", "Linux Mint"], ["manjaro", "Manjaro"], ["opensuse", "openSUSE"], ["pop", "Pop!_OS"], ["nixos", "NixOS"], ["linux", t("Linux (autre)", "Linux (other)")]];
+			const osList = [...win, ["mac", "macOS"], ...lin];
+			const sources = { win: [["official", t("Installateur officiel", "Official installer")], ["store", "Microsoft Store"]], linux: [["flatpak", "Flatpak"], ["snap", "Snap"], ["other", t("Paquet, AUR ou autre", "Package, AUR or other")]] };
 			const { manual, market } = installInfo();
-			const params = new URLSearchParams({ template, version: VERSION, system: `${{ win: "Windows", mac: "macOS", linux: "Linux" }[OS]}, ${market ? "Marketplace" : manual ? "manual install" : "unknown install"}` });
-			return `${REPO_URL}/issues/new?${params}`;
-		};
+			const family = (v) => v.startsWith("win") ? "win" : v === "mac" ? "mac" : "linux";
+			const s = {
+				title: "", msg: "", where: "", freq: "", src: "",
+				os: OS === "win" ? "win" : OS === "mac" ? "mac" : "linux",
+				install: market ? "market" : manual ? "manual" : "unknown",
+				spotify: String(window.Spicetify?.Platform?.version || "").trim(),
+				spicetify: String(window.Spicetify?.Config?.version || "").trim(),
+			};
+			try {
+				navigator.userAgentData?.getHighEntropyValues(["platformVersion"]).then((h) => {
+					if (OS === "win" && s.os === "win") { s.os = parseInt(h.platformVersion, 10) >= 13 ? "win11" : "win10"; build(); }
+				}).catch(() => {});
+			} catch {}
+			const names = (list) => Object.fromEntries(list);
+			const labelOf = (list, v) => names(list)[v] || "";
+			const chips = (list, get, set, tone) => div("yr-rpills" + (tone ? " " + tone : ""), ...list.map(([v, text]) =>
+				el("button", { type: "button", class: "yr-rpill" + (get() === v ? " on" : ""), "aria-pressed": String(get() === v), onclick: () => { set(get() === v && tone === "opt" ? "" : v); build(); } }, text)));
+			const where = [["menu", t("Menu", "Menu")], ["stories", "Stories"], ["home", t("Mon année", "My year")], ["data", t("Mes données", "My data")], ["settings", t("Réglages", "Settings")], ["backup", t("Sauvegarde", "Backup")], ["update", t("Mise à jour", "Update")], ["other", t("Autre", "Other")]];
+			const freq = [["always", t("À chaque fois", "Every time")], ["sometimes", t("Parfois", "Sometimes")], ["once", t("Une seule fois", "Only once")]];
+			const clean = (x) => String(x || "").replace(/\r/g, "").trim();
+			const message = () => {
+				const sys = labelOf(osList, s.os) + (s.src ? ` (${labelOf([...sources.win, ...sources.linux], s.src)})` : "");
+				const install = { market: "Marketplace", manual: "Manual install", unknown: "Unknown" }[s.install];
+				const rows = [["Extension", VERSION], ["Spotify", s.spotify || "unknown"], ["Spicetify", s.spicetify || "unknown"], ["System", sys], ["Install", install], ["Language", lang === "fr" ? "Français" : "English"]];
+				if (bug && s.where) rows.push(["Where", labelOf(where, s.where)]);
+				if (bug && s.freq) rows.push(["Happens", labelOf(freq, s.freq)]);
+				return [bug ? "## What happened" : "## Idea", clean(s.msg) || "_(no message)_", "", "## Details", "| | |", "|---|---|", ...rows.map(([k, v]) => `| ${k} | ${v} |`), "", "_Sent from Yearly Rewind_"].join("\n");
+			};
+			const issue = () => {
+				const title = (bug ? "Bug: " : "Idea: ") + clean(s.title);
+				const body = message();
+				const base = `${REPO_URL}/issues/new?labels=${bug ? "bug" : "enhancement"}&title=${encodeURIComponent(title)}`;
+				const full = `${base}&body=${encodeURIComponent(body)}`;
+				return full.length <= LIMIT.url ? { url: full, whole: true } : { url: `${base}&body=${encodeURIComponent("Paste the message copied from Yearly Rewind here.")}`, whole: false };
+			};
+			const layer = div("yr-confirm");
+			const send = el("a", { class: "yr-btn yr-primary", target: "_blank", rel: "noopener noreferrer", onclick: () => {
+				if (!clean(s.msg)) return notify(t("Écris d'abord ton message.", "Write your message first."), true);
+				if (!issue().whole) copyText(message(), t("Message copié : colle-le dans la page GitHub ✔", "Message copied: paste it into the GitHub page ✔"));
+			} }, t("Ouvrir sur GitHub", "Open on GitHub"));
+			function build() {
+				const input = (key, max, ph) => Object.assign(el("input", { type: "text", class: "yr-rfield", maxlength: max, placeholder: ph, value: s[key] }), { oninput: (e) => { s[key] = e.target.value; sync(); } });
+				const counter = el("small", { class: "yr-rcount" });
+				const area = Object.assign(el("textarea", { class: "yr-rfield yr-rarea", maxlength: LIMIT.msg, rows: 5, placeholder: bug ? t("Ce que tu as fait, ce que tu as vu, ce que tu attendais.", "What you did, what you saw, what you expected.") : t("Ce que tu aimerais voir, et pourquoi.", "What you would like to see, and why.") }), { value: s.msg });
+				const preview = el("textarea", { class: "yr-rfield yr-rarea yr-rpreview", readonly: "", rows: 8 });
+				const sync = () => {
+					counter.textContent = `${s.msg.length} / ${LIMIT.msg}`;
+					preview.value = message();
+					send.href = issue().url;
+				};
+				area.oninput = (e) => { s.msg = e.target.value; sync(); };
+				const family_ = family(s.os);
+				const box = div("yr-dialog yr-rform",
+					el("h2", {}, bug ? t("Signaler un bug", "Report a bug") : t("Proposer une idée", "Suggest an idea")),
+					div("yr-muted", bug ? t("Remplis, puis ouvre GitHub : tout est déjà rangé pour toi.", "Fill it in, then open GitHub: everything is already organised for you.") : t("Décris ton idée, le reste est préparé pour toi.", "Describe your idea, the rest is prepared for you.")),
+					div("yr-rbox", el("label", {}, t("Titre court", "Short title")), input("title", LIMIT.title, bug ? t("Ex : les stories ne se lancent pas", "E.g. stories do not start") : t("Ex : une story sur mes artistes du soir", "E.g. a story about my evening artists"))),
+					div("yr-rbox", el("label", {}, t("Ton message", "Your message")), area, counter),
+					bug ? div("yr-rbox", el("label", {}, t("Où ça arrive ?", "Where does it happen?")), chips(where, () => s.where, (v) => { s.where = v; }, "opt")) : null,
+					bug ? div("yr-rbox", el("label", {}, t("Fréquence", "How often")), chips(freq, () => s.freq, (v) => { s.freq = v; }, "opt")) : null,
+					div("yr-rbox", el("label", {}, t("Ton système (fais défiler)", "Your system (scroll)")), chips(osList, () => s.os, (v) => { s.os = v; s.src = ""; })),
+					sources[family_] ? div("yr-rbox", el("label", {}, family_ === "win" ? t("Spotify installé via", "Spotify installed via") : t("Spotify installé via", "Spotify installed via")), chips(sources[family_], () => s.src, (v) => { s.src = v; }, "opt")) : null,
+					div("yr-rbox", el("label", {}, t("Installation de l'extension", "Extension install")), chips([["market", "Marketplace"], ["manual", t("Manuelle", "Manual")], ["unknown", t("Je ne sais pas", "Not sure")]], () => s.install, (v) => { s.install = v; })),
+					div("yr-rtwin", div("yr-rbox", el("label", {}, "Spotify"), input("spotify", 40, t("Ex : 1.2.60", "E.g. 1.2.60"))), div("yr-rbox", el("label", {}, "Spicetify"), input("spicetify", 40, t("Ex : 2.40.0", "E.g. 2.40.0")))),
+					div("yr-muted yr-rnote", t(`Extension ${VERSION} remplie automatiquement. Les versions vides n'ont pas pu être lues : tu peux les taper.`, `Extension ${VERSION} is filled in automatically. Empty versions could not be read: you can type them.`)),
+					el("details", { class: "yr-rprev" }, el("summary", {}, t("Voir le message qui sera envoyé", "See the message that will be sent")), preview),
+					div("yr-muted yr-rnote", t("Il faut un compte GitHub gratuit. Dans la page GitHub, tu peux coller une capture avec Ctrl+V. Pas de compte ? Copie le message et envoie-le moi sur X.", "A free GitHub account is needed. On the GitHub page you can paste a screenshot with Ctrl+V. No account? Copy the message and send it to me on X.")),
+					div("yr-actions", send, dialogButton(t("Copier le message", "Copy the message"), () => { if (!clean(s.msg)) return notify(t("Écris d'abord ton message.", "Write your message first."), true); copyText(message(), t("Message copié ✔", "Message copied ✔")); }), link(t("Me joindre sur X", "Reach me on X"), AUTHOR_URL), dialogButton(t("Fermer", "Close"), () => layer.remove())));
+				const keep = layer.querySelector(".yr-dialog")?.scrollTop || 0;
+				layer.replaceChildren(box);
+				box.scrollTop = keep;
+				sync();
+			}
+			build();
+			panel.closest(".yr-overlay").append(layer);
+			return layer;
+		}
 
 		function installInfo() {
 			let manual = false, market = false;
@@ -3552,7 +3649,8 @@ a.yr-primary,a.yr-primary:hover{color:#04210f}
 				el("h3", {}, "Yearly Rewind"),
 				div("yr-muted", t("Développé par ", "Developed by "), link(`${AUTHOR} (x.com)`, AUTHOR_URL)),
 				div("yr-row", link("GitHub", REPO_URL), link("X / Twitter", AUTHOR_URL)),
-				div("yr-row", link(t("Signaler un bug", "Report a bug"), issueUrl("bug_report.yml")), link(t("Proposer une idée", "Suggest an idea"), issueUrl("feature_request.yml")))),
+				div("yr-row", button(t("Signaler un bug", "Report a bug"), () => reportDialog("bug")), button(t("Proposer une idée", "Suggest an idea"), () => reportDialog("idea"))),
+				div("yr-muted yr-small", t("Un formulaire prépare un message rangé avec tes versions et ton système, à envoyer sur GitHub.", "A form prepares a tidy message with your versions and system, to send on GitHub."))),
 				advanced()];
 		}
 

@@ -68,7 +68,11 @@ spicetify apply
 On Linux and macOS, use `&&` between commands and `rm -f "$(spicetify path userdata)/Extensions/yearly-rewind.js"` instead of `Remove-Item`. The `-` at the end of the first command is intentional. A Marketplace install is removed from the Marketplace itself (Installed tab). Your listening data is not stored in this file.
 
 ## Questions, bugs and ideas
-Use [Issues](https://github.com/apolololo/spotify-wrapped-pc/issues), or the **Report a bug** and **Suggest an idea** links in **Settings**: they open a form already filled with your version and system.
+In **Settings**, **Report a bug** and **Suggest an idea** open a small form. It reads your Spotify, Spicetify and system versions for you (and lets you pick them in a scrolling list if they cannot be read, including many Linux distributions), then builds a tidy message with your text at the top and the details below. You can open it on GitHub, already filled in, or copy it. A free GitHub account is needed to post; you can paste a screenshot with Ctrl+V on the GitHub page. No account? Copy the message and send it to [@justttapo](https://x.com/justttapo).
+
+<img src="https://raw.githubusercontent.com/apolololo/spotify-wrapped-pc/main/docs/report-bug.png" alt="Report a bug form" width="420">
+
+You can also use [Issues](https://github.com/apolololo/spotify-wrapped-pc/issues) directly. Limits: 100 characters for the title and 3000 for the message.
 
 ## Privacy and safety
 - Your listening history stays on your computer, in the folder you choose. Nothing is sent to any server of mine.

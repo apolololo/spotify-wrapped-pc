@@ -1,15 +1,17 @@
 {
-	"version": "1.0.2",
+	"version": "1.0.3",
 	"changelog": {
 		"en": [
-			"New report form in Settings: it detects your Spotify, Spicetify and system versions and prepares a tidy message for GitHub",
-			"Pick your system from a scrolling list (Windows, macOS, many Linux distributions)",
-			"New Suggest an idea form with the same tidy message"
+			"Bug button at the top right of the menu to report a problem in one click",
+			"Report form is smoother: choosing an option no longer reloads the window",
+			"You can tick I don't know the version if Spotify or Spicetify versions are not detected",
+			"Removed the Spotify installer question, which was not needed"
 		],
 		"fr": [
-			"Nouveau formulaire de signalement dans les Réglages : il détecte tes versions de Spotify, Spicetify et ton système, puis prépare un message bien rangé pour GitHub",
-			"Choisis ton système dans une liste défilante (Windows, macOS, de nombreuses distributions Linux)",
-			"Nouveau formulaire Proposer une idée avec le même message rangé"
+			"Bouton bug en haut à droite du menu pour signaler un problème en un clic",
+			"Formulaire de signalement plus fluide : choisir une option ne recharge plus la fenêtre",
+			"Tu peux cocher Je ne connais pas la version si Spotify ou Spicetify ne sont pas détectés",
+			"Question sur l'installateur de Spotify retirée, elle ne servait à rien"
 		]
 	},
 	"fixes": {

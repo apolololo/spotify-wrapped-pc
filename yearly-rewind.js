@@ -1,6 +1,6 @@
 // NAME: Yearly Rewind - Wrapped for PC
 // DESCRIPTION: Listening stats and an animated year-in-review for Spotify. Not affiliated with Spotify.
-// VERSION: 1.1.1
+// VERSION: 1.1.2
 // AUTHOR: justttapo (https://x.com/justttapo)
 // SOURCE: https://github.com/apolololo/spotify-wrapped-pc
 // Copyright (c) 2026 justttapo (apolololo). All rights reserved. See LICENSE.
@@ -12,21 +12,46 @@
 		setTimeout(yearlyRewind, 300);
 		return;
 	}
+	const VERSION = "1.1.2";
 	if (window.YearlyRewind) {
-		S.showNotification?.("Yearly Rewind is installed twice: remove the manual copy.", true);
-		return;
+		const first = window.YearlyRewind;
+		window.yearlyRewindConflict = { versions: [String(first.version || ""), VERSION] };
+		S.showNotification?.("Yearly Rewind is installed twice. Open Yearly Rewind to fix it.", true);
+		if (first.aware) return;
+		window.yearlyRewindTakeover = true;
+	}
+	const LOG = [];
+	const logLine = (level, args) => {
+		try {
+			const text = args.map((a) => {
+				if (a instanceof Error) return `${a.name}: ${a.message}${a.stack ? " @ " + String(a.stack).split("\n")[1]?.trim() : ""}`;
+				if (typeof a === "string") return a;
+				try { return JSON.stringify(a); } catch { return String(a); }
+			}).join(" ").slice(0, 260);
+			LOG.push(`${new Date().toISOString().slice(11, 19)} ${level} ${text}`);
+			if (LOG.length > 40) LOG.shift();
+		} catch {}
+	};
+	const log = { error: (...a) => { logLine("ERROR", a); console.error(...a); }, warn: (...a) => { logLine("WARN", a); console.warn(...a); } };
+	if (!window.yearlyRewindListen) {
+		window.yearlyRewindListen = true;
+		const onFail = (e) => {
+			const m = String(e.error?.stack || e.reason?.stack || e.filename || "");
+			if (/yearly|rewind|openDashboard|launch|playScroll/i.test(m)) logLine("UNCAUGHT", [e.error || e.reason || e.message]);
+		};
+		window.addEventListener("error", onFail);
+		window.addEventListener("unhandledrejection", onFail);
 	}
 
 	const AUTHOR = "@justttapo";
 	const AUTHOR_URL = "https://x.com/justttapo";
 	const REPO_URL = "https://github.com/apolololo/spotify-wrapped-pc";
 	const RAW_URL = "https://raw.githubusercontent.com/apolololo/spotify-wrapped-pc/main/";
-	const VERSION = "1.1.1";
 	const RELEASE = {
 		version: VERSION,
 		changelog: {
-			en: ["New story: your heart in music, just for fun. It is computed only when you open your Rewind, never in the background", "Calendar, top songs and music space stories fixed: texts no longer split, no crack behind the numbers, shorter space names", "New share image: darker, with a real card design and colors taken from your covers", "Card corner symbols are now placed cleanly"],
-			fr: ["Nouvelle story : ton cœur en musique, pour rire. Elle est calculée seulement quand tu ouvres ton Rewind, jamais en arrière-plan", "Stories calendrier, top titres et espace musical corrigées : textes qui ne se coupent plus, plus de fissure derrière les chiffres, noms d'espaces plus courts", "Nouvelle image à partager : plus sombre, avec un vrai design de cartes et des couleurs tirées de tes pochettes", "Symboles dans les coins des cartes mieux placés"],
+			en: ["Double install detected: a red message on every tab asks you to keep the Marketplace or the manual copy, explains which versions are installed (same, behind or ahead) and gives the commands to run", "New share image: a poster design, with the total minutes in its own band, play counts aligned on the right and the signature kept inside the frame", "Podcast and audiobook stories are always there: if you did not listen, a short friendly message replaces the stats", "When there is no data yet or something fails, a clear window explains why (and how to import your history) instead of a short message; the bug report now includes an automatic error log and a field to paste Spotify's console", "Close buttons now sit in the top right corner of every window", "Compatible with data saved by every version since 1.0.0"],
+			fr: ["Double installation détectée : un message rouge sur chaque onglet te demande de garder le Marketplace ou la copie manuelle, indique quelles versions sont installées (identiques, en retard ou à jour) et donne les commandes à lancer", "Nouvelle image à partager : un design d'affiche, avec le total de minutes dans son propre bandeau, les nombres d'écoutes alignés à droite et la signature bien dans le cadre", "Les stories podcasts et livres audio sont toujours là : si tu n'en as pas écouté, un petit message sympa remplace les stats", "Quand il n'y a pas encore de données ou qu'un problème survient, une fenêtre claire explique pourquoi (et comment importer ton historique) au lieu d'un court message ; le signalement de bug contient maintenant un journal d'erreurs automatique et un champ pour coller la console de Spotify", "Les boutons Fermer sont maintenant en haut à droite de chaque fenêtre", "Compatible avec les données enregistrées par toutes les versions depuis la 1.0.0"],
 		},
 		fixes: { en: [], fr: [] },
 	};
@@ -43,7 +68,7 @@
 		if (accepted.code) {
 			try { return void new Function(accepted.code)(); }
 			catch (e) {
-				if (!(e instanceof EvalError)) console.warn("[Rewind] saved update ignored", e);
+				if (!(e instanceof EvalError)) log.warn("[Rewind] saved update ignored", e);
 				else return loadRelease(accepted.version);
 			}
 		} else return loadRelease(accepted.version);
@@ -89,7 +114,7 @@
 
 	const store = {
 		get(k) { try { return localStorage.getItem("yearly-rewind:" + k); } catch { return null; } },
-		set(k, v) { try { localStorage.setItem("yearly-rewind:" + k, v); } catch (e) { console.warn("[Rewind]", e); } },
+		set(k, v) { try { localStorage.setItem("yearly-rewind:" + k, v); } catch (e) { log.warn("[Rewind]", e); } },
 		del(k) { try { localStorage.removeItem("yearly-rewind:" + k); } catch {} },
 	};
 
@@ -210,7 +235,7 @@
 			const done = new Set(list.map((p) => p.id + "|" + p.ms));
 			setJournal(journal().filter((p) => !done.has(p.id + "|" + p.ms)));
 			markDirty(list);
-		})().catch((e) => console.error("[Rewind] save failed, will retry", e)).finally(() => (flushing = null));
+		})().catch((e) => log.error("[Rewind] save failed, will retry", e)).finally(() => (flushing = null));
 		return flushing;
 	}
 
@@ -220,7 +245,7 @@
 			setJournal([...journal().filter((p) => p.id !== rec.id), rec]);
 			store.del("pending");
 			putPlays([rec]).then(() => markDirty([rec]))
-				.catch((e) => console.error("[Rewind] save failed, will retry", e)).finally(flush);
+				.catch((e) => log.error("[Rewind] save failed, will retry", e)).finally(flush);
 		}
 		session = null;
 	}
@@ -238,7 +263,7 @@
 		return Math.min(gap, moved >= 0 ? moved : remaining);
 	}
 
-	const trackingOn = () => !!store.get("setup") && store.get("tracking") !== "off";
+	const trackingOn = () => !!store.get("setup") && store.get("tracking") !== "off" && !window.yearlyRewindTakeover;
 
 	async function closeDb() {
 		const open = dbPromise;
@@ -273,7 +298,7 @@
 			track = currentTrack();
 			progress = S.Player.getProgress?.() || 0;
 			playing = !!S.Player.isPlaying?.() && !S.Player.data?.isBuffering;
-		} catch (e) { console.warn("[Rewind] player not ready", e); }
+		} catch (e) { log.warn("[Rewind] player not ready", e); }
 
 		if (session && wasPlaying) {
 			const add = listened(gap, track, progress);
@@ -315,7 +340,7 @@
 		try {
 			const rec = JSON.parse(raw);
 			if (rec?.id) setJournal([...journal().filter((p) => p.id !== rec.id), rec]);
-		} catch (e) { console.warn("[Rewind] unreadable pending entry", e); }
+		} catch (e) { log.warn("[Rewind] unreadable pending entry", e); }
 		store.del("pending");
 		return flush();
 	}
@@ -422,11 +447,11 @@
 				await putPlays(fresh);
 				added += fresh.length;
 			} catch (e) {
-				console.error("[Rewind] import", file.name, e);
+				log.error("[Rewind] import", file.name, e);
 				failed++;
 			}
 		}
-		if (added) autoBackup(true).catch(console.warn);
+		if (added) autoBackup(true).catch(log.warn);
 		return { added, failed };
 	}
 
@@ -506,7 +531,7 @@
 	let backupChain = Promise.resolve();
 	function autoBackup(force = false) {
 		backupChain = backupChain.then(() => runBackup(force)).catch((e) => {
-			console.error("[Rewind] automatic backup", e);
+			log.error("[Rewind] automatic backup", e);
 			return "error";
 		});
 		return backupChain;
@@ -518,7 +543,7 @@
 			backupTimer = 0;
 			lastBackup = Date.now();
 			const status = await autoBackup();
-			if ((status === "permission" || status === "error") && store.get("setup")) await ensureAccess().catch(console.warn);
+			if ((status === "permission" || status === "error") && store.get("setup")) await ensureAccess().catch(log.warn);
 		}, 250);
 	}
 
@@ -532,7 +557,7 @@
 			await putPlays(fresh);
 			return fresh.length;
 		} catch (e) {
-			console.warn("[Rewind] skipped", name, e);
+			log.warn("[Rewind] skipped", name, e);
 			return null;
 		}
 	}
@@ -572,7 +597,7 @@
 					files++;
 					added += count;
 				}
-			} catch (e) { console.warn("[Rewind] unreadable folder", e); }
+			} catch (e) { log.warn("[Rewind] unreadable folder", e); }
 		}
 		return { added, files, partial: seen >= SEARCH_LIMIT };
 	}
@@ -598,7 +623,7 @@
 		const old = await folderHandle();
 		let added = 0;
 		if (old && !(await sameFolder(old, dir).catch(() => false))) {
-			try { if (await folderAllowed(old)) { added += (await searchBackups(old)).added; previousFolder = old; } } catch (e) { console.warn("[Rewind] old folder", e); }
+			try { if (await folderAllowed(old)) { added += (await searchBackups(old)).added; previousFolder = old; } } catch (e) { log.warn("[Rewind] old folder", e); }
 		}
 		added += await restoreFolder(dir);
 		await tx("cache", "readwrite", (x) => x.put(dir, "backup-folder"));
@@ -639,7 +664,7 @@
 			await target.removeEntry(name);
 			return "ok";
 		} catch (e) {
-			console.warn("[Rewind] access test", e);
+			log.warn("[Rewind] access test", e);
 			return e.name === "NotAllowedError" ? "permission" : "error";
 		}
 	}
@@ -933,6 +958,10 @@
 .yr-body{flex:1;min-height:0;overflow-y:auto;scrollbar-gutter:stable;margin-top:4px;padding-right:4px}
 .yr-body .yr-actions .yr-btn{min-width:118px}
 .yr-dialog{width:min(480px,92vw);max-height:90vh;overflow:auto;display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center;padding:30px;border-radius:30px;background:radial-gradient(120% 90% at 0% 0%,rgba(130,80,255,.34),transparent 60%),rgba(30,30,42,.88);border:1px solid rgba(255,255,255,.16);box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 40px 100px rgba(0,0,0,.55);animation:yr-up .35s ease both}
+.yr-dialog{position:relative}
+.yr-dx{position:absolute;top:12px;right:12px;width:32px;height:32px;padding:6px;border-radius:50%;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.08);color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:2}
+.yr-dx:hover{background:rgba(255,255,255,.2)}
+.yr-dx svg{width:100%;height:100%}
 .yr-dialog h2{margin:0;font-size:22px;font-weight:800;color:#fff}
 .yr-icon{font-size:40px;line-height:1}
 .yr-setup{height:min(520px,92vh);justify-content:safe center}
@@ -1134,6 +1163,7 @@ a.yr-primary,a.yr-primary:hover{color:#04210f}
 .yr-rfield{width:100%;box-sizing:border-box;padding:9px 11px;border-radius:10px;border:1px solid rgba(255,255,255,.16);background:rgba(0,0,0,.35);color:#fff;font:13px/1.4 inherit;outline:none}
 .yr-rfield:focus{border-color:#4cf08a}
 .yr-rarea{resize:vertical;min-height:90px}
+.yr-rlog{font:12px/1.4 ui-monospace,Consolas,monospace;min-height:70px;white-space:pre}
 .yr-rpreview{font:11px/1.45 Consolas,monospace;opacity:.85;min-height:150px}
 .yr-rcount{align-self:flex-end;opacity:.6;font-size:11px}
 .yr-rpills{display:flex;gap:6px;overflow-x:auto;padding:2px 0 6px;scrollbar-width:thin}
@@ -1556,6 +1586,16 @@ a.yr-primary,a.yr-primary:hover{color:#04210f}
 .yr-hrs{display:flex;flex-direction:column;align-items:center;gap:1cqh;font:700 4.2cqw var(--disp);text-align:center}
 .yr-hrs span{white-space:nowrap}
 .yr-sec.no-tear .yr-tear{display:none}
+.yr-conflict{display:flex;flex-direction:column;gap:12px;text-align:left}
+.yr-calert{padding:14px 16px;border-radius:14px;background:#b3122f;color:#fff;border:2px solid #ff5e7a;font-size:14px;line-height:1.45}
+.yr-calert strong{display:block;font-size:17px;margin-bottom:4px}
+.yr-cpick{display:flex;flex-wrap:wrap;gap:8px}
+.yr-cpick .yr-btn.on{background:#fff;color:#12101c}
+.yr-cchoice{display:flex;flex-direction:column;gap:8px;padding:2px 0 0 12px;border-left:3px solid #ff5e7a}
+.yr-cchoice h3{margin:0;font-size:15px}
+.yr-cchoice ol{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:4px;font-size:13px;line-height:1.45;color:rgba(255,255,255,.85)}
+.yr-cdont{color:#ff9db0}
+.yr-locked .yr-tabs{box-shadow:inset 0 -3px 0 #ff5e7a}
 @media (prefers-reduced-motion:reduce){.yr-sec.on .yr-rib{animation:none}}
 @media (prefers-reduced-motion:reduce){.yr-in,.yr-pop,.yr-col i,.yr-blob,.yr-fill{animation:none}}
 `;
@@ -1743,7 +1783,7 @@ a.yr-primary,a.yr-primary:hover{color:#04210f}
 					const blob = await (await timeout(fetch(url), 8000)).blob();
 					audio.src = URL.createObjectURL(blob);
 					await audio.play();
-				} catch (e) { console.warn("[Rewind] preview", e); return; }
+				} catch (e) { log.warn("[Rewind] preview", e); return; }
 			}
 			if (mine !== token) return audio.pause();
 			playing = track;
@@ -2044,20 +2084,32 @@ a.yr-primary,a.yr-primary:hover{color:#04210f}
 
 		const spoken = s.media.podcast.ms + s.media.audiobook.ms;
 		const MEDIA_MIN = 10 * 60000;
-		if (spoken >= MEDIA_MIN) {
-			const parts = [["music", t("musique", "music"), s.media.music.ms], ["podcast", "podcasts", s.media.podcast.ms], ["audiobook", t("livres audio", "audiobooks"), s.media.audiobook.ms]].filter((x) => x[2] > 0);
-			const all = parts.reduce((a, x) => a + x[2], 0);
-			add({ kind: "rings", theme: themeOf(null, 3), nodes: [
-				kick(t("Musique, podcasts et livres audio", "Music, podcasts and audiobooks")),
-				head(t("Ton année ne s'écoute pas qu'en musique", "Your year was not only music"), 1, 8),
-				div("yr-mxlist", parts.map(([key, name, ms], i) => rise(div("yr-mxrow", el("b", {}, name), div("yr-mxtrack", el("i", { style: `width:${Math.max(4, Math.round((ms / all) * 100))}%` })), el("span", {}, `${minutes(ms)} min · ${Math.round((ms / all) * 100)} %`)), i + 2))),
-				finish(t("Seule la musique compte dans le reste de ton Rewind.", "Only music counts in the rest of your Rewind."), 6)] });
-		}
+		const parts = [["music", t("musique", "music"), s.media.music.ms], ["podcast", "podcasts", s.media.podcast.ms], ["audiobook", t("livres audio", "audiobooks"), s.media.audiobook.ms]];
+		const all = Math.max(1, parts.reduce((a, x) => a + x[2], 0));
+		add({ kind: "rings", theme: themeOf(null, 3), nodes: [
+			kick(t("Musique, podcasts et livres audio", "Music, podcasts and audiobooks")),
+			head(spoken >= MEDIA_MIN ? t("Ton année ne s'écoute pas qu'en musique", "Your year was not only music") : t("Ton année : de la musique, rien que de la musique", "Your year: music, only music"), 1, 8),
+			div("yr-mxlist", parts.map(([key, name, ms], i) => rise(div("yr-mxrow", el("b", {}, name), div("yr-mxtrack", el("i", { style: `width:${ms ? Math.max(4, Math.round((ms / all) * 100)) : 0}%` })), el("span", {}, ms ? `${minutes(ms)} min · ${Math.round((ms / all) * 100)} %` : t("0 min", "0 min"))), i + 2))),
+			finish(spoken >= MEDIA_MIN ? t("Seule la musique compte dans le reste de ton Rewind.", "Only music counts in the rest of your Rewind.") : t("Les podcasts et livres audio n'ont pas eu ta visite cette année.", "Podcasts and audiobooks did not get a visit from you this year."), 6)] });
+		const none = {
+			podcast: [t("Pas de podcast cette année", "No podcasts this year"), [t("Pas ton truc ? Aucun souci, la musique parle déjà assez.", "Not your thing? No worries, the music talks enough."), t("Les voix, tu les gardes pour les refrains.", "You keep voices for the choruses."), t("Silence côté bavardages, volume côté playlists.", "Quiet on the chatter, loud on the playlists.")], ["#efe4cf", "#e0cfae", "#2b59c3"]],
+			audiobook: [t("Pas de livre audio cette année", "No audiobooks this year"), [t("Les livres peuvent attendre, les morceaux eux non.", "Books can wait, songs cannot."), t("Pas de chapitre, que des refrains.", "No chapters, only choruses."), t("Peut-être l'an prochain ? Ou pas, c'est très bien aussi.", "Maybe next year? Or not, that is fine too.")], ["#f1e7d3", "#e3d3b3", "#d94f2b"]]
+		};
 		for (const [key, label, many] of [["podcast", t("Tes podcasts", "Your podcasts"), t("podcasts", "podcasts")], ["audiobook", t("Tes livres audio", "Your audiobooks"), t("livres audio", "audiobooks")]]) {
 			const data = s.media[key];
-			if (data.ms < MEDIA_MIN || !data.shows.length) continue;
+			if (data.ms < MEDIA_MIN || !data.shows.length) {
+				const [title, lines, theme] = none[key];
+				const small = data.ms > 0 ? t(`Seulement ${minutes(data.ms)} min cette année.`, `Only ${minutes(data.ms)} min this year.`) : null;
+				add({ kind: "paper", light: true, theme, nodes: [
+					kick(label),
+					head(title, 1, 8),
+					note(lines[(s.year + (key === "podcast" ? 0 : 1)) % lines.length], 3),
+					small ? note(small, 4) : null,
+					finish(t("Aucune pression, tu écoutes comme tu veux.", "No pressure, listen the way you like."), 6)] });
+				continue;
+			}
 			const top = data.shows[0];
-			add({ kind: "paper", light: true, theme: key === "podcast" ? ["#efe4cf", "#e0cfae", "#2b59c3"] : ["#f1e7d3", "#e3d3b3", "#d94f2b"], nodes: [
+			add({ kind: "paper", light: true, theme: none[key][2], nodes: [
 				kick(label),
 				rise(picture(top.img, "yr-bigcover"), 1, "pop"),
 				fit(rise(div("yr-hd yr-left", el("span", {}, top.name)), 2), top.name, 8.5, 5),
@@ -2453,7 +2505,7 @@ a.yr-primary,a.yr-primary:hover{color:#04210f}
 				download(`rewind-${stats.year}-story-${index + 1}.png`, blob);
 				notify(t("Story enregistrée dans tes téléchargements ✔", "Story saved to your downloads ✔"));
 			} catch (e) {
-				console.error("[Rewind] story image", e);
+				log.error("[Rewind] story image", e);
 				notify(t("L'image n'a pas pu être créée, réessaie dans un instant.", "The image could not be created, please try again in a moment."), true);
 			}
 			delete stamp.dataset.busy;
@@ -2634,126 +2686,135 @@ a.yr-primary,a.yr-primary:hover{color:#04210f}
 			g.restore();
 		};
 
+		const bg = [8, 7, 13];
 		g.fillStyle = "#08070d";
 		g.fillRect(0, 0, W, H);
 		const topBase = toRgb(s.artists[0]?.theme?.[0]) || [30, 24, 60];
-		const topDark = mix(topBase, [0, 0, 0], lum(topBase) > 0.3 ? 0.72 : 0.35);
-		const head = g.createLinearGradient(0, 0, 0, 900);
-		head.addColorStop(0, rgba(topDark, 1));
-		head.addColorStop(0.55, rgba(topDark, 0.45));
-		head.addColorStop(1, rgba(topDark, 0));
-		g.fillStyle = head;
-		g.fillRect(0, 0, W, 900);
+		const topDark = mix(topBase, [0, 0, 0], lum(topBase) > 0.3 ? 0.7 : 0.4);
+		const heroImg = hero || albumImg;
+		const HERO_H = 640;
+		if (heroImg) {
+			const side = Math.min(heroImg.width, heroImg.height);
+			const sw = heroImg.width, sh = Math.min(heroImg.height, sw * (HERO_H / W));
+			g.drawImage(heroImg, 0, Math.max(0, (heroImg.height - sh) * 0.22), sw, sh, 0, 0, W, HERO_H);
+			g.fillStyle = rgba(topDark, 0.5);
+			g.fillRect(0, 0, W, HERO_H);
+		} else {
+			g.fillStyle = rgba(topDark, 1);
+			g.fillRect(0, 0, W, HERO_H);
+		}
+		const fade = g.createLinearGradient(0, 120, 0, HERO_H);
+		fade.addColorStop(0, "rgba(8,7,13,0)");
+		fade.addColorStop(1, "rgba(8,7,13,1)");
+		g.fillStyle = fade;
+		g.fillRect(0, 120, W, HERO_H - 120);
+		const shade = g.createLinearGradient(0, 0, 0, 260);
+		shade.addColorStop(0, "rgba(8,7,13,.7)");
+		shade.addColorStop(1, "rgba(8,7,13,0)");
+		g.fillStyle = shade;
+		g.fillRect(0, 0, W, 260);
 		accents.concat(accents.slice(0, 2)).forEach((col, i, all) => {
 			const x = ((i + 0.5) / all.length) * W;
-			const y = H - 80 - (i % 2) * 300 - (i % 3) * 80;
-			const grad = g.createRadialGradient(x, y, 0, x, y, 620);
-			grad.addColorStop(0, rgba(mix(col, [0, 0, 0], 0.3), 0.3));
+			const y = H - 40 - (i % 2) * 260 - (i % 3) * 70;
+			const grad = g.createRadialGradient(x, y, 0, x, y, 560);
+			grad.addColorStop(0, rgba(mix(col, bg, 0.45), 0.34));
 			grad.addColorStop(1, rgba(col, 0));
 			g.fillStyle = grad;
-			g.fillRect(0, 900, W, H - 900);
+			g.fillRect(0, 0, W, H);
 		});
-		const floor = g.createLinearGradient(0, 900, 0, H);
-		floor.addColorStop(0, "rgba(8,7,13,.55)");
-		floor.addColorStop(1, "rgba(8,7,13,.2)");
-		g.fillStyle = floor;
-		g.fillRect(0, 900, W, H - 900);
 		box(24, 24, W - 48, H - 48, 36);
-		g.strokeStyle = "rgba(255,255,255,.1)";
+		g.strokeStyle = "rgba(255,255,255,.14)";
 		g.lineWidth = 2;
 		g.stroke();
 
-		const panel = (x, y, w, h, r = 28, tint) => {
-			box(x, y, w, h, r);
-			g.fillStyle = "rgba(15,13,23,.92)";
-			g.fill();
-			const sheen = g.createLinearGradient(0, y, 0, y + h);
-			sheen.addColorStop(0, tint ? rgba(tint, 0.14) : "rgba(255,255,255,.05)");
-			sheen.addColorStop(0.5, "rgba(255,255,255,0)");
-			box(x, y, w, h, r);
-			g.fillStyle = sheen;
-			g.fill();
-			box(x, y, w, h, r);
-			g.strokeStyle = "rgba(255,255,255,.1)";
-			g.lineWidth = 2;
-			g.stroke();
-		};
-		const rule = (x1, x2, y, alpha = 0.1) => {
+		const rule = (x1, x2, y, alpha = 0.12) => {
 			g.fillStyle = `rgba(255,255,255,${alpha})`;
 			g.fillRect(x1, y, x2 - x1, 2);
 		};
 		const soft = "rgba(255,255,255,.72)";
-		const accentCss = rgba(mix(accent, [255, 255, 255], 0.25), 1);
+		const ink = "#0b0914";
+		const light = (c, k = 0.2) => rgba(mix(c, [255, 255, 255], k), 1);
 		const persona = archetype(s)[1];
 		const ageText = listeningAge(s) ? t(`âge d'écoute ${listeningAge(s).age} ans`, `listening age ${listeningAge(s).age}`) : "";
 		const bestMonth = s.months.indexOf(Math.max(...s.months));
 		const weekday = s.weekdays.indexOf(Math.max(...s.weekdays));
 
-		spaced("Yearly Rewind", 60, 84, 24, accentCss);
-		text(String(s.year), 54, 208, 140, { weight: 900 });
-		text(persona, 1020, 160, 40, { weight: 900, align: "right", max: 520 });
-		if (ageText) text(ageText, 1020, 205, 28, { color: soft, align: "right", max: 520 });
+		spaced("Yearly Rewind", 64, 88, 24, "#fff");
+		text(String(s.year), 58, 214, 150, { weight: 900 });
+		text(persona, 1016, 168, 40, { weight: 900, align: "right", max: 520 });
+		if (ageText) text(ageText, 1016, 212, 28, { color: soft, align: "right", max: 520 });
+		fill(64, 470, 90, 8, 4, light(accents[0], 0.1));
+		spaced(t("Artiste n°1", "#1 artist"), 64, 524, 24, light(accents[0], 0.35));
+		text(s.artists[0]?.name || "-", 60, 596, 76, { weight: 900, max: 950 });
 
-		panel(50, 250, 980, 360, 36, accent);
-		cover(hero, 78, 278, 304, 22);
-		box(78, 278, 304, 304, 22);
-		g.strokeStyle = "rgba(255,255,255,.18)";
-		g.lineWidth = 2;
-		g.stroke();
-		spaced(t("Artiste n°1", "#1 artist"), 420, 322, 22, accentCss);
-		text(s.artists[0]?.name || "-", 420, 384, 56, { weight: 900, max: 580 });
-		rule(420, 1000, 412, 0.14);
-		text(minutes(s.totalMs), 416, 506, 108, { weight: 900, max: 585 });
-		text(t("minutes écoutées", "minutes listened"), 420, 552, 30, { color: soft });
-		text(t(`${num(s.totalMs / 3600000)} h · ${num(s.totalMs / 60000 / s.activeDays)} min par jour d'écoute`, `${num(s.totalMs / 3600000)} h · ${num(s.totalMs / 60000 / s.activeDays)} min per listening day`), 420, 588, 24, { weight: 500, color: soft, max: 580 });
+		const BAND_Y = 660, BAND_H = 190;
+		fill(50, BAND_Y, 980, BAND_H, 22, light(accents[1], 0.12));
+		spaced(t("Écoute totale de l'année", "Total listening this year"), 84, BAND_Y + 48, 20, ink);
+		text(minutes(s.totalMs), 80, BAND_Y + 148, 112, { weight: 900, color: ink, max: 560 });
+		g.save();
+		g.font = "900 112px CircularSp, system-ui, sans-serif";
+		const numW = Math.min(560, g.measureText(minutes(s.totalMs)).width);
+		g.restore();
+		text(t("minutes", "minutes"), 100 + numW, BAND_Y + 148, 40, { weight: 900, color: ink, max: 300 });
+		text(t(`${num(s.totalMs / 3600000)} h au total`, `${num(s.totalMs / 3600000)} h in total`), 1000, BAND_Y + 102, 30, { weight: 900, color: ink, align: "right", max: 340 });
+		text(t(`${num(s.totalMs / 60000 / s.activeDays)} min par jour d'écoute`, `${num(s.totalMs / 60000 / s.activeDays)} min per listening day`), 1000, BAND_Y + 142, 22, { weight: 700, color: "rgba(11,9,20,.75)", align: "right", max: 340 });
 
-		[[t("Record en 1 jour", "Best day"), `${minutes(s.topDay[1])} min`], [t("Titres", "Songs"), num(s.trackCount)], [t("Artistes", "Artists"), num(s.artistCount)],
+		const stats = [[t("Record en 1 jour", "Best day"), `${minutes(s.topDay[1])} min`], [t("Titres", "Songs"), num(s.trackCount)], [t("Artistes", "Artists"), num(s.artistCount)],
 			["Albums", num(s.albumCount)], [t("Jours avec musique", "Days with music"), num(s.activeDays)], [t("Jours de suite (record)", "Days in a row (record)"), num(s.streak)],
-			[t("Heure favorite", "Favourite hour"), hourLabel(s.topHour)], [t("Jour favori", "Favourite day"), weekdayName(weekday)], [t("Meilleur mois", "Best month"), monthName(bestMonth)]]
-			.forEach(([label, value], i) => {
-				const x = 50 + (i % 3) * 330, y = 640 + Math.floor(i / 3) * 112;
-				panel(x, y, 320, 100, 22);
-				fill(x, y + 24, 6, 52, 3, rgba(accents[i % accents.length], 1));
-				spaced(label, x + 28, y + 34, 16, soft);
-				text(value, x + 28, y + 80, 40, { weight: 900, max: 270 });
-			});
+			[t("Heure favorite", "Favourite hour"), hourLabel(s.topHour)], [t("Jour favori", "Favourite day"), weekdayName(weekday)], [t("Meilleur mois", "Best month"), monthName(bestMonth)]];
+		stats.forEach(([label, value], i) => {
+			const col = i % 3, row = Math.floor(i / 3);
+			const x = 64 + col * 326, y = 884 + row * 88;
+			if (col) fill(x - 18, y + 4, 2, 62, 1, "rgba(255,255,255,.14)");
+			if (!col) rule(64, 1016, y - 12, 0.14);
+			text(value, x, y + 38, 38, { weight: 900, max: 290 });
+			spaced(label, x, y + 66, 14, light(accents[(i + 2) % accents.length], 0.3));
+		});
+		rule(64, 1016, 884 + 3 * 88 - 12, 0.14);
 
-		const column = (x, heading, items, images, round) => {
-			panel(x, 990, 485, 500);
-			spaced(heading, x + 28, 1040, 22, accentCss);
-			rule(x + 28, x + 457, 1060, 0.14);
+		const COL_Y = 1176;
+		const column = (x, heading, items, images, round, tone) => {
+			const w = 470;
+			fill(x, COL_Y, w, 44, 10, light(tone, 0.12));
+			spaced(heading, x + 18, COL_Y + 30, 18, ink);
 			items.slice(0, 5).forEach((item, i) => {
-				const y = 1078 + i * 82;
-				if (i) rule(x + 28, x + 457, y - 8, 0.07);
-				text(String(i + 1), x + 28, y + 42, 30, { weight: 900, color: rgba(accents[i % accents.length], 1), max: 30 });
-				cover(images[i], x + 70, y, 66, round ? 33 : 10);
-				text(item.name, x + 152, y + 29, 25, { weight: 800, max: 305 });
-				text(round ? `${minutes(item.ms)} min` : `${item.artist} · ${num(item.plays)}×`, x + 152, y + 59, 20, { weight: 500, max: 305, color: soft });
+				const y = COL_Y + 64 + i * 76;
+				if (i) rule(x, x + w, y - 6, 0.08);
+				text(String(i + 1), x + 2, y + 44, 30, { weight: 900, color: light(accents[(i + 1) % accents.length], 0.2), max: 34 });
+				cover(images[i], x + 44, y, 62, round ? 31 : 10);
+				const right = round ? `${minutes(item.ms)} min` : `${num(item.plays)}×`;
+				g.font = "800 24px CircularSp, system-ui, sans-serif";
+				const rw = Math.ceil(g.measureText(right).width);
+				text(right, x + w, y + (round ? 40 : 40), 24, { weight: 800, align: "right", color: round ? soft : light(tone, 0.25), max: 160 });
+				const nameMax = w - 126 - rw - 14;
+				text(item.name, x + 124, round ? y + 40 : y + 28, 24, { weight: 800, max: nameMax });
+				if (!round) text(item.artist, x + 124, y + 56, 19, { weight: 500, max: nameMax, color: soft });
 			});
 		};
-		column(50, t("Top artistes", "Top artists"), s.artists, artistThumbs, true);
-		column(545, t("Top titres", "Top songs"), s.tracks, trackThumbs, false);
+		column(50, t("Top artistes", "Top artists"), s.artists, artistThumbs, true, accents[0]);
+		column(560, t("Top titres", "Top songs"), s.tracks, trackThumbs, false, accents[2]);
 
-		panel(50, 1510, 485, 150);
-		cover(albumImg, 72, 1532, 106, 14);
-		spaced(t("Album n°1", "#1 album"), 200, 1566, 18, accentCss);
-		text(s.albums[0]?.name || "-", 200, 1610, 30, { weight: 900, max: 312 });
-		text(s.albums[0]?.artist || "", 200, 1644, 22, { color: soft, max: 312 });
-		panel(545, 1510, 485, 150);
-		spaced("Top genres", 573, 1550, 18, accentCss);
-		if (genres.length) genres.slice(0, 3).forEach((x, i) => text(`${i + 1}. ${x.name}`, 573, 1586 + i * 31, 26, { weight: 800, max: 430 }));
-		else text("-", 573, 1600, 40);
+		const ROW_Y = 1630;
+		rule(64, 1016, ROW_Y - 14, 0.14);
+		cover(albumImg, 64, ROW_Y + 4, 96, 12);
+		spaced(t("Album n°1", "#1 album"), 180, ROW_Y + 28, 16, light(accents[2], 0.3));
+		text(s.albums[0]?.name || "-", 180, ROW_Y + 66, 28, { weight: 900, max: 330 });
+		text(s.albums[0]?.artist || "", 180, ROW_Y + 94, 20, { color: soft, max: 330 });
+		fill(540, ROW_Y + 6, 2, 90, 1, "rgba(255,255,255,.14)");
+		spaced("Top genres", 570, ROW_Y + 28, 16, light(accents[3], 0.3));
+		if (genres.length) genres.slice(0, 3).forEach((x, i) => text(`${i + 1}. ${x.name}`, 570, ROW_Y + 58 + i * 28, 24, { weight: 800, max: 440 }));
+		else text("-", 570, ROW_Y + 70, 36);
 
-		panel(50, 1680, 980, 170);
 		const max = Math.max(...s.months, 1);
+		const baseY = 1812;
 		s.months.forEach((v, i) => {
-			const x = 82 + i * 76, h = Math.max(6, (v / max) * 92);
-			fill(x, 1796 - h, 52, h, Math.min(10, h / 2), i === bestMonth ? rgba(mix(accent, [255, 255, 255], 0.35), 1) : "rgba(255,255,255,.24)");
-			text(monthName(i, "narrow"), x + 26, 1830, 20, { color: soft, align: "center" });
+			const x = 64 + i * 79.5, h = Math.max(6, (v / max) * 54);
+			fill(x, baseY - h, 56, h, Math.min(8, h / 2), i === bestMonth ? light(accents[0], 0.3) : "rgba(255,255,255,.26)");
+			text(monthName(i, "narrow"), x + 28, baseY + 24, 18, { color: soft, align: "center", max: 40 });
 		});
 
-		spaced("Yearly Rewind", 56, 1892, 20, soft);
-		text(`${t("par", "by")} ${AUTHOR}`, 1024, 1893, 24, { color: soft, align: "right" });
+		spaced("Yearly Rewind", 64, 1868, 18, soft);
+		text(`${t("par", "by")} ${AUTHOR}`, 1016, 1868, 22, { color: soft, align: "right", max: 400 });
 		return c;
 	}
 
@@ -2765,13 +2826,62 @@ a.yr-primary,a.yr-primary:hover{color:#04210f}
 			download(`rewind-${s.year}.png`, blob);
 			notify(t("Image enregistrée dans tes téléchargements ✔", "Image saved to your downloads ✔"));
 		} catch (e) {
-			console.error("[Rewind] image", e);
+			log.error("[Rewind] image", e);
 			notify(t("L'image n'a pas pu être créée, réessaie dans un instant.", "The image could not be created, please try again in a moment."), true);
 		}
 	}
 
 	let preparing = false;
+	function installInfo() {
+		let manual = false, market = false, marketVersion = "";
+		try { manual = [...document.scripts].some((x) => /extensions\/yearly-rewind\.js/.test(x.src || "")) || performance.getEntriesByType("resource").some((x) => /extensions\/yearly-rewind\.js/.test(x.name)); } catch {}
+		try {
+			for (const k of Object.keys(localStorage)) {
+				if (!/^marketplace:installed:/.test(k) || !/spotify-wrapped-pc|yearly-rewind/i.test(k)) continue;
+				market = true;
+				try { const v = JSON.parse(localStorage.getItem(k) || "{}"); marketVersion = String(v?.version || v?.manifest?.version || marketVersion || ""); } catch {}
+			}
+		} catch {}
+		return { manual, market, marketVersion };
+	}
+
+	function conflictState() {
+		const { manual, market, marketVersion } = installInfo();
+		const run = window.yearlyRewindConflict;
+		const loaded = !!run;
+		if (!loaded && !(manual && market)) return null;
+		if (!loaded && window.yearlyRewindIgnore) return null;
+		const found = [...new Set([...(run?.versions || []), VERSION, marketVersion].filter(Boolean))];
+		found.sort((a, b) => (isNewer(a, b) ? -1 : isNewer(b, a) ? 1 : 0));
+		return { loaded, manual, market, versions: found, unknownOther: !found.length || (found.length === 1 && !marketVersion && !(run?.versions || []).filter(Boolean).length) };
+	}
+
+	function noDataDialog(year) {
+		const close = openOverlay(div("yr-dialog",
+			el("h2", {}, t(`Pas encore d'écoutes pour ${year}`, `No listening yet for ${year}`)),
+			div("yr-muted", t("Yearly Rewind compte tes écoutes à partir du moment où il est installé sur ton Spotify de bureau. Écoute quelques titres puis reviens, ou importe ton historique Spotify pour retrouver tes années passées.", "Yearly Rewind counts what you play from the moment it is installed on your desktop Spotify. Play a few songs and come back, or import your Spotify history to bring back past years.")),
+			div("yr-muted", t("Il n'existe pas de version mobile : Spicetify ne fonctionne que sur ordinateur.", "There is no mobile version: Spicetify only works on computers.")),
+			div("yr-ractions", div("yr-rmain",
+				el("button", { type: "button", class: "yr-btn yr-primary", onclick: () => { close(); openDashboard(year, "data"); } }, t("Importer mon historique", "Import my history")),
+				el("button", { type: "button", class: "yr-btn", onclick: () => close() }, t("Fermer", "Close"))))));
+	}
+
+	function errorDialog(year) {
+		const text = LOG.length ? LOG.slice(-12).join("\n") : t("(aucune erreur enregistrée)", "(no error recorded)");
+		const area = el("textarea", { class: "yr-rfield yr-rarea", readonly: "", rows: 8 });
+		area.value = text;
+		const close = openOverlay(div("yr-dialog",
+			el("h2", {}, t("Ton Rewind n'a pas pu démarrer", "Your Rewind could not start")),
+			div("yr-muted", t("Voici ce qui s'est passé. Rien n'est envoyé tout seul : copie le texte ou ouvre le signalement, il sera déjà rempli.", "Here is what happened. Nothing is sent by itself: copy the text or open the report, it will already be filled in.")),
+			area,
+			div("yr-ractions", div("yr-rmain",
+				el("button", { type: "button", class: "yr-btn yr-primary", onclick: () => { close(); openDashboard(year, "home", { report: "bug" }); } }, t("Signaler ce problème", "Report this problem")),
+				el("button", { type: "button", class: "yr-btn", onclick: () => copyText(text, t("Journal copié ✔", "Log copied ✔")) }, t("Copier", "Copy")),
+				el("button", { type: "button", class: "yr-btn", onclick: () => close() }, t("Fermer", "Close"))))));
+	}
+
 	async function launch(year) {
+		if (conflictState()) return openDashboard(year, "home");
 		if (preparing) return;
 		preparing = true;
 		let cancelled = false;
@@ -2796,10 +2906,10 @@ a.yr-primary,a.yr-primary:hover{color:#04210f}
 			if (cancelled) return;
 			if (!stats.count) {
 				close();
-				return notify(t("Pas encore assez d'écoutes pour cette année.", "Not enough listening data for this year yet."));
+				return noDataDialog(year);
 			}
 			progress(20, t("Chargement des pochettes et des artistes…", "Loading covers and artists…"));
-			await decorate(stats).catch((e) => console.warn("[Rewind] images", e));
+			await decorate(stats).catch((e) => log.warn("[Rewind] images", e));
 			if (cancelled) return;
 			progress(55, t("Analyse de tes genres…", "Analysing your genres…"));
 			const genres = await topGenres(stats, (i, n) => {
@@ -2808,16 +2918,17 @@ a.yr-primary,a.yr-primary:hover{color:#04210f}
 			if (cancelled) return;
 			return playScroll(stats, genres);
 		} catch (e) {
-			console.error("[Rewind] launch", e);
+			log.error("[Rewind] launch", e);
 			if (!cancelled) {
 				close();
-				notify(t("Ton Rewind n'a pas pu être préparé, réessaie dans un instant.", "Your Rewind could not be prepared, please try again in a moment."), true);
+				errorDialog(year);
 			}
 		} finally {
 			if (!cancelled) preparing = false;
 		}
 	}
 
+	const dialogX = (layer) => withIcon(el("button", { type: "button", class: "yr-dx", "aria-label": t("Fermer", "Close"), title: t("Fermer", "Close"), onclick: () => layer.remove() }), CROSS);
 	const dialogButton = (label, onclick, cls = "") => el("button", { type: "button", class: "yr-btn " + cls, onclick }, label);
 
 	function folderProblem(status) {
@@ -2857,9 +2968,8 @@ a.yr-primary,a.yr-primary:hover{color:#04210f}
 	}
 
 	function openRepair(host) {
-		const layer = div("yr-confirm", div("yr-dialog",
-			repairBox(),
-			dialogButton(t("Fermer", "Close"), () => layer.remove())));
+		const layer = div("yr-confirm");
+		layer.append(div("yr-dialog", dialogX(layer), repairBox()));
 		host.append(layer);
 	}
 
@@ -2915,7 +3025,7 @@ a.yr-primary,a.yr-primary:hover{color:#04210f}
 			try { await action(); }
 			catch (e) {
 				if (e.name !== "AbortError") {
-					console.error("[Rewind] access", e);
+					log.error("[Rewind] access", e);
 					store.set("access-failures", String(accessFailures() + 1));
 					message = t("Impossible d'utiliser ce dossier. Réessaie ou choisis-en un autre.", "Could not use this folder. Try again or pick another one.");
 				}
@@ -3014,7 +3124,7 @@ a.yr-primary,a.yr-primary:hover{color:#04210f}
 				closeCurrent?.();
 				notify(t(`${n} fichier(s) supprimé(s) de l'ancien dossier`, `${n} file(s) deleted from the old folder`));
 			} catch (error) {
-				console.warn("[Rewind] delete old", error);
+				log.warn("[Rewind] delete old", error);
 				notify(t("Suppression impossible : autorisation refusée.", "Could not delete: permission refused."), true);
 			}
 		}), "yr-danger");
@@ -3046,7 +3156,7 @@ a.yr-primary,a.yr-primary:hover{color:#04210f}
 					notify(t("Sauvegarde automatique active ✔", "Automatic backup is on ✔") + (added ? t(` · ${added} écoutes récupérées`, ` · ${added} plays recovered`) : ""));
 					const old = previousFolder;
 					previousFolder = null;
-					if (old) await askOldFolder(old).catch(console.warn);
+					if (old) await askOldFolder(old).catch(log.warn);
 				},
 			})), null, null, { locked: true });
 	}
@@ -3079,7 +3189,7 @@ a.yr-primary,a.yr-primary:hover{color:#04210f}
 					return "ok";
 				}
 			}
-		} catch (e) { console.warn("[Rewind] allow", e); }
+		} catch (e) { log.warn("[Rewind] allow", e); }
 		showAccess("permission", dir);
 		return "permission";
 	}
@@ -3187,7 +3297,7 @@ a.yr-primary,a.yr-primary:hover{color:#04210f}
 			latestRelease = info || knownRelease();
 			return latestRelease ? "available" : "latest";
 		} catch (e) {
-			console.warn("[Rewind] update check", e);
+			log.warn("[Rewind] update check", e);
 			return "error";
 		} finally {
 			document.dispatchEvent(new Event("yearly-rewind:update"));
@@ -3197,7 +3307,7 @@ a.yr-primary,a.yr-primary:hover{color:#04210f}
 	async function applyUpdate() {
 		try { await installRelease(latestRelease.version); }
 		catch (e) {
-			console.warn("[Rewind] update", e);
+			log.warn("[Rewind] update", e);
 			notify(t("La mise à jour a échoué, la version actuelle est conservée.", "The update failed, your current version is kept."), true);
 			return;
 		}
@@ -3261,9 +3371,9 @@ a.yr-primary,a.yr-primary:hover{color:#04210f}
 		};
 		const persist = () => { tick(); savePending(); };
 		const timers = [
-			setTimeout(() => maybeInvite().catch(console.warn), 8000),
-			setTimeout(() => maybeRemindBackup().catch(console.warn), 20000),
-			setInterval(() => maybeInvite().catch(console.warn), 6 * 3600000),
+			setTimeout(() => maybeInvite().catch(log.warn), 8000),
+			setTimeout(() => maybeRemindBackup().catch(log.warn), 20000),
+			setInterval(() => maybeInvite().catch(log.warn), 6 * 3600000),
 			setInterval(() => store.get("setup") && checkForUpdate(), 3 * 3600000),
 		];
 		lastTick = Date.now();
@@ -3312,7 +3422,7 @@ a.yr-primary,a.yr-primary:hover{color:#04210f}
 		notify(t("Yearly Rewind : pense à sauvegarder tes données (Mes données).", "Yearly Rewind: remember to back up your data (My data)."));
 	}
 
-	async function openDashboard(selected, tab = "home") {
+	async function openDashboard(selected, tab = "home", opts = {}) {
 		if (!store.get("setup")) return openSetup();
 		const active = trackingOn();
 		tick();
@@ -3382,7 +3492,7 @@ a.yr-primary,a.yr-primary:hover{color:#04210f}
 					showAccess("change", folder, () => openDashboard(year, "data"), dir);
 				} catch (e) {
 					if (e.name === "AbortError") return;
-					console.error("[Rewind] folder", e);
+					log.error("[Rewind] folder", e);
 					notify(t("Impossible d'ouvrir ce dossier. Essaie-en un autre.", "Could not open this folder. Try another one."), true);
 				}
 			};
@@ -3398,7 +3508,7 @@ a.yr-primary,a.yr-primary:hover{color:#04210f}
 						else notify(t(`${files} fichier(s) trouvé(s) · ${added} écoutes ajoutées ou complétées`, `${files} file(s) found · ${added} plays added or completed`));
 					} catch (error) {
 						if (error.name === "AbortError") return;
-						console.error("[Rewind] merge", error);
+						log.error("[Rewind] merge", error);
 						notify(t("Impossible de lire ce dossier.", "Could not read this folder."), true);
 					}
 				});
@@ -3436,10 +3546,8 @@ a.yr-primary,a.yr-primary:hover{color:#04210f}
 
 		function footer() {
 			const notes = el("button", { type: "button", class: "yr-version", onclick: () => {
-				const layer = div("yr-confirm", div("yr-dialog",
-					el("h2", {}, `Version ${VERSION}`),
-					releaseNotes(RELEASE),
-					div("yr-actions center", button(t("Fermer", "Close"), () => layer.remove(), true))));
+				const layer = div("yr-confirm");
+				layer.append(div("yr-dialog", dialogX(layer), el("h2", {}, `Version ${VERSION}`), releaseNotes(RELEASE)));
 				layer.classList.add("yr-notes");
 				panel.append(layer);
 			} }, `v${VERSION} · ${t("Voir les nouveautés", "See what's new")}`);
@@ -3491,7 +3599,7 @@ a.yr-primary,a.yr-primary:hover{color:#04210f}
 						notify(t(`${n} fichier(s) de sauvegarde supprimé(s)`, `${n} backup file(s) deleted`));
 					}
 				} catch (e) {
-					console.warn("[Rewind] erase files", e);
+					log.warn("[Rewind] erase files", e);
 					return notify(t("Suppression des fichiers impossible : autorisation refusée.", "Could not delete the files: permission refused."), true);
 				}
 				if (picks.history) {
@@ -3670,7 +3778,7 @@ a.yr-primary,a.yr-primary:hover{color:#04210f}
 				spotify: String(window.Spicetify?.Platform?.version || "").trim(),
 				spicetify: String(window.Spicetify?.Config?.version || "").trim(),
 			};
-			const s = { title: "", msg: "", where: "", freq: "", os: "auto", install: "auto", spotify: found.spotify, spicetify: found.spicetify };
+			const s = { title: "", msg: "", log: bug ? LOG.slice(-15).join("\n") : "", where: "", freq: "", os: "auto", install: "auto", spotify: found.spotify, spicetify: found.spicetify };
 			const labelOf = (list, v) => Object.fromEntries(list)[v] || "";
 			const clean = (x) => String(x || "").replace(/\r/g, "").trim();
 			const osValue = () => (s.os === "auto" ? found.os : s.os);
@@ -3682,7 +3790,8 @@ a.yr-primary,a.yr-primary:hover{color:#04210f}
 				rows.push(["System", labelOf(osList, osValue())], ["Install", { market: "Marketplace", manual: "Manual", unknown: "Not sure" }[installValue()]], ["Language", lang === "fr" ? "Français" : "English"]);
 				if (bug && s.where) rows.push(["Where", labelOf(where, s.where)]);
 				if (bug && s.freq) rows.push(["Happens", labelOf(freq, s.freq)]);
-				return [bug ? "## What happened" : "## Idea", clean(s.msg) || "_(no message)_", "", "## Details", "| | |", "|---|---|", ...rows.map(([k, v]) => `| ${k} | ${v} |`), "", "_Sent from Yearly Rewind_"].join("\n");
+				const consoleText = bug && clean(s.log) ? ["", "## Console", "```", clean(s.log).slice(-1500), "```"] : [];
+				return [bug ? "## What happened" : "## Idea", clean(s.msg) || "_(no message)_", ...consoleText, "", "## Details", "| | |", "|---|---|", ...rows.map(([k, v]) => `| ${k} | ${v} |`), "", "_Sent from Yearly Rewind_"].join("\n");
 			};
 			const issue = () => {
 				const title = (bug ? "Bug: " : "Idea: ") + clean(s.title);
@@ -3736,23 +3845,67 @@ a.yr-primary,a.yr-primary:hover{color:#04210f}
 				bug ? div("yr-rtwin", div("yr-rbox", el("label", {}, t("Où ça arrive ?", "Where does it happen?")), pick("where", where, ["", t("Non précisé", "Not specified")])), div("yr-rbox", el("label", {}, t("Fréquence", "How often")), pick("freq", freq, ["", t("Non précisée", "Not specified")]))) : null,
 				div("yr-rtwin", div("yr-rbox", el("label", {}, t("Ton système", "Your system")), osSelect), div("yr-rbox", el("label", {}, t("Installation de l'extension", "Extension install")), installSelect)),
 				div("yr-rtwin", versionField("Spotify", "spotify", t("Ex : 1.2.60", "E.g. 1.2.60")), versionField("Spicetify", "spicetify", t("Ex : 2.40.0", "E.g. 2.40.0"))),
+				bug ? div("yr-rbox", el("label", {}, t("Console / erreurs", "Console / errors"), el("em", {}, t(" · rempli automatiquement, modifiable", " · filled automatically, editable"))), el("textarea", { class: "yr-rfield yr-rarea yr-rlog", maxlength: 1500, rows: 4, spellcheck: "false", placeholder: t("Colle ici le texte de la console si tu l'as.", "Paste the console text here if you have it."), oninput: (e) => { s.log = e.target.value; sync(); } }), el("details", { class: "yr-rprev" }, el("summary", {}, t("Comment copier la console de Spotify", "How to copy Spotify's console")), div("yr-muted yr-rnote", t(`1. Dans un terminal, lance : spicetify enable-devtools. 2. Dans Spotify, appuie sur ${OS === "mac" ? "Cmd+Option+I" : "Ctrl+Maj+I"}. 3. Onglet Console, refais l'action qui bloque, sélectionne les lignes rouges, copie, puis colle-les ci-dessus. Rien n'est enregistré en continu : seules les 40 dernières erreurs de l'extension sont gardées en mémoire.`, `1. In a terminal, run: spicetify enable-devtools. 2. In Spotify, press ${OS === "mac" ? "Cmd+Option+I" : "Ctrl+Shift+I"}. 3. Open the Console tab, redo the action that fails, select the red lines, copy, and paste them above. Nothing is recorded continuously: only the last 40 extension errors are kept in memory.`)))) : null,
 				div("yr-muted yr-rnote", t(`Extension ${VERSION}. Les infos détectées sont verrouillées. Si une version n'a pas pu être lue, tu peux la saisir si tu la connais, sinon laisse vide.`, `Extension ${VERSION}. Detected info is locked. If a version could not be read, type it if you know it, otherwise leave it empty.`)),
 				el("details", { class: "yr-rprev" }, el("summary", {}, t("Voir le message qui sera envoyé", "See the message that will be sent")), preview),
 				div("yr-muted yr-rnote", t("Un compte GitHub gratuit est nécessaire. Sur la page GitHub, colle une capture d'écran avec Ctrl+V.", "A free GitHub account is needed. On the GitHub page, paste a screenshot with Ctrl+V.")),
 				div("yr-ractions",
 					div("yr-rmain", send, dialogButton(t("Copier le message", "Copy the message"), () => { if (!clean(s.msg)) return notify(t("Écris d'abord ton message.", "Write your message first."), true); copyText(message(), t("Message copié ✔", "Message copied ✔")); })),
-					div("yr-rsub", div("yr-rhelp", t("Pas de compte GitHub ? ", "No GitHub account? "), link(t("Écris-moi sur X", "Message me on X"), AUTHOR_URL)), dialogButton(t("Fermer", "Close"), () => layer.remove()))));
+					div("yr-rsub", div("yr-rhelp", t("Pas de compte GitHub ? ", "No GitHub account? "), link(t("Écris-moi sur X", "Message me on X"), AUTHOR_URL)))));
+			const logArea = box.querySelector(".yr-rlog");
+			if (logArea) logArea.value = s.log;
+			box.prepend(dialogX(layer));
 			layer.append(box);
 			sync();
 			panel.closest(".yr-overlay").append(layer);
 			return layer;
 		}
 
-		function installInfo() {
-			let manual = false, market = false;
-			try { manual = [...document.scripts].some((x) => /extensions\/yearly-rewind\.js/.test(x.src || "")) || performance.getEntriesByType("resource").some((x) => /extensions\/yearly-rewind\.js/.test(x.name)); } catch {}
-			try { market = market || Object.keys(localStorage).some((k) => /^marketplace:installed:/.test(k) && /spotify-wrapped-pc|yearly-rewind/i.test(k)); } catch {}
-			return { manual, market };
+		function conflictView(state) {
+			const win = OS === "win", join = win ? " ; " : " && ";
+			const file = "yearly-rewind.js";
+			const wipe = ["spicetify config extensions " + file + "-", win ? `Remove-Item "$(spicetify path userdata)\\Extensions\\${file}" -ErrorAction SilentlyContinue` : `rm -f "$(spicetify path userdata)/Extensions/${file}"`, "spicetify apply"].join(join);
+			const installCmd = win ? "irm https://raw.githubusercontent.com/apolololo/spotify-wrapped-pc/main/tools/install.ps1 | iex" : "curl -fsSL https://raw.githubusercontent.com/apolololo/spotify-wrapped-pc/main/tools/install.sh | bash";
+			const terminal = win ? t("Ouvre PowerShell : touche Windows, tape PowerShell, Entrée. Colle avec Ctrl+V, puis Entrée.", "Open PowerShell: Windows key, type PowerShell, Enter. Paste with Ctrl+V, then Enter.")
+				: OS === "mac" ? t("Ouvre Terminal : Cmd+Espace, tape Terminal, Entrée. Colle avec Cmd+V, puis Entrée.", "Open Terminal: Cmd+Space, type Terminal, Enter. Paste with Cmd+V, then Enter.")
+					: t("Ouvre un terminal (souvent Ctrl+Alt+T). Colle avec Ctrl+Maj+V, puis Entrée.", "Open a terminal (often Ctrl+Alt+T). Paste with Ctrl+Shift+V, then Enter.");
+			const [top, ...rest] = state.versions;
+			const low = state.versions[state.versions.length - 1];
+			let versionLine;
+			if (state.versions.length > 1) versionLine = t(`Deux versions différentes sont installées : v${top} (la plus récente) et v${low} (en retard). Les mélanger fausse les statistiques et la sauvegarde.`, `Two different versions are installed: v${top} (the newest) and v${low} (behind). Mixing them corrupts stats and backups.`);
+			else if (state.versions.length === 1 && state.loaded) versionLine = t(`Les deux copies sont en v${top} : même version, mais une seule doit rester.`, `Both copies are v${top}: same version, but only one should stay.`);
+			else versionLine = t(`La copie qui tourne est en v${VERSION}. La version de l'autre copie n'a pas pu être lue.`, `The running copy is v${VERSION}. The other copy's version could not be read.`);
+			const choices = {
+				market: div("yr-cchoice",
+					el("h3", {}, t("Garder le Marketplace (conseillé)", "Keep Marketplace (recommended)")),
+					div("yr-muted", t("Les mises à jour arrivent seules. On supprime juste la copie manuelle.", "Updates arrive by themselves. We only delete the manual copy.")),
+					el("ol", {}, el("li", {}, terminal), el("li", {}, t("Colle cette commande :", "Paste this command:")), el("li", {}, t("Attends que Spotify se ferme et se rouvre tout seul.", "Wait for Spotify to close and reopen by itself."))),
+					command(t("Supprimer la copie manuelle", "Delete the manual copy"), wipe),
+					div("yr-muted yr-cdont", t("À ne pas faire : désinstaller depuis le Marketplace, sinon tu n'auras plus rien.", "Do not: uninstall from Marketplace, or you will have nothing left."))),
+				manual: div("yr-cchoice",
+					el("h3", {}, t("Garder la copie manuelle", "Keep the manual copy")),
+					div("yr-muted", t("Tu gères les mises à jour toi-même. On retire la version du Marketplace puis on remet la dernière version du fichier.", "You manage updates yourself. We remove the Marketplace version, then put the latest file back.")),
+					el("ol", {}, el("li", {}, t("Ouvre le Marketplace, onglet Extensions installées, puis la corbeille sur Yearly Rewind.", "Open Marketplace, Installed extensions, then the bin on Yearly Rewind.")), el("li", {}, terminal), el("li", {}, t("Colle cette commande : elle remplace l'ancien fichier par la dernière version.", "Paste this command: it replaces the old file with the latest version.")), el("li", {}, t("Attends que Spotify se ferme et se rouvre tout seul.", "Wait for Spotify to close and reopen by itself."))),
+					command(t("Installer la dernière version manuelle", "Install the latest manual version"), installCmd),
+					div("yr-muted yr-cdont", t("À ne pas faire : garder les deux, ou ne retirer que le Marketplace sans remettre le fichier à jour.", "Do not: keep both, or remove Marketplace without updating the file.")))
+			};
+			const holder = div("yr-cwrap");
+			const pickBtns = {};
+			const choose = (k) => {
+				Object.entries(pickBtns).forEach(([n, b]) => b.classList.toggle("on", n === k));
+				holder.replaceChildren(choices[k]);
+			};
+			pickBtns.market = el("button", { type: "button", class: "yr-btn", onclick: () => choose("market") }, t("Je garde le Marketplace", "Keep Marketplace"));
+			pickBtns.manual = el("button", { type: "button", class: "yr-btn", onclick: () => choose("manual") }, t("Je garde la copie manuelle", "Keep the manual copy"));
+			const root = div("yr-conflict",
+				div("yr-calert", el("strong", {}, t("Yearly Rewind est installé en double", "Yearly Rewind is installed twice")), div("", t("Choisis quelle copie garder avant d'utiliser l'extension, sinon elle ne fonctionnera pas correctement.", "Choose which copy to keep before using the extension, or it will not work properly."))),
+				div("yr-muted", versionLine),
+				div("yr-muted", t("Dans le doute, garde le Marketplace.", "If unsure, keep Marketplace.")),
+				div("yr-cpick", pickBtns.market, pickBtns.manual),
+				holder,
+				div("yr-muted", t("Ton historique n'est jamais touché. Redémarre Spotify une fois la commande terminée : cet écran disparaît tout seul.", "Your history is never touched. Restart Spotify once the command is done: this screen disappears by itself.")),
+				!state.loaded ? button(t("J'ai déjà réglé le problème : ignorer", "Already fixed: dismiss"), () => { window.yearlyRewindIgnore = true; show(tab); }) : null);
+			return root;
 		}
 		function advanced() {
 			const file = "yearly-rewind.js";
@@ -3815,7 +3968,9 @@ a.yr-primary,a.yr-primary:hover{color:#04210f}
 		function show(id) {
 			tab = id;
 			tabs.forEach((b) => b.setAttribute("aria-selected", String(b.dataset.tab === id)));
-			body.replaceChildren(...pages[id]());
+			const state = conflictState();
+			panel?.classList.toggle("yr-locked", !!state);
+			body.replaceChildren(...(state ? [conflictView(state)] : pages[id]()));
 		}
 
 		const panel = div("yr-panel",
@@ -3830,6 +3985,7 @@ a.yr-primary,a.yr-primary:hover{color:#04210f}
 			if (!trackingOn()) closeDb();
 		});
 		if (active) lookForUpdate();
+		if (opts.report) reportDialog(opts.report);
 	}
 
 	async function maybeInvite(now = new Date()) {
@@ -3856,7 +4012,7 @@ a.yr-primary,a.yr-primary:hover{color:#04210f}
 		if (!S.Topbar?.Button || !S.showNotification) return setTimeout(addButton, 500);
 		const top = new S.Topbar.Button("Yearly Rewind",
 			'<span class="yr-top">' + LOGO + '</span>',
-			() => openDashboard().catch((e) => { console.error(e); notify("Yearly Rewind: " + e.message, true); }), false);
+			() => openDashboard().catch((e) => { log.error(e); notify("Yearly Rewind: " + e.message, true); }), false);
 		top.element?.classList.add("yr-topbar");
 		const align = () => {
 			const me = top.element;
@@ -3872,10 +4028,10 @@ a.yr-primary,a.yr-primary:hover{color:#04210f}
 		window.addEventListener("resize", align);
 		setTimeout(async () => {
 			if (store.get("setup") && !trackingOn()) return;
-			await startupCheck().catch((e) => console.warn("[Rewind] startup check", e));
+			await startupCheck().catch((e) => log.warn("[Rewind] startup check", e));
 			const next = async () => {
 				if (closeCurrent) return setTimeout(next, 3000);
-				await showWhatsNew().catch((e) => console.warn("[Rewind] release notes", e));
+				await showWhatsNew().catch((e) => log.warn("[Rewind] release notes", e));
 				if (closeCurrent) return setTimeout(next, 3000);
 				await checkForUpdate();
 			};
@@ -3883,5 +4039,5 @@ a.yr-primary,a.yr-primary:hover{color:#04210f}
 		}, 2500);
 	})();
 
-	window.YearlyRewind = { version: VERSION, open: openDashboard };
+	window.YearlyRewind = { version: VERSION, open: openDashboard, aware: true };
 })();

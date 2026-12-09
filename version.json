@@ -1,17 +1,21 @@
 {
-	"version": "1.1.1",
+	"version": "1.1.2",
 	"changelog": {
 		"en": [
-			"New story: your heart in music, just for fun. It is computed only when you open your Rewind, never in the background",
-			"Calendar, top songs and music space stories fixed: texts no longer split, no crack behind the numbers, shorter space names",
-			"New share image: darker, with a real card design and colors taken from your covers",
-			"Card corner symbols are now placed cleanly"
+			"Double install detected: a red message on every tab asks you to keep the Marketplace or the manual copy, explains which versions are installed (same, behind or ahead) and gives the commands to run",
+			"New share image: a poster design, with the total minutes in its own band, play counts aligned on the right and the signature kept inside the frame",
+			"Podcast and audiobook stories are always there: if you did not listen, a short friendly message replaces the stats",
+			"When there is no data yet or something fails, a clear window explains why (and how to import your history) instead of a short message; the bug report now includes an automatic error log and a field to paste Spotify's console",
+			"Close buttons now sit in the top right corner of every window",
+			"Compatible with data saved by every version since 1.0.0"
 		],
 		"fr": [
-			"Nouvelle story : ton cœur en musique, pour rire. Elle est calculée seulement quand tu ouvres ton Rewind, jamais en arrière-plan",
-			"Stories calendrier, top titres et espace musical corrigées : textes qui ne se coupent plus, plus de fissure derrière les chiffres, noms d'espaces plus courts",
-			"Nouvelle image à partager : plus sombre, avec un vrai design de cartes et des couleurs tirées de tes pochettes",
-			"Symboles dans les coins des cartes mieux placés"
+			"Double installation détectée : un message rouge sur chaque onglet te demande de garder le Marketplace ou la copie manuelle, indique quelles versions sont installées (identiques, en retard ou à jour) et donne les commandes à lancer",
+			"Nouvelle image à partager : un design d'affiche, avec le total de minutes dans son propre bandeau, les nombres d'écoutes alignés à droite et la signature bien dans le cadre",
+			"Les stories podcasts et livres audio sont toujours là : si tu n'en as pas écouté, un petit message sympa remplace les stats",
+			"Quand il n'y a pas encore de données ou qu'un problème survient, une fenêtre claire explique pourquoi (et comment importer ton historique) au lieu d'un court message ; le signalement de bug contient maintenant un journal d'erreurs automatique et un champ pour coller la console de Spotify",
+			"Les boutons Fermer sont maintenant en haut à droite de chaque fenêtre",
+			"Compatible avec les données enregistrées par toutes les versions depuis la 1.0.0"
 		]
 	},
 	"fixes": {

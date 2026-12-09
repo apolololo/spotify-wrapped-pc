@@ -1,6 +1,6 @@
 // NAME: Yearly Rewind - Wrapped for PC
 // DESCRIPTION: Listening stats and an animated year-in-review for Spotify. Not affiliated with Spotify.
-// VERSION: 1.1.0
+// VERSION: 1.1.1
 // AUTHOR: justttapo (https://x.com/justttapo)
 // SOURCE: https://github.com/apolololo/spotify-wrapped-pc
 // Copyright (c) 2026 justttapo (apolololo). All rights reserved. See LICENSE.
@@ -21,12 +21,12 @@
 	const AUTHOR_URL = "https://x.com/justttapo";
 	const REPO_URL = "https://github.com/apolololo/spotify-wrapped-pc";
 	const RAW_URL = "https://raw.githubusercontent.com/apolololo/spotify-wrapped-pc/main/";
-	const VERSION = "1.1.0";
+	const VERSION = "1.1.1";
 	const RELEASE = {
 		version: VERSION,
 		changelog: {
-			en: ["Podcasts and audiobooks are now detected and counted separately. Your music stats stay music only, and new stories appear when you listen to podcasts or audiobooks", "Your current year is clearly marked in progress. The final Rewind is announced on January 1 of the next year, and you can watch it whenever you want", "Stories: calmer, more neutral backgrounds so your numbers and names stand out", "Report form: drop-down menus with the detected value selected, locked detected versions, clearer buttons", "Smoother app: lighter menus, cards and dialogs", "Settings: every command says where to paste it and what happens next"],
-			fr: ["Les podcasts et les livres audio sont maintenant détectés et comptés à part. Tes stats musique restent uniquement de la musique, et de nouvelles stories apparaissent si tu écoutes des podcasts ou des livres audio", "Ton année en cours est clairement indiquée comme en cours. Le Rewind final est annoncé le 1er janvier de l'année suivante, et tu peux le voir quand tu veux", "Stories : fonds plus calmes et plus neutres pour que tes chiffres et tes noms ressortent", "Formulaire de signalement : menus déroulants avec la valeur détectée sélectionnée, versions détectées verrouillées, boutons mieux rangés", "App plus fluide : menus, cartes et fenêtres allégés", "Réglages : chaque commande indique où la coller et ce qui se passe ensuite"],
+			en: ["New story: your heart in music, just for fun. It is computed only when you open your Rewind, never in the background", "Calendar, top songs and music space stories fixed: texts no longer split, no crack behind the numbers, shorter space names", "New share image: darker, with a real card design and colors taken from your covers", "Card corner symbols are now placed cleanly"],
+			fr: ["Nouvelle story : ton cœur en musique, pour rire. Elle est calculée seulement quand tu ouvres ton Rewind, jamais en arrière-plan", "Stories calendrier, top titres et espace musical corrigées : textes qui ne se coupent plus, plus de fissure derrière les chiffres, noms d'espaces plus courts", "Nouvelle image à partager : plus sombre, avec un vrai design de cartes et des couleurs tirées de tes pochettes", "Symboles dans les coins des cartes mieux placés"],
 		},
 		fixes: { en: [], fr: [] },
 	};
@@ -1506,10 +1506,10 @@ a.yr-primary,a.yr-primary:hover{color:#04210f}
 .yr-cardwrap{position:relative}
 .yr-car{padding-top:7cqw;padding-bottom:7cqw;margin-top:-7cqw;margin-bottom:-7cqw}
 .yr-deco{position:absolute;z-index:4;width:7cqw;height:7cqw;pointer-events:none;overflow:visible;filter:drop-shadow(0 .6cqw 1.2cqw rgba(0,0,0,.45))}
-.yr-deco.tl{top:-2.2cqw;left:1.5cqw}
-.yr-deco.tr{top:-2.2cqw;right:1.5cqw}
-.yr-deco.bl{bottom:-2.2cqw;left:1.5cqw}
-.yr-deco.br{bottom:-2.2cqw;right:1.5cqw}
+.yr-deco.tl{top:2.6cqw;left:2.6cqw}
+.yr-deco.tr{top:2.6cqw;right:2.6cqw}
+.yr-deco.bl{bottom:2.6cqw;left:2.6cqw}
+.yr-deco.br{bottom:2.6cqw;right:2.6cqw}
 .yr-deco.sm{width:4.6cqw;height:4.6cqw}
 .yr-sumcard.c1,.yr-sumcard.c2{justify-content:space-between}
 .yr-traits{display:flex;flex-direction:column;flex:1;min-height:0}
@@ -1551,6 +1551,11 @@ a.yr-primary,a.yr-primary:hover{color:#04210f}
 .yr-mxtrack i{display:block;height:100%;border-radius:99px;background:var(--ink)}
 .yr-mxrow span{font:600 3.4cqw var(--disp);opacity:.85}
 .yr-yearnote{font-size:12px;margin:-2px 0 10px}
+.yr-ft small{display:block;font-size:3.4cqw;font-weight:700;opacity:.8;white-space:nowrap}
+.yr-ft span{white-space:nowrap}
+.yr-hrs{display:flex;flex-direction:column;align-items:center;gap:1cqh;font:700 4.2cqw var(--disp);text-align:center}
+.yr-hrs span{white-space:nowrap}
+.yr-sec.no-tear .yr-tear{display:none}
 @media (prefers-reduced-motion:reduce){.yr-sec.on .yr-rib{animation:none}}
 @media (prefers-reduced-motion:reduce){.yr-in,.yr-pop,.yr-col i,.yr-blob,.yr-fill{animation:none}}
 `;
@@ -1775,12 +1780,43 @@ a.yr-primary,a.yr-primary:hover{color:#04210f}
 	}
 
 	function musicPlace(hour) {
-		if (hour < 5) return [t("Un quai de métro à minuit", "A subway platform at midnight"), t("Des écoutes de nuit, casque sur les oreilles, personne autour.", "Late-night listening, headphones on, nobody around.")];
-		if (hour < 9) return [t("Un premier café au lever du jour", "A first coffee at sunrise"), t("Tu démarres la journée avec une bande-son.", "You start the day with a soundtrack.")];
-		if (hour < 13) return [t("Un bureau en pleine matinée", "A desk in the middle of the morning"), t("La musique t'accompagne pendant que tu avances.", "Music keeps you company while you get things done.")];
-		if (hour < 18) return [t("Une route de campagne l'après-midi", "A country road in the afternoon"), t("Des écoutes au long cours, vitres baissées.", "Long listens with the windows down.")];
-		if (hour < 22) return [t("Un salon à l'heure du dîner", "A living room at dinner time"), t("Le soir, c'est toi qui choisis l'ambiance.", "In the evening, you set the mood.")];
-		return [t("Un toit sous les étoiles", "A rooftop under the stars"), t("Tard le soir, tes meilleures écoutes.", "Late evening is where your best listening happens.")];
+		if (hour < 5) return [t("Métro de minuit", "Midnight metro"), t("Des écoutes de nuit, casque sur les oreilles, personne autour.", "Late-night listening, headphones on, nobody around.")];
+		if (hour < 9) return [t("Premier café", "First coffee"), t("Tu démarres la journée avec une bande-son.", "You start the day with a soundtrack.")];
+		if (hour < 13) return [t("Bureau du matin", "Morning desk"), t("La musique t'accompagne pendant que tu avances.", "Music keeps you company while you get things done.")];
+		if (hour < 18) return [t("Route d'été", "Country road"), t("Des écoutes au long cours, vitres baissées.", "Long listens with the windows down.")];
+		if (hour < 22) return [t("Salon du soir", "Evening lounge"), t("Le soir, c'est toi qui choisis l'ambiance.", "In the evening, you set the mood.")];
+		return [t("Toit étoilé", "Starry rooftop"), t("Tard le soir, tes meilleures écoutes.", "Late evening is where your best listening happens.")];
+	}
+
+	function heartStats(s, genres) {
+		const sets = {
+			love: /\b(love|loved|lover|lovers|heart|hearts|kiss|kisses|forever|together|darling|baby|honey|amour|coeur|ensemble|toujours|bisou|aimer|jtm|mon cheri|ma cherie)\b/,
+			sad: /\b(miss|missing|ex|goodbye|bye|lonely|alone|cry|crying|tears|sad|hurt|broken|broke|pain|without|lost|leave|left|gone|manque|seul|seule|larmes|pleurer|triste|adieu|partie|parti|mal)\b/,
+			free: /\b(free|freedom|myself|solo|single|independent|fly|wild|run|dance|party|night|tonight|club|libre|liberte|fete|nuit|danser|moi)\b/,
+		};
+		const acc = { love: 0, sad: 0, free: 0 };
+		let total = 0;
+		for (const x of s.tracks) {
+			const title = norm(x.name);
+			total += x.plays;
+			for (const key of Object.keys(sets)) if (sets[key].test(title)) acc[key] += x.plays;
+		}
+		for (const g of genres) {
+			const weight = g.share || 0;
+			const name = norm(g.name);
+			if (/sad|emo|blues|ballad|soul|r&b|rnb|indie|folk/.test(name)) acc.sad += weight * total * 0.25;
+			if (/dance|party|club|hip hop|rap|trap|edm|house|techno|rock/.test(name)) acc.free += weight * total * 0.25;
+			if (/pop|romantic|latin|love|reggae|r&b|rnb/.test(name)) acc.love += weight * total * 0.2;
+		}
+		const sum = acc.love + acc.sad + acc.free;
+		if (!total || sum < total * 0.01) return null;
+		const pct = (v) => Math.round((v / sum) * 100);
+		const parts = [[t("Amour", "Love"), pct(acc.love)], [t("Cœur brisé", "Heartbreak"), pct(acc.sad)], [t("Liberté", "Freedom"), pct(acc.free)]];
+		let name, text;
+		if (acc.love >= acc.sad && acc.love >= acc.free) [name, text] = [t("Plutôt en couple", "Probably in love"), t("Beaucoup de titres tendres : ton cœur a l'air bien accompagné.", "Lots of tender songs: your heart seems in good company.")];
+		else if (acc.sad > acc.free) [name, text] = [t("Cœur en reconstruction", "Healing heart"), t("Des titres pour les moments difficiles : tu fais le tri de tes émotions.", "Songs for hard moments: you are sorting through your feelings.")];
+		else [name, text] = [t("Célibataire épanoui", "Happily single"), t("Tu écoutes la liberté, la fête et toi-même.", "You listen to freedom, parties and yourself.")];
+		return { name, text, parts };
 	}
 
 	function listeningAge(s) {
@@ -1952,7 +1988,7 @@ a.yr-primary,a.yr-primary:hover{color:#04210f}
 			note(t(`écoutes · ${minutes(topT.ms)} min · depuis le ${dateFr(topT.firstTs)}`, `plays · ${minutes(topT.ms)} min · since ${dateFr(topT.firstTs)}`), 6)],
 			enter: (root) => countUp(root.querySelector(".count"), topT.plays, "", 900) });
 
-		add({ kind: "aurora", theme: themeOf(s.tracks[1], 0), song: topT, nodes: [
+		add({ kind: "aurora", cls: "no-tear", theme: themeOf(s.tracks[1], 0), song: topT, nodes: [
 			kick(t("Ton top titres", "Your top songs")),
 			ui(note(t("Touche un titre pour l'écouter", "Tap a song to listen"), 1)),
 			div("yr-songs", s.tracks.slice(0, 5).map((x, i) => rise(el("button", { type: "button", class: "yr-song", onclick: () => api.play(x), "data-key": x.name + "|" + x.artist },
@@ -1977,7 +2013,7 @@ a.yr-primary,a.yr-primary:hover{color:#04210f}
 			note(placeText, 3),
 			rise(div("yr-hours", s.hours.map((v, i) => el("i", { class: i === s.topHour ? "top" : "", style: `height:${(v / Math.max(...s.hours, 1)) * 100}%` }))), 4),
 			div("yr-hourlabels", [0, 6, 12, 18].map((h) => el("span", {}, hourLabel(h)))),
-			finish(t(`Ton heure favorite : ${hourLabel(s.topHour)} · ton jour : ${weekdayName(bestIndex(s.weekdays))}`, `Favourite hour: ${hourLabel(s.topHour)} · favourite day: ${weekdayName(bestIndex(s.weekdays))}`), 6)] });
+			div("yr-hrs", rise(el("span", {}, t(`Heure favorite : ${hourLabel(s.topHour)}`, `Favourite hour: ${hourLabel(s.topHour)}`)), 6), rise(el("span", {}, t(`Jour favori : ${weekdayName(bestIndex(s.weekdays))}`, `Favourite day: ${weekdayName(bestIndex(s.weekdays))}`)), 7))] });
 
 		const [archeKey, archeName, archeText] = archetype(s);
 		add({ kind: "contour", theme: themeOf(topA, 5), song: topT, nodes: [
@@ -1997,6 +2033,14 @@ a.yr-primary,a.yr-primary:hover{color:#04210f}
 				div("yr-pair", rise(stat(`${minutes(s.previous.totalMs)} min`, String(s.year - 1)), 4), rise(stat(`${minutes(s.totalMs)} min`, String(s.year)), 5)),
 				finish(t(`Selon les données enregistrées pour ${s.year - 1}.`, `Based on the data recorded for ${s.year - 1}.`), 6)] });
 		}
+
+		const heart = heartStats(s, genres);
+		if (heart) add({ kind: "aurora", theme: themeOf(null, 2), nodes: [
+			kick(t("Ton cœur en musique", "Your heart in music")),
+			head(heart.name, 1, 8),
+			note(heart.text, 3),
+			div("yr-mxlist", heart.parts.map(([name, pct], i) => rise(div("yr-mxrow", el("b", {}, name), div("yr-mxtrack", el("i", { style: `width:${Math.max(4, pct)}%` })), el("span", {}, `${pct} %`)), i + 4))),
+			finish(t("Pour rire : basé sur les titres et les genres, pas sur les paroles.", "Just for fun: based on titles and genres, not lyrics."), 8)] });
 
 		const spoken = s.media.podcast.ms + s.media.audiobook.ms;
 		const MEDIA_MIN = 10 * 60000;
@@ -2177,14 +2221,14 @@ a.yr-primary,a.yr-primary:hover{color:#04210f}
 			}
 			return rise(div("yr-month", monthName(m, "short"), div("yr-days", cells)), m * 0.3 + 1);
 		}));
-		const fact = (value, label) => div("yr-ft", el("b", {}, value), el("span", {}, label));
+		const fact = (value, label, detail) => div("yr-ft", el("b", {}, value), el("span", {}, label), detail ? el("small", {}, detail) : null);
 		return { kind: "paper", light: true, theme: ["#efe5d0", "#dccdaa", "#c2410c"], nodes: [
 			kick(t("Ton calendrier musical", "Your music calendar")), grid,
 			rise(div("yr-small", t("Plus la case est foncée, plus tu as écouté", "The darker the square, the more you listened")), 6),
 			div("yr-trio",
-				rise(fact(num(s.streak), t("jours de suite", "days in a row")), 7),
-				rise(fact(new Date(s.topDay[0] + "T12:00").toLocaleDateString(dateLocale(), { day: "numeric", month: "short" }), t(`meilleur jour · ${minutes(max)} min`, `best day · ${minutes(max)} min`)), 8),
-				rise(fact(monthName(month, "short"), t(`meilleur mois · ${minutes(s.months[month])} min`, `best month · ${minutes(s.months[month])} min`)), 9))] };
+				rise(fact(num(s.streak), t("jours de suite", "days in a row"), t("sans pause", "non-stop")), 7),
+				rise(fact(new Date(s.topDay[0] + "T12:00").toLocaleDateString(dateLocale(), { day: "numeric", month: "short" }), t("meilleur jour", "best day"), `${minutes(max)} min`), 8),
+				rise(fact(monthName(month, "short"), t("meilleur mois", "best month"), `${minutes(s.months[month])} min`), 9))] };
 	}
 
 	function minutesSection(s) {
@@ -2388,7 +2432,7 @@ a.yr-primary,a.yr-primary:hover{color:#04210f}
 			const [a, b, c] = sec.light ? AURORA_FALLBACK[i % AURORA_FALLBACK.length] : sec.theme || THEMES[i % THEMES.length];
 			ambient.push([a, NEON[(i + 1) % 7], c]);
 			const z = (n) => Math.round(Math.abs(Math.sin(i * 12.9898 + n * 78.233) * 43758.5453) % 100);
-			const node = el("section", { class: `yr-sec k-${sec.kind}`, style: `--a:${a};--b:${b};--c:${c};--gx:${z(1)}%;--gy:${z(2) % 40}%;--hx:${z(3)}%;--hy:${60 + (z(4) % 40)}%` },
+			const node = el("section", { class: `yr-sec k-${sec.kind}${sec.cls ? " " + sec.cls : ""}`, style: `--a:${a};--b:${b};--c:${c};--gx:${z(1)}%;--gy:${z(2) % 40}%;--hx:${z(3)}%;--hy:${60 + (z(4) % 40)}%` },
 				div("yr-scene", aurora(i, [a, b, c]), div("yr-glow g1"), div("yr-glow g2")),
 				div("yr-bd", sec.nodes));
 			return node;
@@ -2570,162 +2614,146 @@ a.yr-primary,a.yr-primary:hover{color:#04210f}
 			g.fillRect(0, 0, W, H);
 		};
 
-		let seed = 7 + s.year;
-		const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
-		g.fillStyle = "#07050d";
+		const neon = [[139, 92, 255], [46, 230, 255], [182, 255, 59], [255, 94, 122], [255, 210, 63], [255, 138, 92]];
+		const toRgb = (hex) => {
+			const m = /^#?([0-9a-f]{6})$/i.exec(String(hex || "").trim());
+			if (!m) return null;
+			const n = parseInt(m[1], 16);
+			return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+		};
+		const rgba = (c, a) => `rgba(${c[0]},${c[1]},${c[2]},${a})`;
+		const mix = (c, d, k) => c.map((v, i) => Math.round(v + (d[i] - v) * k));
+		const lum = (c) => (0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]) / 255;
+		const sources = [s.artists[0], s.tracks[0], s.albums[0], s.artists[1], s.tracks[1], s.tracks[2]];
+		const accents = sources.map((x, i) => toRgb(x?.theme?.[2]) || toRgb(x?.theme?.[1]) || neon[i % 6]);
+		const accent = accents[0];
+		const spaced = (value, x, y, size, color, align = "left") => {
+			g.save();
+			g.letterSpacing = `${Math.round(size * 0.16)}px`;
+			text(String(value).toUpperCase(), x, y, size, { weight: 800, color, align, max: 900 });
+			g.restore();
+		};
+
+		g.fillStyle = "#08070d";
 		g.fillRect(0, 0, W, H);
-		const neon = ["#8b5cff", "#2ee6ff", "#b6ff3b", "#ff5e7a", "#ffd23f", "#ff8a5c"];
-		const topColors = [s.artists[0]?.theme?.[0], s.artists[0]?.theme?.[2]].filter(Boolean);
-		g.save();
-		g.filter = "blur(38px) saturate(1.35)";
-		g.globalCompositeOperation = "screen";
-		g.lineCap = "round";
-		for (let k = 0; k < 6; k++) {
-			const gr = g.createLinearGradient(0, rnd() * H, W, rnd() * H);
-			[topColors[k % Math.max(1, topColors.length)] || neon[k], neon[(k * 2 + 1) % 6], neon[(k * 3 + 2) % 6], neon[(k + 4) % 6]].forEach((col, n) => gr.addColorStop(n / 3, col));
-			g.strokeStyle = gr;
-			g.globalAlpha = 0.9;
-			g.lineWidth = 280 + rnd() * 300;
-			g.beginPath();
-			g.moveTo(-200, rnd() * H);
-			g.bezierCurveTo(W * 0.25, rnd() * H, W * 0.65, rnd() * H, W + 200, rnd() * H);
-			g.stroke();
-		}
-		g.restore();
-		const shade = g.createLinearGradient(0, 0, 0, H);
-		shade.addColorStop(0, "rgba(5,3,12,0)");
-		shade.addColorStop(0.5, "rgba(5,3,12,.12)");
-		shade.addColorStop(1, "rgba(5,3,12,.3)");
-		g.fillStyle = shade;
-		g.fillRect(0, 0, W, H);
-		const grain = el("canvas", { width: String(W), height: String(H) });
-		const gg = grain.getContext("2d");
-		const noise = gg.createImageData(W, H);
-		for (let i = 0; i < noise.data.length; i += 4) {
-			const v = rnd() > 0.5 ? 255 : 0;
-			noise.data[i] = noise.data[i + 1] = noise.data[i + 2] = v;
-			noise.data[i + 3] = 80 + rnd() * 90;
-		}
-		gg.putImageData(noise, 0, 0);
-		gg.globalCompositeOperation = "destination-in";
-		[[0, 0, 1100], [W, H, 1000], [W * 0.9, 160, 560], [W * 0.1, H * 0.55, 420]].forEach(([x, y, r]) => {
-			const m = gg.createRadialGradient(x, y, 0, x, y, r);
-			m.addColorStop(0, "rgba(0,0,0,1)");
-			m.addColorStop(1, "rgba(0,0,0,0)");
-			gg.fillStyle = m;
-			gg.fillRect(0, 0, W, H);
+		const topBase = toRgb(s.artists[0]?.theme?.[0]) || [30, 24, 60];
+		const topDark = mix(topBase, [0, 0, 0], lum(topBase) > 0.3 ? 0.72 : 0.35);
+		const head = g.createLinearGradient(0, 0, 0, 900);
+		head.addColorStop(0, rgba(topDark, 1));
+		head.addColorStop(0.55, rgba(topDark, 0.45));
+		head.addColorStop(1, rgba(topDark, 0));
+		g.fillStyle = head;
+		g.fillRect(0, 0, W, 900);
+		accents.concat(accents.slice(0, 2)).forEach((col, i, all) => {
+			const x = ((i + 0.5) / all.length) * W;
+			const y = H - 80 - (i % 2) * 300 - (i % 3) * 80;
+			const grad = g.createRadialGradient(x, y, 0, x, y, 620);
+			grad.addColorStop(0, rgba(mix(col, [0, 0, 0], 0.3), 0.3));
+			grad.addColorStop(1, rgba(col, 0));
+			g.fillStyle = grad;
+			g.fillRect(0, 900, W, H - 900);
 		});
-		g.drawImage(grain, 0, 0);
-		const tear = (corner, w, h) => {
-			g.save();
-			g.translate(corner[0] ? W : 0, corner[1] ? H : 0);
-			g.scale(corner[0] ? -1 : 1, corner[1] ? -1 : 1);
-			const line = tearEdge(w, 0, 0, h, w * 0.12, rnd);
-			const n = Math.hypot(h, w);
-			const { cream, hairs } = tearParts(line, [h / n, w / n], 4.5, rnd);
-			const shape = (pts) => {
-				g.beginPath();
-				g.moveTo(0, 0);
-				pts.forEach(([x, y]) => g.lineTo(x, y));
-				g.closePath();
-			};
-			g.shadowColor = "rgba(0,0,0,.6)";
-			g.shadowBlur = 26;
-			g.shadowOffsetY = 8;
-			shape(cream);
-			g.fillStyle = "#efe6d4";
-			g.fill();
-			g.shadowColor = "transparent";
-			g.strokeStyle = "rgba(239,230,212,.7)";
-			g.lineWidth = 1.4;
-			g.beginPath();
-			hairs.forEach(([x1, y1, x2, y2]) => { g.moveTo(x1, y1); g.lineTo(x2, y2); });
-			g.stroke();
-			shape(line);
-			g.fillStyle = "#07050d";
-			g.fill();
-			g.restore();
-		};
-		tear([1, 0], 190 + rnd() * 70, 280 + rnd() * 90);
-		tear([0, 1], 70 + rnd() * 40, 110 + rnd() * 50);
-		const backdrop = document.createElement("canvas");
-		backdrop.width = W;
-		backdrop.height = H;
-		backdrop.getContext("2d").drawImage(c, 0, 0);
-		const glass = (x, y, w, h, r = 28) => {
-			g.save();
+		const floor = g.createLinearGradient(0, 900, 0, H);
+		floor.addColorStop(0, "rgba(8,7,13,.55)");
+		floor.addColorStop(1, "rgba(8,7,13,.2)");
+		g.fillStyle = floor;
+		g.fillRect(0, 900, W, H - 900);
+		box(24, 24, W - 48, H - 48, 36);
+		g.strokeStyle = "rgba(255,255,255,.1)";
+		g.lineWidth = 2;
+		g.stroke();
+
+		const panel = (x, y, w, h, r = 28, tint) => {
 			box(x, y, w, h, r);
-			g.clip();
-			g.filter = "blur(26px) saturate(1.4)";
-			g.drawImage(backdrop, 0, 0);
-			g.filter = "none";
-			g.fillStyle = "rgba(9,6,17,.62)";
-			g.fillRect(x, y, w, h);
-			g.restore();
+			g.fillStyle = "rgba(15,13,23,.92)";
+			g.fill();
+			const sheen = g.createLinearGradient(0, y, 0, y + h);
+			sheen.addColorStop(0, tint ? rgba(tint, 0.14) : "rgba(255,255,255,.05)");
+			sheen.addColorStop(0.5, "rgba(255,255,255,0)");
 			box(x, y, w, h, r);
-			g.strokeStyle = "rgba(255,255,255,.28)";
-			g.lineWidth = 2.5;
+			g.fillStyle = sheen;
+			g.fill();
+			box(x, y, w, h, r);
+			g.strokeStyle = "rgba(255,255,255,.1)";
+			g.lineWidth = 2;
 			g.stroke();
 		};
-		const soft = "rgba(255,255,255,.86)";
-		const persona = [archetype(s)[1], listeningAge(s) ? t(`âge d'écoute ${listeningAge(s).age} ans`, `listening age ${listeningAge(s).age}`) : ""].filter(Boolean).join(" · ");
+		const rule = (x1, x2, y, alpha = 0.1) => {
+			g.fillStyle = `rgba(255,255,255,${alpha})`;
+			g.fillRect(x1, y, x2 - x1, 2);
+		};
+		const soft = "rgba(255,255,255,.72)";
+		const accentCss = rgba(mix(accent, [255, 255, 255], 0.25), 1);
+		const persona = archetype(s)[1];
+		const ageText = listeningAge(s) ? t(`âge d'écoute ${listeningAge(s).age} ans`, `listening age ${listeningAge(s).age}`) : "";
 		const bestMonth = s.months.indexOf(Math.max(...s.months));
 		const weekday = s.weekdays.indexOf(Math.max(...s.weekdays));
 
-		text(`Rewind ${s.year}`, 56, 132, 96, { weight: 900 });
-		text(persona, 60, 185, 30, { color: soft, max: 960 });
+		spaced("Yearly Rewind", 60, 84, 24, accentCss);
+		text(String(s.year), 54, 208, 140, { weight: 900 });
+		text(persona, 1020, 160, 40, { weight: 900, align: "right", max: 520 });
+		if (ageText) text(ageText, 1020, 205, 28, { color: soft, align: "right", max: 520 });
 
-		glass(50, 215, 980, 380, 40);
-		cover(hero, 74, 239, 332, 28);
-		text(t("ARTISTE N°1", "#1 ARTIST"), 440, 290, 24, { color: soft });
-		text(s.artists[0]?.name || "-", 440, 345, 50, { weight: 900, max: 560 });
-		text(minutes(s.totalMs), 436, 475, 112, { weight: 900, max: 565 });
-		text(t("minutes écoutées", "minutes listened"), 440, 520, 30, { weight: 700 });
-		text(t(`${num(s.totalMs / 3600000)} h · ${num(s.totalMs / 60000 / s.activeDays)} min par jour d'écoute`, `${num(s.totalMs / 3600000)} h · ${num(s.totalMs / 60000 / s.activeDays)} min per listening day`), 440, 565, 24, { color: soft, max: 565 });
+		panel(50, 250, 980, 360, 36, accent);
+		cover(hero, 78, 278, 304, 22);
+		box(78, 278, 304, 304, 22);
+		g.strokeStyle = "rgba(255,255,255,.18)";
+		g.lineWidth = 2;
+		g.stroke();
+		spaced(t("Artiste n°1", "#1 artist"), 420, 322, 22, accentCss);
+		text(s.artists[0]?.name || "-", 420, 384, 56, { weight: 900, max: 580 });
+		rule(420, 1000, 412, 0.14);
+		text(minutes(s.totalMs), 416, 506, 108, { weight: 900, max: 585 });
+		text(t("minutes écoutées", "minutes listened"), 420, 552, 30, { color: soft });
+		text(t(`${num(s.totalMs / 3600000)} h · ${num(s.totalMs / 60000 / s.activeDays)} min par jour d'écoute`, `${num(s.totalMs / 3600000)} h · ${num(s.totalMs / 60000 / s.activeDays)} min per listening day`), 420, 588, 24, { weight: 500, color: soft, max: 580 });
 
 		[[t("Record en 1 jour", "Best day"), `${minutes(s.topDay[1])} min`], [t("Titres", "Songs"), num(s.trackCount)], [t("Artistes", "Artists"), num(s.artistCount)],
 			["Albums", num(s.albumCount)], [t("Jours avec musique", "Days with music"), num(s.activeDays)], [t("Jours de suite (record)", "Days in a row (record)"), num(s.streak)],
 			[t("Heure favorite", "Favourite hour"), hourLabel(s.topHour)], [t("Jour favori", "Favourite day"), weekdayName(weekday)], [t("Meilleur mois", "Best month"), monthName(bestMonth)]]
 			.forEach(([label, value], i) => {
-				const x = 50 + (i % 3) * 330, y = 615 + Math.floor(i / 3) * 112;
-				glass(x, y, 320, 100, 24);
-				text(label, x + 22, y + 34, 22, { color: soft, max: 276 });
-				text(value, x + 22, y + 80, 40, { weight: 900, max: 276 });
+				const x = 50 + (i % 3) * 330, y = 640 + Math.floor(i / 3) * 112;
+				panel(x, y, 320, 100, 22);
+				fill(x, y + 24, 6, 52, 3, rgba(accents[i % accents.length], 1));
+				spaced(label, x + 28, y + 34, 16, soft);
+				text(value, x + 28, y + 80, 40, { weight: 900, max: 270 });
 			});
 
 		const column = (x, heading, items, images, round) => {
-			glass(x, 960, 485, 505);
-			text(heading, x + 22, 1010, 32, { weight: 900 });
+			panel(x, 990, 485, 500);
+			spaced(heading, x + 28, 1040, 22, accentCss);
+			rule(x + 28, x + 457, 1060, 0.14);
 			items.slice(0, 5).forEach((item, i) => {
-				const y = 1032 + i * 85;
-				cover(images[i], x + 22, y, 70, round ? 35 : 10);
-				text(`${i + 1}. ${item.name}`, x + 106, y + 30, 26, { weight: 800, max: 358 });
-				text(round ? `${minutes(item.ms)} min` : `${item.artist} · ${num(item.plays)}×`, x + 106, y + 62, 21, { weight: 500, max: 358, color: soft });
+				const y = 1078 + i * 82;
+				if (i) rule(x + 28, x + 457, y - 8, 0.07);
+				text(String(i + 1), x + 28, y + 42, 30, { weight: 900, color: rgba(accents[i % accents.length], 1), max: 30 });
+				cover(images[i], x + 70, y, 66, round ? 33 : 10);
+				text(item.name, x + 152, y + 29, 25, { weight: 800, max: 305 });
+				text(round ? `${minutes(item.ms)} min` : `${item.artist} · ${num(item.plays)}×`, x + 152, y + 59, 20, { weight: 500, max: 305, color: soft });
 			});
 		};
 		column(50, t("Top artistes", "Top artists"), s.artists, artistThumbs, true);
 		column(545, t("Top titres", "Top songs"), s.tracks, trackThumbs, false);
 
-		glass(50, 1485, 485, 160);
-		cover(albumImg, 70, 1505, 120, 14);
-		text(t("ALBUM N°1", "#1 ALBUM"), 210, 1535, 21, { color: soft });
-		text(s.albums[0]?.name || "-", 210, 1578, 30, { weight: 900, max: 305 });
-		text(s.albums[0]?.artist || "", 210, 1618, 23, { color: soft, max: 305 });
-		glass(545, 1485, 485, 160);
-		text(t("TOP GENRES", "TOP GENRES"), 567, 1520, 21, { color: soft });
-		if (genres.length) genres.slice(0, 3).forEach((x, i) => text(`${i + 1}. ${x.name}`, 567, 1558 + i * 36, 28, { weight: 800, max: 440 }));
-		else text("-", 567, 1570, 40);
+		panel(50, 1510, 485, 150);
+		cover(albumImg, 72, 1532, 106, 14);
+		spaced(t("Album n°1", "#1 album"), 200, 1566, 18, accentCss);
+		text(s.albums[0]?.name || "-", 200, 1610, 30, { weight: 900, max: 312 });
+		text(s.albums[0]?.artist || "", 200, 1644, 22, { color: soft, max: 312 });
+		panel(545, 1510, 485, 150);
+		spaced("Top genres", 573, 1550, 18, accentCss);
+		if (genres.length) genres.slice(0, 3).forEach((x, i) => text(`${i + 1}. ${x.name}`, 573, 1586 + i * 31, 26, { weight: 800, max: 430 }));
+		else text("-", 573, 1600, 40);
 
-		glass(50, 1665, 980, 180);
+		panel(50, 1680, 980, 170);
 		const max = Math.max(...s.months, 1);
 		s.months.forEach((v, i) => {
-			const x = 80 + i * 78, h = Math.max(4, (v / max) * 105);
-			fill(x, 1805 - h, 56, h, Math.min(10, h / 2), i === bestMonth ? "#fff" : "rgba(255,255,255,.35)");
-			text(monthName(i, "narrow"), x + 28, 1833, 20, { color: soft, align: "center" });
+			const x = 82 + i * 76, h = Math.max(6, (v / max) * 92);
+			fill(x, 1796 - h, 52, h, Math.min(10, h / 2), i === bestMonth ? rgba(mix(accent, [255, 255, 255], 0.35), 1) : "rgba(255,255,255,.24)");
+			text(monthName(i, "narrow"), x + 26, 1830, 20, { color: soft, align: "center" });
 		});
 
-		text("Yearly Rewind", 130, 1892, 26, { weight: 800 });
-		text(`${t("par", "by")} ${AUTHOR}`, 1020, 1892, 26, { color: soft, align: "right" });
+		spaced("Yearly Rewind", 56, 1892, 20, soft);
+		text(`${t("par", "by")} ${AUTHOR}`, 1024, 1893, 24, { color: soft, align: "right" });
 		return c;
 	}
 

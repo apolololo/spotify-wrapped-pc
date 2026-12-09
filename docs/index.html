@@ -127,6 +127,18 @@ footer p{max-width:46em}
 .toc a{text-decoration:none;font-weight:700;font-size:14px;padding:9px 14px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid var(--line);color:var(--mute)}
 .toc a:hover{color:var(--ink);border-color:rgba(182,255,59,.5)}
 @media(max-width:560px){.step{grid-template-columns:1fr}.num{width:40px;height:40px}}
+.card{background:none;border:0;border-radius:0;padding:24px 0 0;border-top:2px solid rgba(255,255,255,.14);position:relative}
+.card::before{content:"";position:absolute;top:-2px;left:0;width:64px;height:2px;background:linear-gradient(90deg,var(--a),var(--b))}
+.step{background:none;border:0;border-radius:0;padding:30px 0;border-top:1px solid var(--line)}
+.steps{gap:0}
+.note{background:none;border:0;border-left:3px solid var(--a);border-radius:0;padding:4px 0 4px 16px;margin-top:16px}
+details{background:none;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:20px 0;margin:0}
+.cmd{background:none;border:0;border-left:3px solid var(--b);border-radius:0;padding:10px 100px 10px 16px;margin:16px 0}
+.toc a{background:none;border:0;border-bottom:2px solid var(--line);border-radius:0;padding:6px 2px}
+.toc{gap:22px}
+.link{background:none;border:0;border-top:2px solid var(--line);border-radius:0;padding:18px 0 0}
+.shot{border:0}
+.step,#terminal,#step1,#step2,#step3,#already{scroll-margin-top:96px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
@@ -182,6 +194,9 @@ footer p{max-width:46em}
 <img src="site/top-songs.webp" alt="Top songs list story" width="450" height="800" loading="lazy">
 <img src="site/on-repeat.webp" alt="On repeat story" width="450" height="800" loading="lazy">
 <img src="site/music-status.webp" alt="Music status story" width="450" height="800" loading="lazy">
+<img src="site/heart.webp" alt="Your heart in music story" width="450" height="800" loading="lazy">
+<img src="site/media.webp" alt="Music, podcasts and audiobooks story" width="450" height="800" loading="lazy">
+<img src="site/podcasts.webp" alt="Your podcasts story" width="450" height="800" loading="lazy">
 <img src="site/summary.webp" alt="Summary card story" width="450" height="800" loading="lazy">
 </div>
 <div class="tri" style="margin-top:34px">
@@ -209,12 +224,12 @@ footer p{max-width:46em}
 <div class="sub on" data-g="term" id="term-win"><ol><li>Press the <b>Windows</b> key.</li><li>Type <b>PowerShell</b> and press <b>Enter</b>.</li><li>To paste a command, press <b>Ctrl+V</b> (or right-click), then press <b>Enter</b>.</li></ol></div>
 <div class="sub" data-g="term" id="term-mac"><ol><li>Press <b>Cmd+Space</b>.</li><li>Type <b>Terminal</b> and press <b>Enter</b>.</li><li>To paste a command, press <b>Cmd+V</b>, then press <b>Enter</b>.</li></ol></div>
 <div class="sub" data-g="term" id="term-lin"><ol><li>Press <b>Ctrl+Alt+T</b>, or search for <b>Terminal</b> in your applications.</li><li>To paste a command, press <b>Ctrl+Shift+V</b>, then press <b>Enter</b>.</li></ol></div>
-<p class="fine" style="margin-top:10px">Every box with a <b>Copy</b> button on this page is a command: click Copy, paste it in the terminal, press Enter.</p>
+<p class="fine" style="margin-top:10px">Every line with a <b>Copy</b> button on this page is a command: click Copy, paste it in the terminal, press Enter.</p>
 </div></div>
 
 <div class="step" id="step1"><div class="num">1</div><div>
 <h3>Spicetify <span class="pill">Needed</span></h3>
-<p>Yearly Rewind is an extension for <a href="https://spicetify.app" rel="noopener">Spicetify</a>, a free tool that adds extensions to the Spotify desktop app. Spotify must be the desktop version downloaded from spotify.com.</p>
+<p>Yearly Rewind is an extension for <a href="https://spicetify.app" rel="noopener">Spicetify</a>, a free tool that adds extensions to the Spotify desktop app. Spotify must be the desktop version downloaded from the official site: <a href="https://download.scdn.co/SpotifySetup.exe" rel="noopener">direct Windows installer</a>, or the <a href="https://www.spotify.com/download/windows/" rel="noopener">Windows</a>, <a href="https://www.spotify.com/download/mac/" rel="noopener">macOS</a> and <a href="https://www.spotify.com/download/linux/" rel="noopener">Linux</a> download pages.</p>
 <p class="label">Do you already have Spicetify? Check:</p>
 <div class="tabs sm" role="tablist" data-group="chk1" aria-label="Your system">
 <button class="tab" role="tab" aria-selected="true" data-t="win">Windows</button>
@@ -228,8 +243,8 @@ footer p{max-width:46em}
 <button class="tab" role="tab" aria-selected="false" data-t="unix">macOS and Linux</button></div>
 <div class="sub on" data-g="spi" id="spi-win"><div class="cmd"><code>iwr -useb https://raw.githubusercontent.com/spicetify/cli/main/install.ps1 | iex</code><button type="button">Copy</button></div></div>
 <div class="sub" data-g="spi" id="spi-unix"><div class="cmd"><code>curl -fsSL https://raw.githubusercontent.com/spicetify/cli/main/install.sh | sh</code><button type="button">Copy</button></div></div>
-<p class="fine">These are the official Spicetify commands. Answer Yes if it asks to install the Marketplace, it is the easiest way to add Yearly Rewind.</p>
-<div class="note"><b>Good to know.</b> On Windows, use Spotify from spotify.com, not the Microsoft Store version. On Linux, Snap Spotify cannot be modified and Flatpak needs extra permissions: see the <a href="https://spicetify.app/docs/getting-started" rel="noopener">Spicetify guide</a>. When Spotify updates itself, run <code>spicetify backup apply</code> to bring Spicetify back.</div>
+<p class="fine">These are the official Spicetify commands. When it asks if you want to install the Marketplace, type <b>Y</b> and press <b>Enter</b>. It is the easiest way to add Yearly Rewind.</p>
+<div class="note"><b>Good to know.</b> On Windows, use the installer from spotify.com, not the Microsoft Store version. On Linux, Snap Spotify cannot be modified and Flatpak needs extra permissions: see the <a href="https://spicetify.app/docs/getting-started" rel="noopener">Spicetify guide</a>. When Spotify updates itself, run <code>spicetify backup apply</code> to bring Spicetify back.</div>
 </div></div>
 
 <div class="step" id="step2"><div class="num">2</div><div>
@@ -333,6 +348,7 @@ spicetify apply</code><button type="button">Copy</button></div></div>
 document.querySelectorAll(".tabs").forEach(function(group){var name=group.dataset.group;group.querySelectorAll(".tab").forEach(function(tab){tab.addEventListener("click",function(){
 group.querySelectorAll(".tab").forEach(function(o){o.setAttribute("aria-selected",o===tab?"true":"false")});
 document.querySelectorAll('.sub[data-g="'+name+'"]').forEach(function(p){p.classList.toggle("on",p.id===name+"-"+tab.dataset.t)})})})});
+document.querySelectorAll('.toc a').forEach(function(a){a.addEventListener('click',function(e){var t=document.querySelector(a.getAttribute('href'));if(!t)return;e.preventDefault();var tall=t.offsetHeight>innerHeight-160;t.scrollIntoView({behavior:'smooth',block:tall?'start':'center'});history.replaceState(null,'',a.getAttribute('href'))})});
 document.querySelectorAll(".cmd button").forEach(function(button){button.addEventListener("click",function(){
 var code=button.parentNode.querySelector("code");var text=code.innerText||code.textContent;
 var done=function(){button.textContent="Copied";setTimeout(function(){button.textContent="Copy"},1600)};

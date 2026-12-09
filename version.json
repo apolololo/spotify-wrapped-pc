@@ -1,21 +1,17 @@
 {
-	"version": "1.1.0",
+	"version": "1.1.1",
 	"changelog": {
 		"en": [
-			"Podcasts and audiobooks are now detected and counted separately. Your music stats stay music only, and new stories appear when you listen to podcasts or audiobooks",
-			"Your current year is clearly marked in progress. The final Rewind is announced on January 1 of the next year, and you can watch it whenever you want",
-			"Stories: calmer, more neutral backgrounds so your numbers and names stand out",
-			"Report form: drop-down menus with the detected value selected, locked detected versions, clearer buttons",
-			"Smoother app: lighter menus, cards and dialogs",
-			"Settings: every command says where to paste it and what happens next"
+			"New story: your heart in music, just for fun. It is computed only when you open your Rewind, never in the background",
+			"Calendar, top songs and music space stories fixed: texts no longer split, no crack behind the numbers, shorter space names",
+			"New share image: darker, with a real card design and colors taken from your covers",
+			"Card corner symbols are now placed cleanly"
 		],
 		"fr": [
-			"Les podcasts et les livres audio sont maintenant détectés et comptés à part. Tes stats musique restent uniquement de la musique, et de nouvelles stories apparaissent si tu écoutes des podcasts ou des livres audio",
-			"Ton année en cours est clairement indiquée comme en cours. Le Rewind final est annoncé le 1er janvier de l'année suivante, et tu peux le voir quand tu veux",
-			"Stories : fonds plus calmes et plus neutres pour que tes chiffres et tes noms ressortent",
-			"Formulaire de signalement : menus déroulants avec la valeur détectée sélectionnée, versions détectées verrouillées, boutons mieux rangés",
-			"App plus fluide : menus, cartes et fenêtres allégés",
-			"Réglages : chaque commande indique où la coller et ce qui se passe ensuite"
+			"Nouvelle story : ton cœur en musique, pour rire. Elle est calculée seulement quand tu ouvres ton Rewind, jamais en arrière-plan",
+			"Stories calendrier, top titres et espace musical corrigées : textes qui ne se coupent plus, plus de fissure derrière les chiffres, noms d'espaces plus courts",
+			"Nouvelle image à partager : plus sombre, avec un vrai design de cartes et des couleurs tirées de tes pochettes",
+			"Symboles dans les coins des cartes mieux placés"
 		]
 	},
 	"fixes": {

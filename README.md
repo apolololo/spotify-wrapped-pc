@@ -79,7 +79,7 @@ Other options in **My data**: change the folder, merge another folder, and impor
 Click the bug button at the top right of the menu. The form fills in your versions and system, then opens a ready GitHub issue or copies the message. The form also adds the last extension errors (nothing is recorded continuously) and has a field to paste Spotify's console. A free GitHub account is needed. No account? Message [@justttapo](https://x.com/justttapo) on X.
 
 ## Installed twice?
-If a red message says Yearly Rewind is installed twice (Marketplace and manual file, or two versions), open the menu: it shows both versions and the exact commands to keep one copy.
+If a red message says Yearly Rewind is installed twice (Marketplace and manual file, or two versions), open the menu: it shows both versions and the exact commands to keep one copy. With two different versions, the extension switches itself off until you fix it. With the same version, it keeps working and Settings has a button to remove the manual copy.
 
 ## Turn off or remove
 Marketplace install: use the Marketplace. Otherwise run (then Spotify restarts):

@@ -1,21 +1,21 @@
 {
-	"version": "1.1.2",
+	"version": "1.1.3",
 	"changelog": {
 		"en": [
-			"Double install detected: a red message on every tab asks you to keep the Marketplace or the manual copy, explains which versions are installed (same, behind or ahead) and gives the commands to run",
-			"New share image: a poster design, with the total minutes in its own band, play counts aligned on the right and the signature kept inside the frame",
-			"Podcast and audiobook stories are always there: if you did not listen, a short friendly message replaces the stats",
-			"When there is no data yet or something fails, a clear window explains why (and how to import your history) instead of a short message; the bug report now includes an automatic error log and a field to paste Spotify's console",
-			"Close buttons now sit in the top right corner of every window",
-			"Compatible with data saved by every version since 1.0.0"
+			"The What's new window is redone: centered in the extension, a single scroll and the close button in the top right corner",
+			"If two copies with different versions are installed (Marketplace and manual), the extension now switches itself off completely: no tracking, no update checks, no stories. It only shows the steps to fix it, and nothing runs in the background",
+			"If both copies have the same version, everything keeps working. A discreet note and a button in Settings explain it and give the commands to turn off or delete the manual copy",
+			"The manual install button in Settings only appears when a manual copy exists: neutral and optional when alone, amber and recommended when installed twice. It is hidden for Marketplace-only installs",
+			"Fewer notifications: at most one popup at launch, the update popup comes back at most every 2 days (3 times per version), and the double install warning at most every 3 days",
+			"The bug report adds useful details (tracking state, window size, duplicate install state, language), and its close button is now at the top right"
 		],
 		"fr": [
-			"Double installation détectée : un message rouge sur chaque onglet te demande de garder le Marketplace ou la copie manuelle, indique quelles versions sont installées (identiques, en retard ou à jour) et donne les commandes à lancer",
-			"Nouvelle image à partager : un design d'affiche, avec le total de minutes dans son propre bandeau, les nombres d'écoutes alignés à droite et la signature bien dans le cadre",
-			"Les stories podcasts et livres audio sont toujours là : si tu n'en as pas écouté, un petit message sympa remplace les stats",
-			"Quand il n'y a pas encore de données ou qu'un problème survient, une fenêtre claire explique pourquoi (et comment importer ton historique) au lieu d'un court message ; le signalement de bug contient maintenant un journal d'erreurs automatique et un champ pour coller la console de Spotify",
-			"Les boutons Fermer sont maintenant en haut à droite de chaque fenêtre",
-			"Compatible avec les données enregistrées par toutes les versions depuis la 1.0.0"
+			"La fenêtre Nouveautés est refaite : centrée dans l'extension, un seul défilement et le bouton fermer en haut à droite",
+			"Si deux copies de versions différentes sont installées (Marketplace et manuelle), l'extension s'éteint complètement : plus de suivi, plus de recherche de mise à jour, plus de stories. Elle affiche seulement les étapes pour réparer et rien ne tourne en arrière-plan",
+			"Si les deux copies ont la même version, tout continue de fonctionner. Une note discrète et un bouton dans les Réglages l'expliquent et donnent les commandes pour désactiver ou supprimer la copie manuelle",
+			"Le bouton d'installation manuelle des Réglages apparaît seulement s'il existe une copie manuelle : neutre et optionnel quand elle est seule, orange et conseillé en cas de double installation. Il est masqué pour une installation Marketplace seule",
+			"Moins de notifications : au plus une fenêtre au lancement, la fenêtre de mise à jour revient au plus tous les 2 jours (3 fois par version) et l'avertissement de double installation au plus tous les 3 jours",
+			"Le signalement de bug ajoute des détails utiles (suivi, taille de fenêtre, état de la double installation, langue) et son bouton fermer est maintenant en haut à droite"
 		]
 	},
 	"fixes": {

@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="copyright" content="Copyright 2026 justttapo. All rights reserved.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Yearly Rewind: Spotify Wrapped on PC, any day of the year | Spicetify extension</title>
 <meta name="description" content="Yearly Rewind is a free Spicetify extension that tracks your Spotify listening (music, podcasts and audiobooks) on PC and gives you a Wrapped-style recap any day of the year: top artists, songs, albums, listening age, quizzes and a shareable card. Windows, Linux and macOS.">
@@ -173,6 +174,39 @@ section{padding:60px 0;scroll-margin-top:60px}
 .step,#terminal,#step1,#step2,#step3,#already{scroll-margin-top:150px}
 .sub .cmd:first-child{margin-top:8px}
 @media(max-width:560px){body{font-size:15px}.step{grid-template-columns:1fr}}
+
+h1{line-height:1.14}
+.two.rows{grid-template-columns:1fr 1fr;align-items:start;row-gap:6px;column-gap:18px}
+.two.rows .label{margin-bottom:0}
+.two.rows>div>p{margin:10px 0 6px}
+.two.rows .cmd{margin:0}
+@media(max-width:700px){.two.rows{grid-template-columns:1fr}}
+.reel{overflow:hidden;margin:6px -24px 0;padding:8px 24px 18px;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-mask-image:linear-gradient(90deg,transparent,#000 48px,#000 calc(100% - 48px),transparent);mask-image:linear-gradient(90deg,transparent,#000 48px,#000 calc(100% - 48px),transparent)}
+.reel.drag{cursor:grabbing}
+.track{display:flex;width:max-content;will-change:transform}
+.fc{position:relative;flex:none;width:286px;min-height:300px;margin-right:16px;padding:26px 24px 24px;border-radius:26px;display:flex;flex-direction:column;overflow:hidden;color:#fff;border:1px solid rgba(255,255,255,.16);box-shadow:0 22px 44px rgba(0,0,0,.4)}
+.fc .fn{position:absolute;right:18px;bottom:-14px;font-weight:900;font-size:120px;line-height:1;letter-spacing:-.06em;opacity:.16;pointer-events:none}
+.fc .ico{width:38px;height:38px;margin:0 0 auto;color:currentColor}
+.fc h3{font-size:22px;line-height:1.15;margin:34px 0 8px;letter-spacing:-.02em;font-weight:900}
+.fc p{font-size:14.5px;line-height:1.5;margin:0;color:inherit;opacity:.88;max-width:230px;position:relative}
+.fc0{background:radial-gradient(120% 90% at 0% 0%,#6d3bff,transparent 60%),#17102e}
+.fc1{background:#efe4cf;color:#1a1306;border-color:#d7c8a6}
+.fc2{background:linear-gradient(160deg,#ff5e7a,#a3123a);}
+.fc3{background:#b6ff3b;color:#101a00;border-color:#9fe02c}
+.fc4{background:radial-gradient(110% 90% at 100% 0%,#2ee6ff,transparent 60%),#06222d}
+.fc5{background:linear-gradient(160deg,#ffd23f,#e0701b);color:#1e0f00;border-color:#f3b32e}
+.reelhint{margin-top:2px}
+.fc a{color:inherit}
+@media(prefers-reduced-motion:reduce){.reel{overflow-x:auto;cursor:auto}}
+.demo{display:grid;grid-template-columns:300px 1fr;gap:44px;align-items:center;margin:8px 0 34px}
+.phone{width:min(300px,100%);padding:10px;border-radius:38px;background:#0c0a14;border:1px solid rgba(255,255,255,.22);box-shadow:0 30px 60px rgba(0,0,0,.55)}
+.phone video{display:block;width:100%;height:auto;border-radius:28px;background:#000}
+.demotxt h3{font-size:19px;margin:0 0 12px}
+.dlist{margin:0 0 16px;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px}
+.dlist li{padding-left:18px;position:relative;color:var(--mute);font-size:15px}
+.dlist li::before{content:"";position:absolute;left:0;top:.6em;width:8px;height:8px;border-radius:50%;background:var(--a)}
+@media(max-width:760px){.demo{grid-template-columns:1fr;justify-items:center;gap:24px}}
+#features{overflow-x:clip}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
@@ -202,22 +236,42 @@ section{padding:60px 0;scroll-margin-top:60px}
 <section id="features"><div class="wrap">
 <h2>Everything a Wrapped has, whenever you want it</h2>
 <p>No waiting for December. Yearly Rewind counts your listens as you play music and builds your recap on demand, for any year.</p>
-<div class="grid">
-<div class="card"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 2.6-6.4L3 8"/><path d="M3 3v5h5"/></svg><h3>Wrapped, any day</h3><p>Open your recap in January, in July or in December. It always shows your year so far.</p></div>
-<div class="card"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg><h3>Top lists and minutes</h3><p>Top artists, songs, albums and genres, total minutes, your first song of the year, your best streak.</p></div>
-<div class="card"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M10 18h4"/></svg><h3>Scroll-through stories</h3><p>Vertical stories with animated backgrounds, flip cards, guessing games and short song previews.</p></div>
-<div class="card"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12.5" r="8.5"/><path d="M12 7.5v5l3.4 2"/></svg><h3>Listening age and music status</h3><p>A fun listening age, a music personality such as Night Owl or Repeat King, and your music space.</p></div>
-<div class="card"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg><h3>Shareable card</h3><p>Download a ready-made image of your year, or any single story, with no buttons on it.</p></div>
-<div class="card"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 4v6c0 5-3.500 8.500-8 10-4.500-1.500-8-5-8-10V6z"/></svg><h3>No spoilers</h3><p>Your numbers and top lists are blurred in the menu until you choose to reveal them, so your Rewind stays a surprise.</p></div><div class="card"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 4v6c0 5-3.500 8.500-8 10-4.500-1.500-8-5-8-10V6z"/></svg><h3>Private by design</h3><p>Data stays in a folder you choose, with automatic backup and merge. No account, no server, no tracking.</p></div>
-<div class="card"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a4 4 0 0 0-4 4v5a4 4 0 0 0 8 0V7a4 4 0 0 0-4-4Z"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><h3>Music, podcasts and audiobooks</h3><p>The three kinds are detected. Music drives your top lists, podcasts and audiobooks get their own stories and a split of your listening time.</p></div>
-<div class="card"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg><h3>A real calendar year</h3><p>Each year starts on January 1. Watch your Rewind whenever you like, and the final one is announced on January 1 of the next year.</p></div>
-<div class="card"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2l1.9 1.9M16 2l-1.9 1.9M9 7v-1a3 3 0 0 1 6 0v1"/><path d="M12 20c-3.300 0-6-2.700-6-6v-3a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v3c0 3.300-2.700 6-6 6ZM12 20v-9M3 13h3M18 13h3"/></svg><h3>Built-in bug report</h3><p>A bug button in the menu prepares a tidy message with your versions and system, ready for GitHub.</p></div>
-</div>
+<div class="reel" id="reel" aria-label="Features, drag to browse"><div class="track">
+<article class="fc fc0"><span class="fn">01</span><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 2.6-6.4L3 8"/><path d="M3 3v5h5"/></svg><h3>Wrapped, any day</h3><p>Open your recap in January, in July or in December. It always shows your year so far.</p></article>
+<article class="fc fc1"><span class="fn">02</span><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg><h3>Top lists and minutes</h3><p>Top artists, songs, albums and genres, total minutes, your first song of the year, your best streak.</p></article>
+<article class="fc fc2"><span class="fn">03</span><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M10 18h4"/></svg><h3>Scroll-through stories</h3><p>Vertical stories with animated backgrounds, flip cards, guessing games and short song previews.</p></article>
+<article class="fc fc3"><span class="fn">04</span><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12.5" r="8.5"/><path d="M12 7.5v5l3.4 2"/></svg><h3>Listening age and music status</h3><p>A fun listening age, a music personality such as Night Owl or Repeat King, and your music space.</p></article>
+<article class="fc fc4"><span class="fn">05</span><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg><h3>Shareable card</h3><p>Download a ready-made image of your year, or any single story, with no buttons on it.</p></article>
+<article class="fc fc5"><span class="fn">06</span><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 4v6c0 5-3.500 8.500-8 10-4.500-1.500-8-5-8-10V6z"/></svg><h3>No spoilers</h3><p>Your numbers and top lists are blurred in the menu until you choose to reveal them, so your Rewind stays a surprise.</p></article>
+<article class="fc fc0"><span class="fn">07</span><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 4v6c0 5-3.500 8.500-8 10-4.500-1.500-8-5-8-10V6z"/></svg><h3>Private by design</h3><p>Data stays in a folder you choose, with automatic backup and merge. No account, no server, no tracking.</p></article>
+<article class="fc fc1"><span class="fn">08</span><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a4 4 0 0 0-4 4v5a4 4 0 0 0 8 0V7a4 4 0 0 0-4-4Z"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><h3>Music, podcasts and audiobooks</h3><p>The three kinds are detected. Music drives your top lists, podcasts and audiobooks get their own stories and a split of your listening time.</p></article>
+<article class="fc fc2"><span class="fn">09</span><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg><h3>A real calendar year</h3><p>Each year starts on January 1. Watch your Rewind whenever you like, and the final one is announced on January 1 of the next year.</p></article>
+<article class="fc fc0"><span class="fn">01</span><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2l1.9 1.9M16 2l-1.9 1.9M9 7v-1a3 3 0 0 1 6 0v1"/><path d="M12 20c-3.300 0-6-2.700-6-6v-3a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v3c0 3.300-2.700 6-6 6ZM12 20v-9M3 13h3M18 13h3"/></svg><h3>Built-in bug report</h3><p>A bug button in the menu prepares a tidy message with your versions and system, ready for GitHub.</p></article>
+<article aria-hidden="true" class="fc fc0"><span class="fn">01</span><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 2.6-6.4L3 8"/><path d="M3 3v5h5"/></svg><h3>Wrapped, any day</h3><p>Open your recap in January, in July or in December. It always shows your year so far.</p></article>
+<article aria-hidden="true" class="fc fc1"><span class="fn">02</span><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg><h3>Top lists and minutes</h3><p>Top artists, songs, albums and genres, total minutes, your first song of the year, your best streak.</p></article>
+<article aria-hidden="true" class="fc fc2"><span class="fn">03</span><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M10 18h4"/></svg><h3>Scroll-through stories</h3><p>Vertical stories with animated backgrounds, flip cards, guessing games and short song previews.</p></article>
+<article aria-hidden="true" class="fc fc3"><span class="fn">04</span><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12.5" r="8.5"/><path d="M12 7.5v5l3.4 2"/></svg><h3>Listening age and music status</h3><p>A fun listening age, a music personality such as Night Owl or Repeat King, and your music space.</p></article>
+<article aria-hidden="true" class="fc fc4"><span class="fn">05</span><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg><h3>Shareable card</h3><p>Download a ready-made image of your year, or any single story, with no buttons on it.</p></article>
+<article aria-hidden="true" class="fc fc5"><span class="fn">06</span><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 4v6c0 5-3.500 8.500-8 10-4.500-1.500-8-5-8-10V6z"/></svg><h3>No spoilers</h3><p>Your numbers and top lists are blurred in the menu until you choose to reveal them, so your Rewind stays a surprise.</p></article>
+<article aria-hidden="true" class="fc fc0"><span class="fn">07</span><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 4v6c0 5-3.500 8.500-8 10-4.500-1.500-8-5-8-10V6z"/></svg><h3>Private by design</h3><p>Data stays in a folder you choose, with automatic backup and merge. No account, no server, no tracking.</p></article>
+<article aria-hidden="true" class="fc fc1"><span class="fn">08</span><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a4 4 0 0 0-4 4v5a4 4 0 0 0 8 0V7a4 4 0 0 0-4-4Z"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><h3>Music, podcasts and audiobooks</h3><p>The three kinds are detected. Music drives your top lists, podcasts and audiobooks get their own stories and a split of your listening time.</p></article>
+<article aria-hidden="true" class="fc fc2"><span class="fn">09</span><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg><h3>A real calendar year</h3><p>Each year starts on January 1. Watch your Rewind whenever you like, and the final one is announced on January 1 of the next year.</p></article>
+<article aria-hidden="true" class="fc fc0"><span class="fn">01</span><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2l1.9 1.9M16 2l-1.9 1.9M9 7v-1a3 3 0 0 1 6 0v1"/><path d="M12 20c-3.300 0-6-2.700-6-6v-3a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v3c0 3.300-2.700 6-6 6ZM12 20v-9M3 13h3M18 13h3"/></svg><h3>Built-in bug report</h3><p>A bug button in the menu prepares a tidy message with your versions and system, ready for GitHub.</p></article>
+</div></div>
+<p class="fine reelhint">Drag or swipe to browse. It pauses when you hold it.</p>
 </div></section>
 
 <section id="preview"><div class="wrap">
 <h2>See it in action</h2>
-<p>Real screens from the extension. Scroll sideways to browse the stories.</p>
+<p>A recording of the real stories, made from sample listening data. Your own Rewind uses your own songs and numbers.</p>
+<div class="demo">
+<div class="phone"><video src="site/stories.mp4" poster="site/stories-poster.webp" width="450" height="776" muted loop playsinline autoplay preload="metadata" aria-label="Recording of the Yearly Rewind stories"></video></div>
+<div class="demotxt">
+<h3>What you see in the recording</h3>
+<ul class="dlist"><li>Intro, first song of the year, listening time and listening age</li><li>Top artists and songs with flip cards and guessing games</li><li>Albums, on repeat, your music calendar, music space and music status</li><li>Heart in music, podcasts and audiobooks</li><li>The final summary, ready to share as an image</li></ul>
+<p class="fine">Silent preview. In the extension, short song previews play as you scroll. The video is a recording made by the author: do not reuse it.</p>
+<button type="button" class="btn" id="vtoggle">Pause</button>
+</div></div>
 <div class="shots" tabindex="0" aria-label="Story screenshots">
 <img src="site/intro.webp" alt="Yearly Rewind intro story showing the year and a scroll hint" width="450" height="800" loading="lazy">
 <img src="site/first-song.webp" alt="Your first song of the year story" width="450" height="800" loading="lazy">
@@ -232,14 +286,6 @@ section{padding:60px 0;scroll-margin-top:60px}
 <img src="site/media.webp" alt="Music, podcasts and audiobooks story" width="450" height="800" loading="lazy">
 <img src="site/podcasts.webp" alt="Your podcasts story" width="450" height="800" loading="lazy">
 <img src="site/summary.webp" alt="Summary card story" width="450" height="800" loading="lazy">
-</div>
-<div class="tri" style="margin-top:34px">
-<div><h3>The menu, spoiler-free</h3><p class="fine" style="margin-bottom:12px">Your numbers and top lists stay blurred until you click and confirm, so the Rewind stays a surprise.</p><img class="shot" src="site/menu.webp" alt="Yearly Rewind menu with blurred statistics" width="900" height="688" loading="lazy" style="margin-bottom:14px"><img class="shot" src="site/menu-revealed.webp" alt="Yearly Rewind menu with some statistics revealed" width="900" height="688" loading="lazy"></div>
-<div><h3>The shareable card</h3><p class="fine" style="margin-bottom:12px">One image, ready for your stories.</p><img class="shot" src="site/share-card.webp" alt="Shareable Yearly Rewind card" width="450" height="800" loading="lazy" style="max-width:320px"></div>
-</div>
-<div class="tri" style="margin-top:34px">
-<div><h3>Report a bug or suggest an idea</h3><p class="fine" style="margin-bottom:12px">One click on the bug button. The form fills in your versions and system, then prepares a tidy message for GitHub.</p><img class="shot" src="site/report-bug.webp" alt="Yearly Rewind report a bug form" width="588" height="948" loading="lazy" style="max-width:340px"></div>
-<div><h3>Updates you control</h3><p class="fine" style="margin-bottom:12px">A popup shows what is new. Nothing is installed until you click Update.</p><img class="shot" src="site/update-popup.webp" alt="Yearly Rewind update popup with the new features" width="540" height="522" loading="lazy" style="max-width:420px"></div>
 </div>
 </div></section>
 
@@ -334,30 +380,26 @@ section{padding:60px 0;scroll-margin-top:60px}
 <p>Pick your case. Every answer says what to do and what you should see.</p>
 <details open><summary>How do I turn it off, back on, or remove it?</summary>
 <p><b>Installed with the Marketplace:</b> Marketplace, <b>Installed</b> tab, then remove it there. <b>Installed with a command or a file:</b> use these commands in a terminal (see step 0 above). Spotify restarts by itself.</p>
-<div class="two">
-<div><div class="label">Windows (PowerShell)</div>
-<p class="fine">Turn off (the file stays):</p>
-<div class="cmd"><code>spicetify config extensions yearly-rewind.js-
-spicetify apply</code><button type="button">Copy</button></div>
-<p class="fine">Remove for good (the file is deleted):</p>
-<div class="cmd"><code>spicetify config extensions yearly-rewind.js-
+<div class="two rows">
+<div class="label">Windows (PowerShell)</div><div class="label">macOS and Linux</div>
+<div><p class="fine">Turn off (the file stays):</p><div class="cmd"><code>spicetify config extensions yearly-rewind.js-
+spicetify apply</code><button type="button">Copy</button></div></div>
+<div><p class="fine">Turn off (the file stays):</p><div class="cmd"><code>spicetify config extensions yearly-rewind.js- && spicetify apply</code><button type="button">Copy</button></div></div>
+<div><p class="fine">Remove for good (the file is deleted):</p><div class="cmd"><code>spicetify config extensions yearly-rewind.js-
 Remove-Item "$(spicetify path userdata)\Extensions\yearly-rewind.js"
 spicetify apply</code><button type="button">Copy</button></div></div>
-<div><div class="label">macOS and Linux</div>
-<p class="fine">Turn off (the file stays):</p>
-<div class="cmd"><code>spicetify config extensions yearly-rewind.js- && spicetify apply</code><button type="button">Copy</button></div>
-<p class="fine">Remove for good (the file is deleted):</p>
-<div class="cmd"><code>spicetify config extensions yearly-rewind.js- && rm -f "$(spicetify path userdata)/Extensions/yearly-rewind.js" && spicetify apply</code><button type="button">Copy</button></div></div>
+<div><p class="fine">Remove for good (the file is deleted):</p><div class="cmd"><code>spicetify config extensions yearly-rewind.js- && rm -f "$(spicetify path userdata)/Extensions/yearly-rewind.js" && spicetify apply</code><button type="button">Copy</button></div></div>
 </div>
 <p>To turn it back on after turning it off, run <code>spicetify config extensions yearly-rewind.js</code> (no dash) then <code>spicetify apply</code>. Your listening data is never deleted by these commands.</p></details>
 <details><summary>Nothing happens when I open my Rewind</summary>
 <p>Yearly Rewind counts what you play from the moment it is installed, on your <b>desktop</b> Spotify. A brand new install has no history yet, so the menu shows a window saying so. Play a few songs, or open <b>My data</b> and import your Spotify history (the extended streaming history you can request from Spotify). There is no mobile version: Spicetify only runs on Windows, macOS and Linux.</p>
 <p>If something fails, a window shows what happened. Tap <b>Report this problem</b>: the form is already filled in, with the last extension errors. To add Spotify's own console, run <code>spicetify enable-devtools</code>, restart Spotify, press Ctrl+Shift+I (Cmd+Option+I on macOS), open <b>Console</b>, copy the red lines and paste them in the console field of the report.</p></details>
-<details><summary>A red message says Yearly Rewind is installed twice</summary>
-<p>It means the extension is installed from the Marketplace <b>and</b> as a file in your Extensions folder, or two versions of the file exist. Only one copy can run, and mixing them corrupts your stats. The message appears on every tab of the menu until you choose.</p>
-<ul><li><b>Keep the Marketplace (recommended):</b> in the menu, tap <b>Keep Marketplace</b>, then paste the shown command in a terminal. It deletes the manual file. Do not uninstall from the Marketplace.</li>
-<li><b>Keep the manual copy:</b> remove Yearly Rewind in the Marketplace, <b>Installed</b> tab, then paste the install command shown in the menu. It replaces any old file with the latest version.</li>
-<li>The menu tells you which versions it found: the same version twice, or one behind and one up to date. Your history is never touched. After Spotify restarts, the message is gone.</li></ul><img class="shot" src="site/conflict.webp" alt="Red warning shown when Yearly Rewind is installed twice" width="808" height="684" loading="lazy"></details>
+<details><summary>Yearly Rewind is installed twice (Marketplace and manual)</summary>
+<p>The extension is installed from the Marketplace <b>and</b> as a file in your Extensions folder.</p>
+<ul><li><b>Same version in both:</b> everything keeps working. A small amber note and a button in Settings explain it and give the commands to turn off or delete the manual copy.</li>
+<li><b>Different versions (one behind, one up to date):</b> the extension switches itself off completely, with no tracking and no background work, and the menu only shows how to fix it. Your history is never touched.</li>
+<li><b>Keep the Marketplace (recommended):</b> paste the shown command in a terminal. It deletes the manual file. Do not uninstall from the Marketplace.</li>
+<li><b>Keep the manual copy:</b> remove Yearly Rewind in the Marketplace, <b>Installed</b> tab, then paste the install command shown in the menu. It replaces any old file with the latest version.</li></ul><img class="shot" src="site/conflict.webp" alt="Warning shown when two different versions are installed" width="808" height="684" loading="lazy"></details>
 <details><summary>Spotify updated and the Yearly Rewind button disappeared</summary><p>Spotify updates reset Spicetify. Run this in a terminal, then reopen Spotify:</p>
 <div class="cmd"><code>spicetify backup apply</code><button type="button">Copy</button></div>
 <p>If it fails, run <code>spicetify update</code> then <code>spicetify restore backup apply</code>. Your data is not affected.</p></details>
@@ -399,6 +441,27 @@ var code=button.parentNode.querySelector("code");var text=code.innerText||code.t
 var done=function(){button.textContent="Copied";setTimeout(function(){button.textContent="Copy"},1600)};
 if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done,function(){})}
 else{var area=document.createElement("textarea");area.value=text;document.body.append(area);area.select();try{document.execCommand("copy");done()}catch(e){}area.remove()}})});
+</script>
+<script>
+(function(){var r=document.getElementById('reel');if(!r)return;var tr=r.querySelector('.track');var still=matchMedia('(prefers-reduced-motion:reduce)').matches;if(still)return;
+var x=0,v=0.35,half=0,down=false,sx=0,lx=0,hover=false,vis=true,last=0;
+function measure(){half=tr.scrollWidth/2}
+function wrap(){if(half){x=((x%half)+half)%half}}
+function frame(t){if(vis&&!down&&!hover){x+=v*(last?Math.min(40,t-last)/16:1)}last=t;wrap();tr.style.transform='translate3d('+(-x)+'px,0,0)';requestAnimationFrame(frame)}
+r.addEventListener('pointerdown',function(e){down=true;sx=e.clientX;lx=x;r.classList.add('drag');r.setPointerCapture(e.pointerId)});
+r.addEventListener('pointermove',function(e){if(down){x=lx-(e.clientX-sx)}});
+function up(){down=false;r.classList.remove('drag')}
+r.addEventListener('pointerup',up);r.addEventListener('pointercancel',up);
+r.addEventListener('mouseenter',function(){hover=true});r.addEventListener('mouseleave',function(){hover=false});
+r.addEventListener('dragstart',function(e){e.preventDefault()});
+new IntersectionObserver(function(e){vis=e[0].isIntersecting}).observe(r);
+addEventListener('resize',measure);measure();setTimeout(measure,500);requestAnimationFrame(frame)})();
+</script>
+<script>
+(function(){var v=document.querySelector('.phone video'),b=document.getElementById('vtoggle');if(!v||!b)return;
+if(matchMedia('(prefers-reduced-motion:reduce)').matches){v.removeAttribute('autoplay');v.pause();b.textContent='Play'}
+b.addEventListener('click',function(){if(v.paused){v.play();b.textContent='Pause'}else{v.pause();b.textContent='Play'}});
+new IntersectionObserver(function(e){if(!e[0].isIntersecting&&!v.paused&&!v.dataset.user)v.pause();else if(e[0].isIntersecting&&v.paused&&b.textContent==='Pause')v.play().catch(function(){})}).observe(v)})();
 </script>
 </body>
 </html>

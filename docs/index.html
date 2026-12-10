@@ -223,6 +223,14 @@ h1{line-height:1.14}
 .toc.stuck{background:rgba(14,11,24,.96);border-bottom-color:rgba(255,255,255,.18);box-shadow:0 14px 28px rgba(0,0,0,.45);padding:12px 18px 10px;margin-left:-18px;margin-right:-18px;border-radius:0 0 16px 16px}
 #features{overflow-x:clip}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.shot{cursor:zoom-in}
+.lb{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;padding:28px;background:rgba(6,4,10,.6);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);cursor:zoom-out}
+.lb.on{display:flex;animation:lbin .2s ease}
+.lb img{max-width:min(94vw,1100px);max-height:88vh;width:auto;height:auto;border-radius:16px;box-shadow:0 30px 80px rgba(0,0,0,.6);cursor:default;object-fit:contain}
+.lb button{position:absolute;top:16px;right:16px;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(20,16,28,.8);color:#fff;font-size:22px;line-height:1;cursor:pointer}
+.lb button:hover{background:#fff;color:#111}
+body.lbopen{overflow:hidden}
+@keyframes lbin{from{opacity:0}to{opacity:1}}
 </style>
 </head>
 <body>
@@ -363,7 +371,7 @@ h1{line-height:1.14}
 
 <div class="step" id="step3"><div class="num">3</div><div>
 <h3>First launch</h3>
-<ol><li>After Spotify reloads, look at the <b>top bar</b>: a small <b>Yearly Rewind</b> round button appears. Click it.</li><li>Choose your <b>language</b>.</li><li>Optional but recommended: pick a <b>backup folder</b> (My data tab). Spotify asks for permission once, click Allow.</li><li>Just listen to music, podcasts or audiobooks. Counting starts right away and the first numbers appear after your first listens.</li></ol>
+<ol><li>After Spotify reloads, look at the <b>top bar</b>: a small <b>Yearly Rewind</b> round button appears. Click it.</li><li>Choose your <b>language</b>: French, English, Spanish, Portuguese (Brazil), German or Hindi. You can change it later in Settings.</li><li>Optional but recommended: pick a <b>backup folder</b> (My data tab). Spotify asks for permission once, click Allow.</li><li>Just listen to music, podcasts or audiobooks. Counting starts right away and the first numbers appear after your first listens.</li></ol>
 <div class="note"><b>No button in the top bar?</b> Close Spotify fully (including the tray icon), reopen it, and check the next section.</div>
 </div></div>
 
@@ -404,10 +412,10 @@ spicetify apply</code><button type="button">Copy</button></div></div>
 <p>If something fails, a window shows what happened. Tap <b>Report this problem</b>: the form is already filled in, with the last extension errors. To add Spotify's own console, run <code>spicetify enable-devtools</code>, restart Spotify, press Ctrl+Shift+I (Cmd+Option+I on macOS), open <b>Console</b>, copy the red lines and paste them in the console field of the report.</p></details>
 <details><summary>Yearly Rewind is installed twice (Marketplace and manual)</summary>
 <p>The extension is installed from the Marketplace <b>and</b> as a file in your Extensions folder.</p>
-<ul><li><b>Same version in both:</b> everything keeps working. A small amber note on every tab and a button in Settings explain it and give the commands to turn off or delete the manual copy.</li>
-<li><b>Different versions (one behind, one up to date):</b> the extension switches itself off completely, with no tracking and no background work, and the menu only shows how to fix it. Your history is never touched.</li>
+<ul><li><b>The extension keeps working</b> whichever versions you have. The Marketplace copy has priority, because it is the one that stays up to date.</li>
+<li><b>A red button</b> at the top of the menu opens Settings. It shows both versions and the commands to remove one copy. Your history is never touched.</li>
 <li><b>Keep the Marketplace (recommended):</b> paste the shown command in a terminal. It deletes the manual file. Do not uninstall from the Marketplace.</li>
-<li><b>Keep the manual copy:</b> remove Yearly Rewind in the Marketplace, <b>Installed</b> tab, then paste the install command shown in the menu. It replaces any old file with the latest version.</li></ul><img class="shot" src="site/conflict.webp" alt="Warning shown when two different versions are installed" width="808" height="684" loading="lazy"></details>
+<li><b>Keep the manual copy:</b> remove Yearly Rewind in the Marketplace, <b>Installed</b> tab, then paste the install command shown in the menu. It replaces any old file with the latest version.</li></ul><img class="shot" src="site/conflict.webp" alt="Red button and commands shown when Yearly Rewind is installed twice" width="780" height="660" loading="lazy"></details>
 <details><summary>Spotify updated and the Yearly Rewind button disappeared</summary><p>Spotify updates reset Spicetify. Run this in a terminal, then reopen Spotify:</p>
 <div class="cmd"><code>spicetify backup apply</code><button type="button">Copy</button></div>
 <p>If it fails, run <code>spicetify update</code> then <code>spicetify restore backup apply</code>. Your data is not affected.</p></details>
@@ -473,6 +481,16 @@ b.addEventListener('click',function(){user=true;if(v.paused){v.play().catch(func
 v.addEventListener('play',sync);v.addEventListener('pause',sync);sync();
 new IntersectionObserver(function(e){if(!e[0].isIntersecting){if(!v.paused&&!user)v.pause()}else if(v.paused&&!user&&!matchMedia('(prefers-reduced-motion:reduce)').matches){v.play().catch(function(){})}}).observe(v)})();
 (function(){var t=document.querySelector('.toc');if(!t)return;function f(){t.classList.toggle('stuck',t.getBoundingClientRect().top<=65)}addEventListener('scroll',f,{passive:true});addEventListener('resize',f);f()})();
+</script>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Image preview"><button type="button" id="lbx" aria-label="Close">&times;</button><img id="lbi" alt=""></div>
+<script>
+(function(){var lb=document.getElementById("lb"),im=document.getElementById("lbi"),x=document.getElementById("lbx"),last=null;
+function open(e){last=e;im.src=e.currentSrc||e.src;im.alt=e.alt||"";lb.classList.add("on");document.body.classList.add("lbopen");x.focus()}
+function close(){lb.classList.remove("on");document.body.classList.remove("lbopen");im.removeAttribute("src");if(last)last.focus&&last.focus()}
+document.querySelectorAll("img.shot").forEach(function(e){e.tabIndex=0;e.setAttribute("role","button");e.addEventListener("click",function(){open(e)});e.addEventListener("keydown",function(k){if(k.key==="Enter"||k.key===" "){k.preventDefault();open(e)}})});
+lb.addEventListener("click",function(e){if(e.target!==im)close()});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&lb.classList.contains("on"))close()});
+})();
 </script>
 </body>
 </html>

@@ -70,8 +70,8 @@ Other options in **My data**: change the folder, merge another folder, and impor
 - Animated stories: top artists, songs, albums, genres, calendar, habits and a summary, plus a shareable image.
 - Each year runs from January 1 to December 31. You can watch the current year any time, and the final Rewind is announced on January 1.
 - Your numbers stay blurred in the menu until you click and confirm.
-- Updates: a popup shows what is new, nothing installs until you click Update.
-- English and French.
+- Updates: a popup at each launch shows what is new, nothing installs until you click Update.
+- Six languages: French, English, Spanish, Portuguese (Brazil), German and Hindi. Pick yours in Settings.
 
 <img src="https://raw.githubusercontent.com/apolololo/spotify-wrapped-pc/main/docs/menu.png" alt="Menu" width="360"> <img src="https://raw.githubusercontent.com/apolololo/spotify-wrapped-pc/main/docs/share-card.png" alt="Share card" width="240">
 
@@ -79,7 +79,7 @@ Other options in **My data**: change the folder, merge another folder, and impor
 Click the bug button at the top right of the menu. The form fills in your versions and system, then opens a ready GitHub issue or copies the message. The form also adds the last extension errors (nothing is recorded continuously) and has a field to paste Spotify's console. A free GitHub account is needed. No account? Message [@justttapo](https://x.com/justttapo) on X.
 
 ## Installed twice?
-If a red message says Yearly Rewind is installed twice (Marketplace and manual file, or two versions), open the menu: it shows both versions and the exact commands to keep one copy. With two different versions, the extension switches itself off until you fix it. With the same version, it keeps working and Settings has a button to remove the manual copy.
+The extension keeps working: the Marketplace copy has priority. A red button at the top of the menu opens Settings, which shows both versions and the exact commands to remove one copy (the manual one is recommended). The update popup says it applies to both copies.
 
 ## Turn off or remove
 Marketplace install: use the Marketplace. Otherwise run (then Spotify restarts):

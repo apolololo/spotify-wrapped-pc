@@ -1,15 +1,17 @@
 {
-	"version": "1.1.4",
+	"version": "1.1.5",
 	"changelog": {
 		"en": [
-			"Double installs are handled cleanly, and the manual-copy button only shows when it is useful",
-			"All popups (What's new, erase data, show a number, permission help) now open the same way above the menu, with a close button that is easy to click",
-			"Small interface and install detection fixes"
+			"Six languages: French, English, Spanish, Portuguese (Brazil), German and Hindi, chosen in Settings",
+			"Installed twice? The app keeps working with the Marketplace copy first, and a red button shows how to remove one copy",
+			"Updates are offered at every launch and say which copies they apply to",
+			"A new numbers story, better story downloads and close buttons that always stay visible"
 		],
 		"fr": [
-			"Les doubles installations sont mieux gérées, et le bouton de la copie manuelle n'apparaît que lorsqu'il est utile",
-			"Toutes les fenêtres (Nouveautés, effacer des données, afficher un chiffre, aide aux autorisations) s'ouvrent de la même façon au-dessus du menu, avec un bouton fermer facile à cliquer",
-			"Petites corrections d'interface et de détection de l'installation"
+			"Six langues : français, anglais, espagnol, portugais (Brésil), allemand et hindi, à choisir dans les Réglages",
+			"Installée deux fois ? L'app continue de marcher avec la copie Marketplace en priorité, et un bouton rouge explique comment retirer une copie",
+			"Les mises à jour sont proposées à chaque lancement et indiquent les copies concernées",
+			"Une nouvelle story en chiffres, un meilleur téléchargement des stories et des boutons fermer toujours visibles"
 		]
 	},
 	"fixes": {

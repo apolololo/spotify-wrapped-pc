@@ -79,7 +79,7 @@ Other options in **My data**: change the folder, merge another folder, and impor
 Click the bug button at the top right of the menu. The form fills in your versions and system, then opens a ready GitHub issue or copies the message. The form also adds the last extension errors (nothing is recorded continuously) and has a field to paste Spotify's console. A free GitHub account is needed. No account? Message [@justttapo](https://x.com/justttapo) on X.
 
 ## Installed twice?
-The extension keeps working: the Marketplace copy has priority. A red button at the top of the menu opens Settings, which shows both versions and the exact commands to remove one copy (the manual one is recommended). The update popup says it applies to both copies.
+The extension keeps working: the newest copy runs and the older one steps aside (on equal versions, the Marketplace one). A red button at the top of the menu opens Settings, which shows the commands for your system to remove one copy (the manual one is recommended). The update popup says it applies to both copies.
 
 ## Turn off or remove
 Marketplace install: use the Marketplace. Otherwise run (then Spotify restarts):

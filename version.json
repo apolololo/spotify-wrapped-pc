@@ -1,21 +1,15 @@
 {
-	"version": "1.1.3",
+	"version": "1.1.4",
 	"changelog": {
 		"en": [
-			"The What's new window is redone: centered in the extension, a single scroll and the close button in the top right corner",
-			"If two copies with different versions are installed (Marketplace and manual), the extension now switches itself off completely: no tracking, no update checks, no stories. It only shows the steps to fix it, and nothing runs in the background",
-			"If both copies have the same version, everything keeps working. A discreet note and a button in Settings explain it and give the commands to turn off or delete the manual copy",
-			"The manual install button in Settings only appears when a manual copy exists: neutral and optional when alone, amber and recommended when installed twice. It is hidden for Marketplace-only installs",
-			"Fewer notifications: at most one popup at launch, the update popup comes back at most every 2 days (3 times per version), and the double install warning at most every 3 days",
-			"The bug report adds useful details (tracking state, window size, duplicate install state, language), and its close button is now at the top right"
+			"Double installs are handled cleanly, and the manual-copy button only shows when it is useful",
+			"All popups (What's new, erase data, show a number, permission help) now open the same way above the menu, with a close button that is easy to click",
+			"Small interface and install detection fixes"
 		],
 		"fr": [
-			"La fenêtre Nouveautés est refaite : centrée dans l'extension, un seul défilement et le bouton fermer en haut à droite",
-			"Si deux copies de versions différentes sont installées (Marketplace et manuelle), l'extension s'éteint complètement : plus de suivi, plus de recherche de mise à jour, plus de stories. Elle affiche seulement les étapes pour réparer et rien ne tourne en arrière-plan",
-			"Si les deux copies ont la même version, tout continue de fonctionner. Une note discrète et un bouton dans les Réglages l'expliquent et donnent les commandes pour désactiver ou supprimer la copie manuelle",
-			"Le bouton d'installation manuelle des Réglages apparaît seulement s'il existe une copie manuelle : neutre et optionnel quand elle est seule, orange et conseillé en cas de double installation. Il est masqué pour une installation Marketplace seule",
-			"Moins de notifications : au plus une fenêtre au lancement, la fenêtre de mise à jour revient au plus tous les 2 jours (3 fois par version) et l'avertissement de double installation au plus tous les 3 jours",
-			"Le signalement de bug ajoute des détails utiles (suivi, taille de fenêtre, état de la double installation, langue) et son bouton fermer est maintenant en haut à droite"
+			"Les doubles installations sont mieux gérées, et le bouton de la copie manuelle n'apparaît que lorsqu'il est utile",
+			"Toutes les fenêtres (Nouveautés, effacer des données, afficher un chiffre, aide aux autorisations) s'ouvrent de la même façon au-dessus du menu, avec un bouton fermer facile à cliquer",
+			"Petites corrections d'interface et de détection de l'installation"
 		]
 	},
 	"fixes": {

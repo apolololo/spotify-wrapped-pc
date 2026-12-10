@@ -206,6 +206,21 @@ h1{line-height:1.14}
 .dlist li{padding-left:18px;position:relative;color:var(--mute);font-size:15px}
 .dlist li::before{content:"";position:absolute;left:0;top:.6em;width:8px;height:8px;border-radius:50%;background:var(--a)}
 @media(max-width:760px){.demo{grid-template-columns:1fr;justify-items:center;gap:24px}}
+.phone{position:relative}
+.vbtn{position:absolute;right:22px;bottom:22px;width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(8,6,14,.62);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;backdrop-filter:blur(6px)}
+.vbtn:hover{background:rgba(8,6,14,.85);border-color:#fff}
+.vbtn svg{width:18px;height:18px}
+.vbtn .ia{display:none}
+.vbtn.paused .ip{display:none}
+.vbtn.paused .ia{display:block}
+.subh{font-size:20px;margin:30px 0 16px}
+.screens{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:26px;align-items:start}
+.screens figure{margin:0}
+.screens figcaption{margin-top:10px;font-size:14px;line-height:1.5;color:var(--mute)}
+.screens figcaption b{color:#fff}
+.screens img.shot{max-height:360px;width:auto;max-width:100%;object-fit:contain;object-position:left top;border:1px solid var(--line)}
+.toc{background:transparent;backdrop-filter:none;border-bottom:1px solid transparent;transition:background .2s,border-color .2s,box-shadow .2s,padding .2s}
+.toc.stuck{background:rgba(14,11,24,.96);border-bottom-color:rgba(255,255,255,.18);box-shadow:0 14px 28px rgba(0,0,0,.45);padding:12px 18px 10px;margin-left:-18px;margin-right:-18px;border-radius:0 0 16px 16px}
 #features{overflow-x:clip}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
@@ -262,30 +277,23 @@ h1{line-height:1.14}
 </div></section>
 
 <section id="preview"><div class="wrap">
+<div class="part">Preview</div>
 <h2>See it in action</h2>
 <p>A recording of the real stories, made from sample listening data. Your own Rewind uses your own songs and numbers.</p>
 <div class="demo">
-<div class="phone"><video src="site/stories.mp4" poster="site/stories-poster.webp" width="450" height="776" muted loop playsinline autoplay preload="metadata" aria-label="Recording of the Yearly Rewind stories"></video></div>
+<div class="phone"><video src="site/stories.mp4" poster="site/stories-poster.webp" width="450" height="776" muted loop playsinline autoplay preload="metadata" aria-label="Recording of the Yearly Rewind stories"></video>
+<button type="button" class="vbtn" id="vtoggle" aria-label="Pause the video" title="Pause"><svg class="ip" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1.2"/><rect x="14" y="5" width="4" height="14" rx="1.2"/></svg><svg class="ia" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.9l10.5-6.5a1 1 0 0 0 0-1.8L9.5 4.6A1 1 0 0 0 8 5.5z"/></svg></button></div>
 <div class="demotxt">
 <h3>What you see in the recording</h3>
 <ul class="dlist"><li>Intro, first song of the year, listening time and listening age</li><li>Top artists and songs with flip cards and guessing games</li><li>Albums, on repeat, your music calendar, music space and music status</li><li>Heart in music, podcasts and audiobooks</li><li>The final summary, ready to share as an image</li></ul>
-<p class="fine">Silent preview. In the extension, short song previews play as you scroll. The video is a recording made by the author: do not reuse it.</p>
-<button type="button" class="btn" id="vtoggle">Pause</button>
+<p class="fine">Silent preview. In the extension, short song previews play as you scroll. This recording was made by the author: please do not reuse it.</p>
 </div></div>
-<div class="shots" tabindex="0" aria-label="Story screenshots">
-<img src="site/intro.webp" alt="Yearly Rewind intro story showing the year and a scroll hint" width="450" height="800" loading="lazy">
-<img src="site/first-song.webp" alt="Your first song of the year story" width="450" height="800" loading="lazy">
-<img src="site/listening-age.webp" alt="Listening age story" width="450" height="800" loading="lazy">
-<img src="site/top-artists.webp" alt="Top artists collectible cards story" width="450" height="800" loading="lazy">
-<img src="site/quiz.webp" alt="Guess your number one artist quiz story" width="450" height="800" loading="lazy">
-<img src="site/top-song.webp" alt="Your number one song story" width="450" height="800" loading="lazy">
-<img src="site/top-songs.webp" alt="Top songs list story" width="450" height="800" loading="lazy">
-<img src="site/on-repeat.webp" alt="On repeat story" width="450" height="800" loading="lazy">
-<img src="site/music-status.webp" alt="Music status story" width="450" height="800" loading="lazy">
-<img src="site/heart.webp" alt="Your heart in music story" width="450" height="800" loading="lazy">
-<img src="site/media.webp" alt="Music, podcasts and audiobooks story" width="450" height="800" loading="lazy">
-<img src="site/podcasts.webp" alt="Your podcasts story" width="450" height="800" loading="lazy">
-<img src="site/summary.webp" alt="Summary card story" width="450" height="800" loading="lazy">
+<h3 class="subh">The app around the stories</h3>
+<div class="screens">
+<figure><img class="shot" src="site/menu.webp" alt="Yearly Rewind menu with blurred numbers" width="808" height="688" loading="lazy"><figcaption><b>Spoiler-free menu.</b> Numbers and top lists stay blurred until you choose to reveal them.</figcaption></figure>
+<figure><img class="shot" src="site/share-card.webp" alt="Shareable image of your year" width="540" height="960" loading="lazy"><figcaption><b>Shareable image.</b> Download your year, or any single story, with no buttons on it.</figcaption></figure>
+<figure><img class="shot" src="site/report-bug.webp" alt="Bug report form" width="588" height="775" loading="lazy"><figcaption><b>Built-in report.</b> One click fills in your versions and system, then prepares a tidy GitHub message.</figcaption></figure>
+<figure><img class="shot" src="site/update-popup.webp" alt="Update popup with the new features" width="540" height="564" loading="lazy"><figcaption><b>Updates you control.</b> A popup shows what is new. Nothing is installed until you click Update.</figcaption></figure>
 </div>
 </div></section>
 
@@ -396,7 +404,7 @@ spicetify apply</code><button type="button">Copy</button></div></div>
 <p>If something fails, a window shows what happened. Tap <b>Report this problem</b>: the form is already filled in, with the last extension errors. To add Spotify's own console, run <code>spicetify enable-devtools</code>, restart Spotify, press Ctrl+Shift+I (Cmd+Option+I on macOS), open <b>Console</b>, copy the red lines and paste them in the console field of the report.</p></details>
 <details><summary>Yearly Rewind is installed twice (Marketplace and manual)</summary>
 <p>The extension is installed from the Marketplace <b>and</b> as a file in your Extensions folder.</p>
-<ul><li><b>Same version in both:</b> everything keeps working. A small amber note and a button in Settings explain it and give the commands to turn off or delete the manual copy.</li>
+<ul><li><b>Same version in both:</b> everything keeps working. A small amber note on every tab and a button in Settings explain it and give the commands to turn off or delete the manual copy.</li>
 <li><b>Different versions (one behind, one up to date):</b> the extension switches itself off completely, with no tracking and no background work, and the menu only shows how to fix it. Your history is never touched.</li>
 <li><b>Keep the Marketplace (recommended):</b> paste the shown command in a terminal. It deletes the manual file. Do not uninstall from the Marketplace.</li>
 <li><b>Keep the manual copy:</b> remove Yearly Rewind in the Marketplace, <b>Installed</b> tab, then paste the install command shown in the menu. It replaces any old file with the latest version.</li></ul><img class="shot" src="site/conflict.webp" alt="Warning shown when two different versions are installed" width="808" height="684" loading="lazy"></details>
@@ -458,10 +466,13 @@ new IntersectionObserver(function(e){vis=e[0].isIntersecting}).observe(r);
 addEventListener('resize',measure);measure();setTimeout(measure,500);requestAnimationFrame(frame)})();
 </script>
 <script>
-(function(){var v=document.querySelector('.phone video'),b=document.getElementById('vtoggle');if(!v||!b)return;
-if(matchMedia('(prefers-reduced-motion:reduce)').matches){v.removeAttribute('autoplay');v.pause();b.textContent='Play'}
-b.addEventListener('click',function(){if(v.paused){v.play();b.textContent='Pause'}else{v.pause();b.textContent='Play'}});
-new IntersectionObserver(function(e){if(!e[0].isIntersecting&&!v.paused&&!v.dataset.user)v.pause();else if(e[0].isIntersecting&&v.paused&&b.textContent==='Pause')v.play().catch(function(){})}).observe(v)})();
+(function(){var v=document.querySelector('.phone video'),b=document.getElementById('vtoggle');if(!v||!b)return;var user=false;
+function sync(){var p=v.paused;b.classList.toggle('paused',p);b.setAttribute('aria-label',p?'Play the video':'Pause the video');b.title=p?'Play':'Pause'}
+if(matchMedia('(prefers-reduced-motion:reduce)').matches){v.removeAttribute('autoplay');v.pause()}
+b.addEventListener('click',function(){user=true;if(v.paused){v.play().catch(function(){})}else{v.pause()}});
+v.addEventListener('play',sync);v.addEventListener('pause',sync);sync();
+new IntersectionObserver(function(e){if(!e[0].isIntersecting){if(!v.paused&&!user)v.pause()}else if(v.paused&&!user&&!matchMedia('(prefers-reduced-motion:reduce)').matches){v.play().catch(function(){})}}).observe(v)})();
+(function(){var t=document.querySelector('.toc');if(!t)return;function f(){t.classList.toggle('stuck',t.getBoundingClientRect().top<=65)}addEventListener('scroll',f,{passive:true});addEventListener('resize',f);f()})();
 </script>
 </body>
 </html>

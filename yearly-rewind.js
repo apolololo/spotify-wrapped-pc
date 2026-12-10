@@ -1,6 +1,6 @@
 // NAME: Yearly Rewind - Wrapped for PC
 // DESCRIPTION: Listening stats and an animated year-in-review for Spotify. Not affiliated with Spotify.
-// VERSION: 1.1.3
+// VERSION: 1.1.4
 // AUTHOR: justttapo (https://x.com/justttapo)
 // SOURCE: https://github.com/apolololo/spotify-wrapped-pc
 // Copyright (c) 2026 justttapo (apolololo). All rights reserved. See LICENSE.
@@ -12,7 +12,7 @@
 		setTimeout(yearlyRewind, 300);
 		return;
 	}
-	const VERSION = "1.1.3";
+	const VERSION = "1.1.4";
 	if (window.YearlyRewind) {
 		const first = window.YearlyRewind;
 		window.yearlyRewindConflict = { versions: [String(first.version || ""), VERSION] };
@@ -59,8 +59,8 @@
 	const RELEASE = {
 		version: VERSION,
 		changelog: {
-			en: ["The What's new window is redone: centered in the extension, a single scroll and the close button in the top right corner", "If two copies with different versions are installed (Marketplace and manual), the extension now switches itself off completely: no tracking, no update checks, no stories. It only shows the steps to fix it, and nothing runs in the background", "If both copies have the same version, everything keeps working. A discreet note and a button in Settings explain it and give the commands to turn off or delete the manual copy", "The manual install button in Settings only appears when a manual copy exists: neutral and optional when alone, amber and recommended when installed twice. It is hidden for Marketplace-only installs", "Fewer notifications: at most one popup at launch, the update popup comes back at most every 2 days (3 times per version), and the double install warning at most every 3 days", "The bug report adds useful details (tracking state, window size, duplicate install state, language), and its close button is now at the top right"],
-			fr: ["La fenêtre Nouveautés est refaite : centrée dans l'extension, un seul défilement et le bouton fermer en haut à droite", "Si deux copies de versions différentes sont installées (Marketplace et manuelle), l'extension s'éteint complètement : plus de suivi, plus de recherche de mise à jour, plus de stories. Elle affiche seulement les étapes pour réparer et rien ne tourne en arrière-plan", "Si les deux copies ont la même version, tout continue de fonctionner. Une note discrète et un bouton dans les Réglages l'expliquent et donnent les commandes pour désactiver ou supprimer la copie manuelle", "Le bouton d'installation manuelle des Réglages apparaît seulement s'il existe une copie manuelle : neutre et optionnel quand elle est seule, orange et conseillé en cas de double installation. Il est masqué pour une installation Marketplace seule", "Moins de notifications : au plus une fenêtre au lancement, la fenêtre de mise à jour revient au plus tous les 2 jours (3 fois par version) et l'avertissement de double installation au plus tous les 3 jours", "Le signalement de bug ajoute des détails utiles (suivi, taille de fenêtre, état de la double installation, langue) et son bouton fermer est maintenant en haut à droite"],
+			en: ["Double installs are handled cleanly, and the manual-copy button only shows when it is useful", "All popups (What's new, erase data, show a number, permission help) now open the same way above the menu, with a close button that is easy to click", "Small interface and install detection fixes"],
+			fr: ["Les doubles installations sont mieux gérées, et le bouton de la copie manuelle n'apparaît que lorsqu'il est utile", "Toutes les fenêtres (Nouveautés, effacer des données, afficher un chiffre, aide aux autorisations) s'ouvrent de la même façon au-dessus du menu, avec un bouton fermer facile à cliquer", "Petites corrections d'interface et de détection de l'installation"],
 		},
 		fixes: { en: [], fr: [] },
 	};
@@ -968,7 +968,7 @@
 .yr-body .yr-actions .yr-btn{min-width:118px}
 .yr-dialog{width:min(480px,92vw);max-height:90vh;overflow:auto;display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center;padding:30px;border-radius:30px;background:radial-gradient(120% 90% at 0% 0%,rgba(130,80,255,.34),transparent 60%),rgba(30,30,42,.88);border:1px solid rgba(255,255,255,.16);box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 40px 100px rgba(0,0,0,.55);animation:yr-up .35s ease both}
 .yr-dialog{position:relative}
-.yr-dx{position:absolute;top:12px;right:12px;width:32px;height:32px;padding:6px;border-radius:50%;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.08);color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:2}
+.yr-dx{position:absolute;top:12px;right:12px;width:40px;height:40px;padding:10px;-webkit-app-region:no-drag;touch-action:manipulation;border-radius:50%;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.08);color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:2}
 .yr-dx:hover{background:rgba(255,255,255,.2)}
 .yr-dx svg{width:100%;height:100%}
 .yr-dialog h2{margin:0;font-size:22px;font-weight:800;color:#fff}
@@ -1116,7 +1116,7 @@ a.yr-primary,a.yr-primary:hover{color:#04210f}
 .yr-switch[aria-checked="true"] i{transform:translateX(21px)}
 .yr-switch:focus-visible,.yr-textlink:focus-visible{outline:2px solid #4cf08a;outline-offset:2px}
 .yr-help{border-color:rgba(255,179,71,.7)!important;color:#ffb347!important}
-.yr-confirm .yr-repair{flex:none}
+.yr-confirm .yr-repair{flex:none;border:0;background:none;padding:0;box-shadow:none}
 .yr-tip{padding:8px 12px;border-radius:12px;background:rgba(255,255,255,.08)}
 .yr-name small{display:block;font-size:11px;opacity:.6;overflow:hidden;text-overflow:ellipsis}
 .yr-btn:focus-visible,.yr-tab:focus-visible,.yr-chip:focus-visible,.yr-version:focus-visible,.yr-menu button:focus-visible{outline:2px solid #4cf08a;outline-offset:2px}
@@ -1605,9 +1605,11 @@ a.yr-primary,a.yr-primary:hover{color:#04210f}
 .yr-cchoice ol{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:4px;font-size:13px;line-height:1.45;color:rgba(255,255,255,.85)}
 .yr-cdont{color:#ff9db0}
 .yr-locked .yr-tabs{box-shadow:inset 0 -3px 0 #ff5e7a}
-.yr-dialog>.yr-dx{position:absolute!important;top:14px!important;right:14px!important;left:auto!important;margin:0!important;align-self:auto!important}
+.yr-dialog>.yr-dx{position:absolute!important;top:10px!important;right:10px!important;left:auto!important;margin:0!important;align-self:auto!important}
 .yr-notesdlg{align-items:stretch;text-align:left;width:min(540px,92vw);padding:28px 26px 26px;gap:12px}
-.yr-notesdlg h2{padding-right:44px;font-size:20px;line-height:1.25}
+.yr-dialog:has(>.yr-dx){padding-top:56px}
+.yr-overlay,.yr-overlay *{-webkit-app-region:no-drag}
+.yr-notesdlg h2{font-size:20px;line-height:1.25;margin-top:0}
 .yr-notesdlg .yr-changes{max-height:none;overflow:visible;background:none;padding:0;font-size:14px;line-height:1.55}
 .yr-notesdlg .yr-changes h3{margin:6px 0 4px;font-size:12px;letter-spacing:.12em;text-transform:uppercase}
 .yr-notesdlg .yr-changes ul{margin:0 0 6px;padding-left:20px;display:flex;flex-direction:column;gap:8px}
@@ -2859,9 +2861,11 @@ a.yr-primary,a.yr-primary:hover{color:#04210f}
 		try { manual = [...document.scripts].some((x) => /extensions\/yearly-rewind\.js/.test(x.src || "")) || performance.getEntriesByType("resource").some((x) => /extensions\/yearly-rewind\.js/.test(x.name)); } catch {}
 		try {
 			for (const k of Object.keys(localStorage)) {
-				if (!/^marketplace:installed:/.test(k) || !/spotify-wrapped-pc|yearly-rewind/i.test(k)) continue;
+				if (!/^marketplace:installed/i.test(k)) continue;
+				const raw = String(localStorage.getItem(k) || "");
+				if (!/spotify-wrapped-pc|yearly-rewind/i.test(k + raw.slice(0, 20000))) continue;
 				market = true;
-				try { const v = JSON.parse(localStorage.getItem(k) || "{}"); marketVersion = String(v?.version || v?.manifest?.version || marketVersion || ""); } catch {}
+				try { const v = JSON.parse(raw); marketVersion = String(v?.version || v?.manifest?.version || marketVersion || ""); } catch {}
 			}
 		} catch {}
 		return { manual, market, marketVersion };
@@ -3680,7 +3684,8 @@ a.yr-primary,a.yr-primary:hover{color:#04210f}
 				return el("label", { class: "yr-pick" }, input, div("", el("b", {}, label), el("small", {}, hint)));
 			};
 			understood.addEventListener("change", refresh);
-			const layer = div("yr-confirm", div("yr-dialog",
+			const layer = div("yr-confirm");
+			layer.append(div("yr-dialog", dialogX(layer),
 				div("yr-icon yr-warn", "!"),
 				el("h2", {}, t("Que veux-tu effacer ?", "What do you want to erase?")),
 				div("yr-picks",
@@ -3693,7 +3698,7 @@ a.yr-primary,a.yr-primary:hover{color:#04210f}
 					button(t("Sauvegarder d'abord", "Back up first"), saveManual),
 					button(t("Annuler", "Cancel"), () => layer.remove(), true),
 					erase)));
-			panel.append(layer);
+			(panel.closest(".yr-overlay") || panel).append(layer);
 		}
 
 		function greyed(node) {
@@ -3716,14 +3721,15 @@ a.yr-primary,a.yr-primary:hover{color:#04210f}
 			const figures = () => (stats ||= compute(plays, year));
 			const shown = new Set();
 			const ask = (key, redraw) => {
-				const layer = div("yr-confirm", div("yr-dialog",
+				const layer = div("yr-confirm");
+				layer.append(div("yr-dialog", dialogX(layer),
 					div("yr-icon yr-warn", "?"),
 					el("h2", {}, t("Afficher ce chiffre ?", "Show this number?")),
 					div("yr-muted", t("Tu risques de découvrir une partie de ton Rewind avant de le regarder. Tu es sûr de vouloir le voir maintenant ?", "You may spoil part of your Rewind before watching it. Are you sure you want to see it now?")),
 					div("yr-actions center",
 						button(t("Garder caché", "Keep hidden"), () => layer.remove(), true),
 						button(t("Afficher", "Show"), () => { shown.add(key); layer.remove(); redraw(); }))));
-				panel.append(layer);
+				(panel.closest(".yr-overlay") || panel).append(layer);
 			};
 			const veil = (key, node, build) => {
 				const draw = () => {
@@ -3829,7 +3835,7 @@ a.yr-primary,a.yr-primary:hover{color:#04210f}
 				rows.push(["System", labelOf(osList, osValue())], ["Install", { market: "Marketplace", manual: "Manual", unknown: "Not sure" }[installValue()]], ["Language", lang === "fr" ? "Français" : "English"]);
 				if (bug) {
 					const dup = conflictState();
-					rows.push(["Tracking", trackingOn() ? "on" : "off"], ["Window", `${window.innerWidth}x${window.innerHeight}`], ["Duplicate install", dup ? (dup.hard ? "different versions: " + dup.versions.join(", ") : "same version") : "none"]);
+					rows.push(["Detected install", `${installInfo().manual ? "manual " : ""}${installInfo().market ? "marketplace" : ""}`.trim() || "none"], ["Tracking", trackingOn() ? "on" : "off"], ["Window", `${window.innerWidth}x${window.innerHeight}`], ["Duplicate install", dup ? (dup.hard ? "different versions: " + dup.versions.join(", ") : "same version") : "none"]);
 					const loc = String(window.Spicetify?.Locale?.getLocale?.() || navigator.language || "").trim();
 					if (loc) rows.push(["Locale", loc]);
 				}
@@ -3965,7 +3971,7 @@ a.yr-primary,a.yr-primary:hover{color:#04210f}
 			const { manual } = installInfo();
 			const dup = conflictState();
 			const both = !!dup;
-			if (!manual && !both) return null;
+			if (!both) return null;
 			const terminal = OS === "win" ? t("Ouvrir PowerShell : appuie sur la touche Windows, tape PowerShell, puis Entrée. Colle la commande avec Ctrl+V (ou clic droit), puis appuie sur Entrée.", "Open PowerShell: press the Windows key, type PowerShell, then Enter. Paste the command with Ctrl+V (or right-click), then press Enter.")
 				: OS === "mac" ? t("Ouvrir Terminal : appuie sur Cmd+Espace, tape Terminal, puis Entrée. Colle la commande avec Cmd+V, puis appuie sur Entrée.", "Open Terminal: press Cmd+Space, type Terminal, then Enter. Paste the command with Cmd+V, then press Enter.")
 					: t("Ouvrir un terminal : souvent Ctrl+Alt+T. Colle la commande avec Ctrl+Maj+V, puis appuie sur Entrée.", "Open a terminal: often Ctrl+Alt+T. Paste the command with Ctrl+Shift+V, then press Enter.");

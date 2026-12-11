@@ -1,6 +1,6 @@
 // NAME: Yearly Rewind - Wrapped for PC
 // DESCRIPTION: Listening stats and an animated year-in-review for Spotify. Not affiliated with Spotify.
-// VERSION: 1.1.6
+// VERSION: 1.1.8
 // AUTHOR: justttapo (https://x.com/justttapo)
 // SOURCE: https://github.com/apolololo/spotify-wrapped-pc
 // Copyright (c) 2026 justttapo (apolololo). All rights reserved. See LICENSE.
@@ -12,25 +12,23 @@
 		setTimeout(yearlyRewind, 300);
 		return;
 	}
-	const VERSION = "1.1.6";
+	const VERSION = "1.1.8";
 	const isNewerVersion = (a, b) => {
 		const x = String(a).split(".").map(Number), y = String(b).split(".").map(Number);
 		for (let k = 0; k < 3; k++) { if ((x[k] || 0) !== (y[k] || 0)) return (x[k] || 0) > (y[k] || 0); }
 		return false;
 	};
-	const SOURCE = /yearly-rewind\.js/i.test((document.currentScript && document.currentScript.src) || "") ? "manual" : "marketplace";
+	let suspended = false;
+	const SOURCE = /\/extensions\/yearly-rewind\.js/i.test((document.currentScript && document.currentScript.src) || "") ? "manual" : "marketplace";
 	window.yearlyRewindCopies = [...(window.yearlyRewindCopies || []), { version: VERSION, source: SOURCE }];
 	if (window.YearlyRewind) {
 		const first = window.YearlyRewind;
-		window.yearlyRewindConflict = { versions: [String(first.version || ""), VERSION] };
 		const rank = (source) => (source === "manual" ? 0 : 1);
 		const firstIsNewer = first.version && isNewerVersion(String(first.version), VERSION);
 		const sameVersion = String(first.version || "") === VERSION;
 		if (firstIsNewer || (sameVersion && rank(first.source) >= rank(SOURCE))) return;
-		if (typeof first.suspend === "function") {
-			first.suspend();
-			window.yearlyRewindTakeover = "owner";
-		} else window.yearlyRewindTakeover = "passive";
+		first.suspend?.();
+		window.yearlyRewindTakeover = "owner";
 	}
 	const LOG = [];
 	const logLine = (level, args) => {
@@ -62,8 +60,8 @@
 	const RELEASE = {
 		version: VERSION,
 		changelog: {
-			en: ["Installed twice: the newest copy takes over and the older one steps aside, nothing is blocked", "Commands match your system and say where to run them", "Close buttons stay visible in every popup, and a clearer colour code: green OK, yellow update, red problem"],
-			fr: ["Installée deux fois : la copie la plus récente prend la main et l'ancienne s'efface, rien n'est bloqué", "Les commandes correspondent à ton système et disent où les lancer", "Boutons fermer toujours visibles dans chaque fenêtre, et un code couleurs plus clair : vert OK, jaune mise à jour, rouge problème"],
+			en: ["Fixed tracking that could not be turned on when an older copy was also installed", "The newest copy always stays in charge, and a stopped copy hands over to it"],
+			fr: ["Correction du suivi qui ne pouvait pas être activé quand une ancienne copie était aussi installée", "La copie la plus récente reste toujours aux commandes, et une copie arrêtée lui passe la main"],
 		},
 		fixes: { en: [], fr: [] },
 	};
@@ -305,7 +303,7 @@
 		return Math.min(gap, moved >= 0 ? moved : remaining);
 	}
 
-	const trackingOn = () => !!store.get("setup") && store.get("tracking") !== "off" && window.yearlyRewindTakeover !== "passive";
+	const trackingOn = () => !!store.get("setup") && store.get("tracking") !== "off" && !suspended;
 
 	async function closeDb() {
 		const open = dbPromise;
@@ -2940,17 +2938,6 @@ a.yr-primary,a.yr-primary:hover{color:#04210f}
 		return { manual, market, marketVersion };
 	}
 
-	function conflictState() {
-		const { manual, market, marketVersion } = installInfo();
-		const run = window.yearlyRewindConflict;
-		const loaded = !!run;
-		if (!loaded && !(manual && market)) return null;
-		if (!loaded && window.yearlyRewindIgnore) return null;
-		const found = [...new Set([...(run?.versions || []), ...(window.yearlyRewindCopies || []).map((c) => c.version), VERSION, marketVersion].filter(Boolean))];
-		found.sort((a, b) => (isNewer(a, b) ? -1 : isNewer(b, a) ? 1 : 0));
-		return { loaded, manual, market, versions: found, unknownOther: !found.length || (found.length === 1 && !marketVersion && !(run?.versions || []).filter(Boolean).length) };
-	}
-
 	function noDataDialog(year) {
 		const close = openOverlay(div("yr-dialog",
 			el("h2", {}, t(`Pas encore d'écoutes pour ${year}`, `No listening yet for ${year}`)),
@@ -2976,6 +2963,7 @@ a.yr-primary,a.yr-primary:hover{color:#04210f}
 	}
 
 	async function launch(year) {
+		if (suspended && window.YearlyRewind && window.YearlyRewind.open !== openDashboard) return window.YearlyRewind.open(year, "home");
 		if (preparing) return;
 		preparing = true;
 		let cancelled = false;
@@ -3419,11 +3407,10 @@ a.yr-primary,a.yr-primary:hover{color:#04210f}
 			logo(),
 			el("h2", {}, t("Nouvelle mise à jour disponible", "A new update is available")),
 			div("yr-muted yr-new", isNewer(info.version, VERSION) ? `Version ${VERSION} → ${info.version}` : t(`Version ${VERSION} : mise à jour du code`, `Version ${VERSION}: code update`)),
-			conflictState() ? div("yr-muted", t("Installée deux fois (Marketplace et manuelle). La mise à jour s'applique aux deux copies. Pour remettre aussi le fichier manuel à jour, va dans Réglages.", "Installed twice (Marketplace and manual). The update applies to both copies. To refresh the manual file itself, go to Settings.")) : null,
 			(info.changelog || info.fixes) ? releaseNotes(info) : div("yr-muted", t("Petites améliorations et corrections.", "Small improvements and fixes.")),
 			div("yr-muted", t("Rien n'est installé sans ton accord.", "Nothing is installed without your consent.")),
 			div("yr-actions center",
-				dialogButton(conflictState() ? t("Mettre à jour les deux copies", "Update both copies") : t("Mettre à jour", "Update"), (e) => busy(e.currentTarget, t("Installation…", "Installing…"), applyUpdate), "yr-primary"),
+				dialogButton(t("Mettre à jour", "Update"), (e) => busy(e.currentTarget, t("Installation…", "Installing…"), applyUpdate), "yr-primary"),
 				dialogButton(t("Plus tard", "Later"), () => { postponed = true; closeCurrent?.(); }))),
 			null, null, { locked: true });
 	}
@@ -3437,6 +3424,7 @@ a.yr-primary,a.yr-primary:hover{color:#04210f}
 	};
 
 	async function checkForUpdate() {
+		if (suspended) return "waiting";
 		const status = await lookForUpdate();
 		if (status !== "available") return status;
 		if (postponed || closeCurrent) return "waiting";
@@ -3497,8 +3485,8 @@ a.yr-primary,a.yr-primary:hover{color:#04210f}
 			clearTimeout(backupTimer);
 			backupTimer = 0;
 			timers.forEach(clearTimeout);
-			S.Player.removeEventListener("songchange", loop);
-			S.Player.removeEventListener("onplaypause", onPlayPause);
+			S.Player.removeEventListener?.("songchange", loop);
+			S.Player.removeEventListener?.("onplaypause", onPlayPause);
 			window.removeEventListener("beforeunload", persist);
 			window.removeEventListener("pagehide", persist);
 			document.removeEventListener("visibilitychange", loop);
@@ -3508,6 +3496,7 @@ a.yr-primary,a.yr-primary:hover{color:#04210f}
 	}
 
 	async function startupCheck() {
+		if (suspended) return;
 		if (!store.get("setup")) return openSetup();
 		return ensureAccess();
 	}
@@ -3528,6 +3517,7 @@ a.yr-primary,a.yr-primary:hover{color:#04210f}
 	}
 
 	async function openDashboard(selected, tab = "home", opts = {}) {
+		if (suspended && window.YearlyRewind && window.YearlyRewind.open !== openDashboard) return window.YearlyRewind.open(selected, tab, opts);
 		if (!store.get("setup")) return openSetup();
 		const active = trackingOn();
 		tick();
@@ -3682,7 +3672,7 @@ a.yr-primary,a.yr-primary:hover{color:#04210f}
 			const toggle = el("button", { type: "button", class: "yr-switch", role: "switch", "aria-checked": String(on), "aria-label": t("Suivi des écoutes", "Listening tracking"),
 				onclick: async () => {
 					toggle.disabled = true;
-					await setTracking(!on);
+					try { await setTracking(!on); } catch (e) { log.error("[Rewind] tracking switch", e); }
 					await openDashboard(year, "data");
 					notify(on ? t("Yearly Rewind désactivé", "Yearly Rewind turned off") : t("Yearly Rewind réactivé ✔", "Yearly Rewind turned on ✔"));
 				} }, el("i", {}));
@@ -3893,8 +3883,7 @@ a.yr-primary,a.yr-primary:hover{color:#04210f}
 				if (clean(s.spicetify)) rows.push(["Spicetify", clean(s.spicetify)]);
 				rows.push(["System", labelOf(osList, osValue())], ["Install", { market: "Marketplace", manual: "Manual", unknown: "Not sure" }[installValue()]], ["Language", (LANGS.find(([c]) => c === lang) || [])[1] || lang]);
 				if (bug) {
-					const dup = conflictState();
-					rows.push(["Detected install", `${installInfo().manual ? "manual " : ""}${installInfo().market ? "marketplace" : ""}`.trim() || "none"], ["Tracking", trackingOn() ? "on" : "off"], ["Window", `${window.innerWidth}x${window.innerHeight}`], ["Duplicate install", dup ? (dup.versions.length > 1 ? "different versions: " : "same version: ") + dup.versions.join(", ") + " (owner " + SOURCE + ")" : "none"]);
+					rows.push(["Detected install", `${installInfo().manual ? "manual " : ""}${installInfo().market ? "marketplace" : ""}`.trim() || "none"], ["Tracking", trackingOn() ? "on" : "off"], ["Window", `${window.innerWidth}x${window.innerHeight}`], ["Loaded copies", ((window.yearlyRewindCopies || []).map((c) => `${c.source} ${c.version}`).join(" + ") || SOURCE + " " + VERSION) + (window.yearlyRewindTakeover ? " (took over: " + window.yearlyRewindTakeover + ")" : "")]);
 					const loc = String(window.Spicetify?.Locale?.getLocale?.() || navigator.language || "").trim();
 					if (loc) rows.push(["Locale", loc]);
 				}
@@ -3971,41 +3960,6 @@ a.yr-primary,a.yr-primary:hover{color:#04210f}
 			return layer;
 		}
 
-		function dupNote() {
-			return el("button", { type: "button", class: "yr-dupnote", onclick: () => { tab = "about"; show("about"); const box = body.querySelector(".yr-adv"); box?.setAttribute("open", ""); box?.scrollIntoView({ block: "start" }); } }, t("Installée deux fois : retire une copie", "Installed twice: remove one copy"));
-		}
-
-		function advanced() {
-			const file = "yearly-rewind.js";
-			const J = (os) => (os === "win" ? " ; " : " && ");
-			const off = {}, wipe = {}, installCmd = {};
-			for (const os of ["win", "mac", "linux"]) {
-				off[os] = ["spicetify config extensions " + file + "-", "spicetify apply"].join(J(os));
-				wipe[os] = ["spicetify config extensions " + file + "-", os === "win" ? `Remove-Item "$(spicetify path userdata)\\Extensions\\${file}" -ErrorAction SilentlyContinue` : `rm -f "$(spicetify path userdata)/Extensions/${file}"`, "spicetify apply"].join(J(os));
-				installCmd[os] = os === "win" ? "irm https://raw.githubusercontent.com/apolololo/spotify-wrapped-pc/main/tools/install.ps1 | iex" : "curl -fsSL https://raw.githubusercontent.com/apolololo/spotify-wrapped-pc/main/tools/install.sh | bash";
-			}
-			const { manual } = installInfo();
-			const dup = conflictState();
-			const both = !!dup;
-			if (!both) return null;
-			const after = t("Spotify se ferme puis se rouvre tout seul à la fin d'une commande. C'est normal.", "Spotify closes and reopens by itself at the end of a command. This is normal.");
-			const versions = [...dup.versions].sort((x, y) => (isNewerVersion(x, y) ? -1 : isNewerVersion(y, x) ? 1 : 0));
-			const versionLine = versions.length > 1
-				? t(`Deux versions différentes sont installées : v${versions[0]} (la plus récente) et v${versions[versions.length - 1]} (en retard). Les mélanger fausse les statistiques et la sauvegarde.`, `Two different versions are installed: v${versions[0]} (the newest) and v${versions[versions.length - 1]} (behind). Mixing them corrupts stats and backups.`)
-				: versions.length === 1 ? t(`Les deux copies sont en v${versions[0]} : même version, mais une seule doit rester.`, `Both copies are v${versions[0]}: same version, but only one should stay.`) : "";
-			const box = el("details", { class: "yr-box yr-adv urgent" },
-				el("summary", {}, t("Installée en double : à corriger", "Installed twice: fix recommended")),
-				div("yr-muted", t("L'extension fonctionne quand même : la copie la plus récente prend la main et l'ancienne s'efface (à version égale, celle du Marketplace). Retire une copie pour tout simplifier.", "The extension still works: the newest copy runs and the older one steps aside (on equal versions, the Marketplace copy). Remove one copy to keep things simple.")),
-				versionLine ? div("yr-muted", versionLine) : null,
-				commandView(t("Désactiver la copie manuelle (le fichier reste)", "Turn off the manual copy (the file stays)"), off),
-				commandView(t("Supprimer la copie manuelle pour de bon", "Delete the manual copy for good"), wipe),
-				el("h4", {}, t("Garder la copie manuelle", "Keep the manual copy")),
-				div("yr-muted", t("Ouvre le Marketplace, onglet Extensions installées, puis la corbeille sur Yearly Rewind.", "Open Marketplace, Installed extensions, then the bin on Yearly Rewind.")),
-				commandView(t("Installer la dernière version manuelle", "Install the latest manual version"), installCmd),
-				div("yr-muted", after),
-				div("yr-muted", t(`Le fichier de l'extension est dans ${OS === "win" ? "%appdata%\\spicetify\\Extensions" : "~/.config/spicetify/Extensions"}.`, `The extension file is in ${OS === "win" ? "%appdata%\\spicetify\\Extensions" : "~/.config/spicetify/Extensions"}.`)));
-			return box;
-		}
 		function about() {
 			const language = dropdown(t("Langue", "Language"), LANGS, lang, (code) => {
 				lang = code;
@@ -4023,9 +3977,8 @@ a.yr-primary,a.yr-primary:hover{color:#04210f}
 				div("yr-muted", t("Développé par ", "Developed by "), link(`${AUTHOR} (x.com)`, AUTHOR_URL)),
 				div("yr-row", link("GitHub", REPO_URL), link("X / Twitter", AUTHOR_URL)),
 				div("yr-row", button(t("Signaler un bug", "Report a bug"), () => reportDialog("bug")), button(t("Proposer une idée", "Suggest an idea"), () => reportDialog("idea"))),
-				div("yr-muted yr-rnote", t("Un formulaire prépare un message rangé avec tes versions et ton système, à envoyer sur GitHub.", "A form prepares a tidy message with your versions and system, to send on GitHub.")),
-				div("yr-muted yr-rnote yr-diag", t("Copies chargées : ", "Loaded copies: "), (window.yearlyRewindCopies || []).map((c) => `${c.source === "manual" ? t("manuelle", "manual") : "Marketplace"} ${c.version}`).join(" + ") || VERSION)),
-				advanced()].filter(Boolean);
+				div("yr-muted yr-rnote", t("Un formulaire prépare un message rangé avec tes versions et ton système, à envoyer sur GitHub.", "A form prepares a tidy message with your versions and system, to send on GitHub."))),
+			].filter(Boolean);
 		}
 
 		const pages = { home, data, about };
@@ -4034,8 +3987,7 @@ a.yr-primary,a.yr-primary:hover{color:#04210f}
 		function show(id) {
 			tab = id;
 			tabs.forEach((b) => b.setAttribute("aria-selected", String(b.dataset.tab === id)));
-			const dup = conflictState();
-			body.replaceChildren(...(dup ? [dupNote()] : []), ...pages[id]());
+			body.replaceChildren(...pages[id]());
 		}
 
 		const panel = div("yr-panel",
@@ -4105,5 +4057,5 @@ a.yr-primary,a.yr-primary:hover{color:#04210f}
 		}, 2500);
 	})();
 
-	window.YearlyRewind = { version: VERSION, source: SOURCE, open: openDashboard, aware: true, caps: 2, suspend: () => { stopEngine?.(); } };
+	window.YearlyRewind = { version: VERSION, source: SOURCE, open: openDashboard, aware: true, caps: 2, suspend: () => { const c = window.yearlyRewindConflict; if (c && String(c.versions?.[0]) === VERSION && isNewerVersion(VERSION, String(c.versions?.[1] || "0"))) return; suspended = true; stopEngine?.(); } };
 })();

@@ -1,15 +1,13 @@
 {
-	"version": "1.1.6",
+	"version": "1.1.8",
 	"changelog": {
 		"en": [
-			"Installed twice: the newest copy takes over and the older one steps aside, nothing is blocked",
-			"Commands match your system and say where to run them",
-			"Close buttons stay visible in every popup, and a clearer colour code: green OK, yellow update, red problem"
+			"Fixed tracking that could not be turned on when an older copy was also installed",
+			"The newest copy always stays in charge, and a stopped copy hands over to it"
 		],
 		"fr": [
-			"Installée deux fois : la copie la plus récente prend la main et l'ancienne s'efface, rien n'est bloqué",
-			"Les commandes correspondent à ton système et disent où les lancer",
-			"Boutons fermer toujours visibles dans chaque fenêtre, et un code couleurs plus clair : vert OK, jaune mise à jour, rouge problème"
+			"Correction du suivi qui ne pouvait pas être activé quand une ancienne copie était aussi installée",
+			"La copie la plus récente reste toujours aux commandes, et une copie arrêtée lui passe la main"
 		]
 	},
 	"fixes": {

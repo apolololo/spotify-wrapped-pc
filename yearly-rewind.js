@@ -1,6 +1,6 @@
 // NAME: Yearly Rewind - Wrapped for PC
 // DESCRIPTION: Listening stats and an animated year-in-review for Spotify. Not affiliated with Spotify.
-// VERSION: 1.2.0
+// VERSION: 1.2.1
 // AUTHOR: justttapo (https://x.com/justttapo)
 // SOURCE: https://github.com/apolololo/spotify-wrapped-pc
 // Copyright (c) 2026 justttapo (apolololo). All rights reserved. See LICENSE.
@@ -12,13 +12,14 @@
 		setTimeout(yearlyRewind, 300);
 		return;
 	}
-	const VERSION = "1.2.0";
+	const VERSION = "1.2.1";
 	const isNewerVersion = (a, b) => {
 		const x = String(a).split(".").map(Number), y = String(b).split(".").map(Number);
 		for (let k = 0; k < 3; k++) { if ((x[k] || 0) !== (y[k] || 0)) return (x[k] || 0) > (y[k] || 0); }
 		return false;
 	};
 	let suspended = false;
+	let stopEngine = null;
 	const SOURCE = /\/extensions\/yearly-rewind\.js/i.test((document.currentScript && document.currentScript.src) || "") ? "manual" : "marketplace";
 	window.yearlyRewindCopies = [...(window.yearlyRewindCopies || []), { version: VERSION, source: SOURCE }];
 	if (window.YearlyRewind) {
@@ -31,6 +32,21 @@
 		first.suspend?.();
 		window.yearlyRewindTakeover = "owner";
 	}
+	const rankOf = (source) => (source === "manual" ? 0 : 1);
+	const claim = { version: VERSION, source: SOURCE, denied: false, replaced: false };
+	document.dispatchEvent(new CustomEvent("yearly-rewind:claim", { detail: claim }));
+	if (claim.denied) return;
+	if (claim.replaced) window.yearlyRewindTakeover = "owner";
+	document.addEventListener("yearly-rewind:claim", (e) => {
+		const d = e.detail;
+		if (!d || suspended || d === claim) return;
+		const mineWins = isNewerVersion(VERSION, String(d.version)) || (String(d.version) === VERSION && rankOf(SOURCE) >= rankOf(d.source));
+		if (mineWins) { d.denied = true; return; }
+		suspended = true;
+		stopEngine?.();
+		d.replaced = true;
+		document.querySelectorAll(".yr-overlay").forEach((o) => o.remove());
+	});
 	const LOG = [];
 	const logLine = (level, args) => {
 		try {
@@ -61,8 +77,8 @@
 	const RELEASE = {
 		version: VERSION,
 		changelog: {
-			en: ["Safety net: if a version has a known problem, the app can go back to a stable one by itself", "Short notices from the author appear in the menu when something needs your attention"],
-			fr: ["Filet de sécurité : si une version a un problème connu, l'app peut revenir seule à une version stable", "De courts messages de l'auteur apparaissent dans le menu quand quelque chose demande ton attention"],
+			en: ["The Spotify window can be moved while a menu is open", "Popup headers stay pinned while you scroll", "Better protection against duplicate copies and other extensions"],
+			fr: ["La fenêtre Spotify peut être déplacée quand un menu est ouvert", "Les en-têtes des fenêtres restent fixes pendant le défilement", "Meilleure protection contre les doublons et les autres extensions"],
 		},
 		fixes: { en: [], fr: [] },
 	};
@@ -283,7 +299,6 @@
 	let lastSave = 0;
 	let lastBackup = 0;
 	let backupTimer = 0;
-	let stopEngine = null;
 
 	function imageUrl(v) {
 		if (!v) return "";
@@ -1727,12 +1742,18 @@ a.yr-primary,a.yr-primary:hover{color:#04210f}
 .yr-cchoice ol{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:4px;font-size:13px;line-height:1.45;color:rgba(255,255,255,.85)}
 .yr-cdont{color:#ff9db0}
 .yr-locked .yr-tabs{box-shadow:inset 0 -3px 0 #ff5e7a}
-.yr-dialog>.yr-dx{position:sticky!important;top:8px!important;right:auto!important;left:auto!important;align-self:flex-end!important;flex:none;margin:-16px -18px -40px 0!important;z-index:8}
-.yr-notesdlg{align-items:stretch;text-align:left;width:min(540px,92vw);padding:28px 26px 26px;gap:12px}
-.yr-dialog:has(>.yr-dx){padding-top:24px}
-.yr-dialog:has(>.yr-dx)>h2,.yr-dialog:has(>.yr-dx)>h3{padding:0 44px}
-.yr-overlay,.yr-overlay *{-webkit-app-region:no-drag}
-.yr-notesdlg h2{font-size:20px;line-height:1.25;margin-top:0;padding:0 44px 0 0!important}
+.yr-notesdlg{align-items:stretch;text-align:left;width:min(540px,92vw);padding:0 26px 26px;gap:12px}
+.yr-dialog:has(>.yr-dbar){padding-top:0}
+.yr-dbar{position:sticky;top:0;z-index:8;align-self:stretch;flex:none;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px;margin:0 calc(var(--yr-px,30px) * -1) -4px;padding:8px 12px 8px 22px;border-bottom:1px solid transparent;transition:background .2s ease,border-color .2s ease}
+.yr-dbar.on{background:rgba(31,32,39,.97);border-bottom-color:rgba(255,255,255,.1)}
+.yr-dbar-title{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px;font-weight:800;color:#fff;opacity:0;transition:opacity .2s ease}
+.yr-dbar.on .yr-dbar-title{opacity:1}
+.yr-dbar .yr-dx{position:static;margin-left:auto;flex:none}
+.yr-notesdlg{--yr-px:26px}
+.yr-dialog:has(>.yr-dbar)>h2:first-of-type{margin-top:0}
+.yr-overlay,.yr-overlay *:not(.yr-drag){-webkit-app-region:no-drag}
+.yr-drag{position:fixed;top:0;left:0;right:0;height:52px;-webkit-app-region:drag}
+.yr-notesdlg h2{font-size:20px;line-height:1.25;margin-top:0}
 .yr-notesdlg .yr-changes{max-height:none;overflow:visible;background:none;padding:0;font-size:14px;line-height:1.55}
 .yr-notesdlg .yr-changes h3{margin:6px 0 4px;font-size:12px;letter-spacing:.12em;text-transform:uppercase}
 .yr-notesdlg .yr-changes ul{margin:0 0 6px;padding-left:20px;display:flex;flex-direction:column;gap:8px}
@@ -1746,6 +1767,7 @@ a.yr-primary,a.yr-primary:hover{color:#04210f}
 @media (prefers-reduced-motion:reduce){.yr-sec.on .yr-rib{animation:none}}
 @media (prefers-reduced-motion:reduce){.yr-in,.yr-pop,.yr-col i,.yr-blob,.yr-fill{animation:none}}
 `;
+	document.querySelectorAll("#yearly-rewind-style").forEach((x) => x.remove());
 	document.head.append(el("style", { id: "yearly-rewind-style" }, CSS));
 
 	let closeCurrent = null;
@@ -1795,12 +1817,26 @@ a.yr-primary,a.yr-primary:hover{color:#04210f}
 		return wrap;
 	}
 
+	function dialogBar(onClose) {
+		const label = el("span", { class: "yr-dbar-title" });
+		const x = withIcon(el("button", { type: "button", class: "yr-dx", "aria-label": t("Fermer", "Close"), title: t("Fermer", "Close"), onclick: onClose }), CROSS);
+		const bar = div("yr-dbar", label, x);
+		setTimeout(() => {
+			const host = bar.parentNode;
+			if (!host) return;
+			label.textContent = (host.querySelector(":scope>h2,:scope>h3")?.textContent || "").slice(0, 48);
+			host.addEventListener("scroll", () => bar.classList.toggle("on", host.scrollTop > 16), { passive: true });
+		}, 0);
+		return bar;
+	}
+
 	function openOverlay(content, onKey, onClose, { locked = false } = {}) {
 		closeCurrent?.();
-		const overlay = div("yr-overlay", content);
+		document.querySelectorAll(".yr-overlay").forEach((o) => o.remove());
+		const overlay = div("yr-overlay", div("yr-drag"), content);
 		overlay.setAttribute("role", "dialog");
 		overlay.setAttribute("aria-modal", "true");
-		if (!locked && content.classList?.contains("yr-dialog") && !/yr-(loading|setup)/.test(content.className) && !content.querySelector(":scope>.yr-dx")) content.prepend(withIcon(el("button", { type: "button", class: "yr-dx", "aria-label": t("Fermer", "Close"), title: t("Fermer", "Close"), onclick: () => close() }), CROSS));
+		if (!locked && content.classList?.contains("yr-dialog") && !/yr-(loading|setup)/.test(content.className) && !content.querySelector(":scope>.yr-dbar")) content.prepend(dialogBar(() => close()));
 		const key = (e) => {
 			if (/^(INPUT|TEXTAREA)$/.test(e.target?.tagName) && e.key !== "Escape") return;
 			e.stopPropagation();
@@ -3092,7 +3128,7 @@ a.yr-primary,a.yr-primary:hover{color:#04210f}
 		}
 	}
 
-	const dialogX = (layer) => withIcon(el("button", { type: "button", class: "yr-dx", "aria-label": t("Fermer", "Close"), title: t("Fermer", "Close"), onclick: () => layer.remove() }), CROSS);
+	const dialogX = (layer) => dialogBar(() => layer.remove());
 	const dialogButton = (label, onclick, cls = "") => el("button", { type: "button", class: "yr-btn " + cls, onclick }, label);
 
 	function folderProblem(status) {
@@ -4181,6 +4217,12 @@ a.yr-primary,a.yr-primary:hover{color:#04210f}
 		top.element?.classList.add("yr-topbar");
 		const hideOthers = () => { if (window.yearlyRewindTakeover) document.querySelectorAll(".yr-topbar").forEach((x) => { if (x !== top.element) x.style.display = "none"; }); };
 		[300, 1200, 3500].forEach((ms) => setTimeout(hideOthers, ms));
+		setInterval(() => {
+			if (suspended) return;
+			const all = [...document.querySelectorAll(".yr-topbar")];
+			if (all.length < 2) return;
+			all.forEach((x) => { if (x !== top.element && !window.yearlyRewindTakeover) x.remove(); });
+		}, 15000);
 		const align = () => {
 			const me = top.element;
 			if (!me?.isConnected) return;

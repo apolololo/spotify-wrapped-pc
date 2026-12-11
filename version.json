@@ -1,13 +1,15 @@
 {
-	"version": "1.2.0",
+	"version": "1.2.1",
 	"changelog": {
 		"en": [
-			"Safety net: if a version has a known problem, the app can go back to a stable one by itself",
-			"Short notices from the author appear in the menu when something needs your attention"
+			"The Spotify window can be moved while a menu is open",
+			"Popup headers stay pinned while you scroll",
+			"Better protection against duplicate copies and other extensions"
 		],
 		"fr": [
-			"Filet de sécurité : si une version a un problème connu, l'app peut revenir seule à une version stable",
-			"De courts messages de l'auteur apparaissent dans le menu quand quelque chose demande ton attention"
+			"La fenêtre Spotify peut être déplacée quand un menu est ouvert",
+			"Les en-têtes des fenêtres restent fixes pendant le défilement",
+			"Meilleure protection contre les doublons et les autres extensions"
 		]
 	},
 	"fixes": {

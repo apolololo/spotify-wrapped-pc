@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>Yearly Rewind admin</title>
+<title>Yearly Rewind</title>
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src https://api.github.com; img-src 'self' data:;">
 <style>
 :root{--ok:#4cf08a;--warn:#ffc542;--bad:#ff6b6b;--bg:#09070f;--ink:#fff;--mute:rgba(255,255,255,.72);--line:rgba(255,255,255,.14)}
 *{box-sizing:border-box;margin:0}
 html{color-scheme:dark}
 body{background:var(--bg);color:var(--ink);font:15px/1.55 "Segoe UI Variable Display","Segoe UI",Inter,system-ui,sans-serif;min-height:100vh}
-main{width:min(680px,100% - 40px);margin:0 auto;padding:48px 0 80px}
+main{width:min(680px,100% - 40px);margin:0 auto;padding:64px 0 80px}
 h1{font-size:28px;letter-spacing:-.02em;margin-bottom:6px}
 h2{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--ok);margin:36px 0 12px}
 p{color:var(--mute)}
@@ -28,48 +28,29 @@ button:disabled{opacity:.5;cursor:default}
 .msg.bad{color:var(--bad)}
 .msg.ok{color:var(--ok)}
 .hidden{display:none}
-details{margin-top:22px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:12px 0}
-summary{cursor:pointer;font-weight:800}
-details ol{margin:12px 0 4px 20px;color:var(--mute)}
-details li{margin:8px 0}
-code{background:rgba(255,255,255,.1);padding:1px 6px;border-radius:6px;font-size:13px}
-.note{border-top:1px solid var(--line);margin-top:36px;padding-top:14px;font-size:13px}
+
 .row{display:flex;gap:12px;flex-wrap:wrap}
 .row>*{flex:1 1 200px}
 </style>
 </head>
 <body>
 <main>
-<h1>Yearly Rewind admin</h1>
-<p>Pick a pre-recorded message from the menus. Free text is not possible, so nothing else can be sent to users.</p>
 
-<details open>
-<summary>How this works (read once)</summary>
-<ol>
-<li><b>Create a token</b> on GitHub: Settings, Developer settings, Fine-grained personal access tokens, Generate new token. Repository access: only <code>spotify-wrapped-pc</code>. Permission: Contents, Read and write. Short expiry (30 days) is best.</li>
-<li><b>Paste it below</b> and click Connect. It stays in this tab only and is never saved or sent anywhere except api.github.com.</li>
-<li><b>Recommended version</b>: the one users should run (a version that has a tag). If it is older than a user's version, they are not moved unless their version is ticked as faulty.</li>
-<li><b>Faulty versions</b>: users running a ticked version go back to the recommended one automatically at their next launch or within about 4 hours.</li>
-<li><b>Notice</b>: pick one pre-recorded message. It shows in the menu and as one short notification.</li>
-<li><b>Publish</b> writes <code>status.json</code> in the repository. You can also edit that file by hand on GitHub, with no token needed here.</li>
-</ol>
-</details>
 <section id="login">
-<h2>1. Sign in with GitHub</h2>
-<label for="token">Fine-grained token (Contents: read and write, this repository only)</label>
+<label for="token">Token</label>
 <input id="token" type="password" autocomplete="off" spellcheck="false">
 <button id="connect" type="button">Connect</button>
 <div id="loginMsg" class="msg"></div>
 </section>
 
 <section id="panel" class="hidden">
-<h2>2. Recommended version</h2>
-<label for="stable">Version users should run</label>
+<h2>Version</h2>
+<label for="stable">Recommended</label>
 <select id="stable"></select>
-<label>Versions with a known problem (users on them are moved to the recommended one)</label>
+<label>Faulty</label>
 <div id="blocked" class="checks"></div>
 
-<h2>3. Notice shown in the app</h2>
+<h2>Notice</h2>
 <label for="code">Message</label>
 <select id="code">
 <option value="">No notice</option>
@@ -88,13 +69,11 @@ code{background:rgba(255,255,255,.1);padding:1px 6px;border-radius:6px;font-size
 <button id="publish" type="button">Publish</button>
 <div id="pubMsg" class="msg"></div>
 
-<h2>4. Tag the current version</h2>
-<p>Create the tag for the version currently in <code>version.json</code> on main. Needed so the app can go back to it later.</p>
+<h2>Tag</h2>
 <button id="tag" type="button" class="alt">Tag current main</button>
 <div id="tagMsg" class="msg"></div>
 </section>
 
-<p class="note">Security: this page never stores your token and only talks to api.github.com. Only GitHub accounts with write access to the repository can publish, and the page refuses any login other than the owner. The app reads only <code>status.json</code> from this repository and accepts only known message codes and version numbers.</p>
 </main>
 <script>
 const OWNER = "apolololo", REPO = "spotify-wrapped-pc", API = "https://api.github.com";

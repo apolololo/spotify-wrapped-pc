@@ -22,6 +22,7 @@
 	const SOURCE = /\/extensions\/yearly-rewind\.js/i.test((document.currentScript && document.currentScript.src) || "") ? "manual" : "marketplace";
 	window.yearlyRewindCopies = [...(window.yearlyRewindCopies || []), { version: VERSION, source: SOURCE }];
 	if (window.YearlyRewind) {
+		window.yearlyRewindOther = true;
 		const first = window.YearlyRewind;
 		const rank = (source) => (source === "manual" ? 0 : 1);
 		const firstIsNewer = first.version && isNewerVersion(String(first.version), VERSION);
@@ -2998,21 +2999,25 @@ a.yr-primary,a.yr-primary:hover{color:#04210f}
 	let preparing = false;
 	function installInfo() {
 		let manual = false, market = false, marketVersion = "";
+		const keys = [];
 		try { manual = [...document.scripts].some((x) => /extensions\/yearly-rewind\.js/.test(x.src || "")) || performance.getEntriesByType("resource").some((x) => /extensions\/yearly-rewind\.js/.test(x.name)); } catch {}
 		try {
 			for (const k of Object.keys(localStorage)) {
+				if (/apolololo\/spotify-wrapped-pc/i.test(k)) { market = true; keys.push(k.slice(0, 80)); continue; }
 				if (!/marketplace/i.test(k)) continue;
 				const raw = String(localStorage.getItem(k) || "");
 				if (!/spotify-wrapped-pc|yearly-rewind/i.test(k + raw.slice(0, 20000))) continue;
 				market = true;
+				keys.push(k.slice(0, 80));
 				try { const v = JSON.parse(raw); marketVersion = String(v?.version || v?.manifest?.version || marketVersion || ""); } catch {}
 			}
 		} catch {}
 		try { if (performance.getEntriesByType("resource").some((x) => x.initiatorType === "script" && /raw\.githubusercontent\.com\/apolololo\/spotify-wrapped-pc\//i.test(x.name)) || [...document.scripts].some((x) => /raw\.githubusercontent\.com\/apolololo\/spotify-wrapped-pc\//i.test(x.src || ""))) market = true; } catch {}
 		const copies = window.yearlyRewindCopies || [];
 		if (copies.some((c) => c.source === "manual")) manual = true;
-		if (copies.some((c) => c.source !== "manual")) market = market || copies.length > 1;
-		return { manual, market, marketVersion };
+		if (SOURCE !== "manual" || copies.some((c) => c.source !== "manual")) market = true;
+		if (window.yearlyRewindOther) { if (SOURCE === "manual") market = true; else manual = true; }
+		return { manual, market, marketVersion, keys };
 	}
 
 	function noDataDialog(year) {
@@ -4025,7 +4030,7 @@ a.yr-primary,a.yr-primary:hover{color:#04210f}
 				if (clean(s.spicetify)) rows.push(["Spicetify", clean(s.spicetify)]);
 				rows.push(["System", labelOf(osList, osValue())], ["Install", { market: "Marketplace", manual: "Manual", unknown: "Not sure" }[installValue()]], ["Language", (LANGS.find(([c]) => c === lang) || [])[1] || lang]);
 				if (bug) {
-					rows.push(["Detected install", (installInfo().market ? (installInfo().manual ? "marketplace (manual file also present)" : "marketplace") : installInfo().manual ? "manual" : "none")], ["Tracking", trackingOn() ? "on" : "off"], ["Window", `${window.innerWidth}x${window.innerHeight}`], ["Loaded copies", ((window.yearlyRewindCopies || []).map((c) => `${c.source} ${c.version}`).join(" + ") || SOURCE + " " + VERSION) + (window.yearlyRewindTakeover ? " (took over: " + window.yearlyRewindTakeover + ")" : "")]);
+					rows.push(["Detected install", (installInfo().market ? (installInfo().manual ? "marketplace (manual file also present)" : "marketplace") : installInfo().manual ? "manual" : "none")], ["Marketplace keys", installInfo().keys.slice(0, 3).join(", ") || "none"], ["Tracking", trackingOn() ? "on" : "off"], ["Window", `${window.innerWidth}x${window.innerHeight}`], ["Loaded copies", ((window.yearlyRewindCopies || []).map((c) => `${c.source} ${c.version}`).join(" + ") || SOURCE + " " + VERSION) + (window.yearlyRewindTakeover ? " (took over: " + window.yearlyRewindTakeover + ")" : "")]);
 					const loc = String(window.Spicetify?.Locale?.getLocale?.() || navigator.language || "").trim();
 					if (loc) rows.push(["Locale", loc]);
 				}

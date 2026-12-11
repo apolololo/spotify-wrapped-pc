@@ -28,6 +28,11 @@ button:disabled{opacity:.5;cursor:default}
 .msg.bad{color:var(--bad)}
 .msg.ok{color:var(--ok)}
 .hidden{display:none}
+details{margin-top:22px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:12px 0}
+summary{cursor:pointer;font-weight:800}
+details ol{margin:12px 0 4px 20px;color:var(--mute)}
+details li{margin:8px 0}
+code{background:rgba(255,255,255,.1);padding:1px 6px;border-radius:6px;font-size:13px}
 .note{border-top:1px solid var(--line);margin-top:36px;padding-top:14px;font-size:13px}
 .row{display:flex;gap:12px;flex-wrap:wrap}
 .row>*{flex:1 1 200px}
@@ -38,6 +43,17 @@ button:disabled{opacity:.5;cursor:default}
 <h1>Yearly Rewind admin</h1>
 <p>Pick a pre-recorded message from the menus. Free text is not possible, so nothing else can be sent to users.</p>
 
+<details open>
+<summary>How this works (read once)</summary>
+<ol>
+<li><b>Create a token</b> on GitHub: Settings, Developer settings, Fine-grained personal access tokens, Generate new token. Repository access: only <code>spotify-wrapped-pc</code>. Permission: Contents, Read and write. Short expiry (30 days) is best.</li>
+<li><b>Paste it below</b> and click Connect. It stays in this tab only and is never saved or sent anywhere except api.github.com.</li>
+<li><b>Recommended version</b>: the one users should run (a version that has a tag). If it is older than a user's version, they are not moved unless their version is ticked as faulty.</li>
+<li><b>Faulty versions</b>: users running a ticked version go back to the recommended one automatically at their next launch or within about 4 hours.</li>
+<li><b>Notice</b>: pick one pre-recorded message. It shows in the menu and as one short notification.</li>
+<li><b>Publish</b> writes <code>status.json</code> in the repository. You can also edit that file by hand on GitHub, with no token needed here.</li>
+</ol>
+</details>
 <section id="login">
 <h2>1. Sign in with GitHub</h2>
 <label for="token">Fine-grained token (Contents: read and write, this repository only)</label>

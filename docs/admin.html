@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Yearly Rewind admin</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src https://api.github.com; img-src 'self' data:;">
+<style>
+:root{--ok:#4cf08a;--warn:#ffc542;--bad:#ff6b6b;--bg:#09070f;--ink:#fff;--mute:rgba(255,255,255,.72);--line:rgba(255,255,255,.14)}
+*{box-sizing:border-box;margin:0}
+html{color-scheme:dark}
+body{background:var(--bg);color:var(--ink);font:15px/1.55 "Segoe UI Variable Display","Segoe UI",Inter,system-ui,sans-serif;min-height:100vh}
+main{width:min(680px,100% - 40px);margin:0 auto;padding:48px 0 80px}
+h1{font-size:28px;letter-spacing:-.02em;margin-bottom:6px}
+h2{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--ok);margin:36px 0 12px}
+p{color:var(--mute)}
+label{display:block;font-weight:700;font-size:13px;margin:16px 0 6px}
+input,select{width:100%;padding:11px 12px;border-radius:10px;border:1px solid var(--line);background:#14101f;color:var(--ink);font:inherit}
+button{margin-top:16px;padding:11px 20px;border-radius:999px;border:0;font:800 14px inherit;font-family:inherit;cursor:pointer;background:var(--ok);color:#06210f}
+button.alt{background:rgba(255,255,255,.1);color:var(--ink)}
+button:disabled{opacity:.5;cursor:default}
+.checks{display:flex;flex-wrap:wrap;gap:8px 18px}
+.checks label{display:flex;gap:8px;align-items:center;margin:0;font-weight:600}
+.checks input{width:auto}
+.preview{margin-top:16px;padding:4px 0 4px 14px;border-left:3px solid var(--warn);min-height:24px}
+.msg{margin-top:14px;font-weight:700}
+.msg.bad{color:var(--bad)}
+.msg.ok{color:var(--ok)}
+.hidden{display:none}
+.note{border-top:1px solid var(--line);margin-top:36px;padding-top:14px;font-size:13px}
+.row{display:flex;gap:12px;flex-wrap:wrap}
+.row>*{flex:1 1 200px}
+</style>
+</head>
+<body>
+<main>
+<h1>Yearly Rewind admin</h1>
+<p>Pick a pre-recorded message from the menus. Free text is not possible, so nothing else can be sent to users.</p>
+
+<section id="login">
+<h2>1. Sign in with GitHub</h2>
+<label for="token">Fine-grained token (Contents: read and write, this repository only)</label>
+<input id="token" type="password" autocomplete="off" spellcheck="false">
+<button id="connect" type="button">Connect</button>
+<div id="loginMsg" class="msg"></div>
+</section>
+
+<section id="panel" class="hidden">
+<h2>2. Recommended version</h2>
+<label for="stable">Version users should run</label>
+<select id="stable"></select>
+<label>Versions with a known problem (users on them are moved to the recommended one)</label>
+<div id="blocked" class="checks"></div>
+
+<h2>3. Notice shown in the app</h2>
+<label for="code">Message</label>
+<select id="code">
+<option value="">No notice</option>
+<option value="update">Please update to a newer version</option>
+<option value="fixed">The problem is fixed in a newer version</option>
+<option value="stay">Stay on this version, a newer one has a problem</option>
+<option value="rollback">This version has a problem, switch to another</option>
+<option value="maintenance">A problem is being fixed, nothing to do</option>
+</select>
+<div class="row">
+<div id="vWrap"><label for="version">Version to use</label><select id="version"></select></div>
+<div id="bWrap"><label for="bad">Version with the problem</label><select id="bad"></select></div>
+</div>
+<div class="preview" id="preview"></div>
+
+<button id="publish" type="button">Publish</button>
+<div id="pubMsg" class="msg"></div>
+
+<h2>4. Tag the current version</h2>
+<p>Create the tag for the version currently in <code>version.json</code> on main. Needed so the app can go back to it later.</p>
+<button id="tag" type="button" class="alt">Tag current main</button>
+<div id="tagMsg" class="msg"></div>
+</section>
+
+<p class="note">Security: this page never stores your token and only talks to api.github.com. Only GitHub accounts with write access to the repository can publish, and the page refuses any login other than the owner. The app reads only <code>status.json</code> from this repository and accepts only known message codes and version numbers.</p>
+</main>
+<script>
+const OWNER = "apolololo", REPO = "spotify-wrapped-pc", API = "https://api.github.com";
+const MESSAGES = {
+  update: "Please update to version {v}: it brings fixes and improvements.",
+  fixed: "The problem is fixed in version {v}. Please update.",
+  stay: "Version {v} is the recommended one. A newer version has a known problem, nothing to do.",
+  rollback: "Version {bad} has a known problem. Please switch to version {v} until it is fixed.",
+  maintenance: "A problem is being fixed. Your data is safe, nothing to do on your side."
+};
+const $ = (id) => document.getElementById(id);
+const okV = (v) => /^\d+\.\d+\.\d+$/.test(String(v || ""));
+const cmp = (a, b) => { const x = a.split(".").map(Number), y = b.split(".").map(Number); for (let i = 0; i < 3; i++) if (x[i] !== y[i]) return y[i] - x[i]; return 0; };
+let token = "", sha = "", current = null, versions = [];
+
+const say = (id, text, kind) => { const n = $(id); n.textContent = text; n.className = "msg" + (kind ? " " + kind : ""); };
+async function gh(path, opts = {}) {
+  const res = await fetch(API + path, { ...opts, headers: { Accept: "application/vnd.github+json", Authorization: "Bearer " + token, ...(opts.body ? { "Content-Type": "application/json" } : {}) } });
+  const data = res.status === 204 ? null : await res.json().catch(() => null);
+  if (!res.ok) throw new Error(data?.message || "GitHub error " + res.status);
+  return data;
+}
+const fill = (select, list, empty) => {
+  select.replaceChildren();
+  if (empty) { const o = document.createElement("option"); o.value = ""; o.textContent = empty; select.append(o); }
+  list.forEach((v) => { const o = document.createElement("option"); o.value = v; o.textContent = "v" + v; select.append(o); });
+};
+function refreshPreview() {
+  const code = $("code").value;
+  $("vWrap").classList.toggle("hidden", !["update", "fixed", "stay", "rollback"].includes(code));
+  $("bWrap").classList.toggle("hidden", code !== "rollback");
+  $("preview").textContent = code ? MESSAGES[code].replace("{v}", $("version").value).replace("{bad}", $("bad").value) : "No notice will be shown.";
+}
+function buildStatus() {
+  const stable = $("stable").value;
+  const blocked = [...document.querySelectorAll("#blocked input:checked")].map((i) => i.value);
+  const code = $("code").value;
+  if (stable && blocked.includes(stable)) throw new Error("The recommended version cannot be blocked.");
+  let notice = null;
+  if (code) {
+    const version = ["update", "fixed", "stay", "rollback"].includes(code) ? $("version").value : "";
+    const bad = code === "rollback" ? $("bad").value : "";
+    if (["update", "fixed", "stay", "rollback"].includes(code) && !okV(version)) throw new Error("Pick a version for this message.");
+    if (code === "rollback" && (!okV(bad) || bad === version)) throw new Error("Pick two different versions.");
+    const same = current?.notice && current.notice.code === code && current.notice.version === version && current.notice.bad === bad;
+    notice = { id: same ? current.notice.id : Number(current?.notice?.id || 0) + 1, code, version, bad };
+  }
+  return { stable, blocked, notice };
+}
+async function load() {
+  const tags = await gh(`/repos/${OWNER}/${REPO}/tags?per_page=100`);
+  versions = tags.map((t) => t.name.replace(/^v/, "")).filter(okV).sort(cmp);
+  const file = await gh(`/repos/${OWNER}/${REPO}/contents/status.json?ref=main`);
+  sha = file.sha;
+  current = JSON.parse(atob(file.content.replace(/\s/g, "")));
+  fill($("stable"), versions, "None (users follow the latest version)");
+  fill($("version"), versions);
+  fill($("bad"), versions);
+  $("blocked").replaceChildren();
+  versions.forEach((v) => {
+    const label = document.createElement("label");
+    const box = document.createElement("input");
+    box.type = "checkbox"; box.value = v;
+    label.append(box, document.createTextNode("v" + v));
+    $("blocked").append(label);
+  });
+  $("stable").value = versions.includes(current.stable) ? current.stable : "";
+  (current.blocked || []).forEach((v) => { const b = document.querySelector(`#blocked input[value="${v}"]`); if (b) b.checked = true; });
+  const n = current.notice;
+  $("code").value = n?.code || "";
+  if (n?.version && versions.includes(n.version)) $("version").value = n.version;
+  if (n?.bad && versions.includes(n.bad)) $("bad").value = n.bad;
+  refreshPreview();
+}
+$("connect").onclick = async () => {
+  token = $("token").value.trim();
+  $("connect").disabled = true;
+  say("loginMsg", "Checking...");
+  try {
+    const me = await gh("/user");
+    if (String(me.login).toLowerCase() !== OWNER) throw new Error("This account is not the repository owner.");
+    const repo = await gh(`/repos/${OWNER}/${REPO}`);
+    if (!repo.permissions?.push) throw new Error("This token cannot write to the repository.");
+    await load();
+    $("token").value = "";
+    $("login").classList.add("hidden");
+    $("panel").classList.remove("hidden");
+  } catch (e) { token = ""; say("loginMsg", e.message, "bad"); }
+  $("connect").disabled = false;
+};
+["code", "version", "bad"].forEach((id) => $(id).addEventListener("change", refreshPreview));
+$("publish").onclick = async () => {
+  $("publish").disabled = true;
+  say("pubMsg", "Publishing...");
+  try {
+    const status = buildStatus();
+    const body = { message: "Status: " + (status.notice ? status.notice.code : "no notice") + ", stable " + (status.stable || "latest"), content: btoa(JSON.stringify(status, null, "\t") + "\n"), sha, branch: "main" };
+    const res = await gh(`/repos/${OWNER}/${REPO}/contents/status.json`, { method: "PUT", body: JSON.stringify(body) });
+    sha = res.content.sha;
+    current = status;
+    say("pubMsg", "Published. Users see it within a few minutes.", "ok");
+  } catch (e) { say("pubMsg", e.message, "bad"); }
+  $("publish").disabled = false;
+};
+$("tag").onclick = async () => {
+  $("tag").disabled = true;
+  say("tagMsg", "Tagging...");
+  try {
+    const file = await gh(`/repos/${OWNER}/${REPO}/contents/version.json?ref=main`);
+    const version = JSON.parse(atob(file.content.replace(/\s/g, ""))).version;
+    if (!okV(version)) throw new Error("Unreadable version.json.");
+    const head = await gh(`/repos/${OWNER}/${REPO}/git/ref/heads/main`);
+    await gh(`/repos/${OWNER}/${REPO}/git/refs`, { method: "POST", body: JSON.stringify({ ref: "refs/tags/v" + version, sha: head.object.sha }) });
+    say("tagMsg", "Tag v" + version + " created.", "ok");
+    await load();
+  } catch (e) { say("tagMsg", e.message, "bad"); }
+  $("tag").disabled = false;
+};
+</script>
+</body>
+</html>

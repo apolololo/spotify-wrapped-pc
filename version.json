@@ -1,13 +1,13 @@
 {
-	"version": "1.1.8",
+	"version": "1.2.0",
 	"changelog": {
 		"en": [
-			"Fixed tracking that could not be turned on when an older copy was also installed",
-			"The newest copy always stays in charge, and a stopped copy hands over to it"
+			"Safety net: if a version has a known problem, the app can go back to a stable one by itself",
+			"Short notices from the author appear in the menu when something needs your attention"
 		],
 		"fr": [
-			"Correction du suivi qui ne pouvait pas être activé quand une ancienne copie était aussi installée",
-			"La copie la plus récente reste toujours aux commandes, et une copie arrêtée lui passe la main"
+			"Filet de sécurité : si une version a un problème connu, l'app peut revenir seule à une version stable",
+			"De courts messages de l'auteur apparaissent dans le menu quand quelque chose demande ton attention"
 		]
 	},
 	"fixes": {

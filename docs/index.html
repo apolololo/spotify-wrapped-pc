@@ -234,6 +234,7 @@ h1{line-height:1.14}
 body.lbopen{overflow:hidden}
 @keyframes lbin{from{opacity:0}to{opacity:1}}
 </style>
+<link rel="alternate" type="text/plain" href="llms.txt" title="llms.txt">
 </head>
 <body>
 <header class="top"><div class="wrap">
@@ -413,7 +414,10 @@ spicetify apply</code><button type="button">Copy</button></div></div>
 <p>Yearly Rewind counts what you play from the moment it is installed, on your <b>desktop</b> Spotify. A brand new install has no history yet, so the menu shows a window saying so. Play a few songs, or open <b>My data</b> and import your Spotify history (the extended streaming history you can request from Spotify). There is no mobile version: Spicetify only runs on Windows, macOS and Linux.</p>
 <p>If something fails, a window shows what happened. Tap <b>Report this problem</b>: the form is already filled in, with the last extension errors. To add Spotify's own console, run <code>spicetify enable-devtools</code>, restart Spotify, press Ctrl+Shift+I (Cmd+Option+I on macOS), open <b>Console</b>, copy the red lines and paste them in the console field of the report.</p></details>
 <details><summary>I installed it twice (Marketplace and manual)</summary>
-<p>Nothing to do. If two copies are found, the newest one runs by itself (the Marketplace one when the versions are equal) and the other stays asleep, so nothing is counted twice and memory is not used twice. You can leave both installed.</p></details>
+<p>Nothing to do. When you accept an update, both copies receive it. If two copies are found, the newest one runs by itself (the Marketplace one when the versions are equal) and the other stays asleep, so nothing is counted twice and memory is not used twice. You can leave both installed.</p></details>
+<details><summary>A version has a known problem</summary>
+<p>If a release turns out to be faulty, the app can go back to the last stable version by itself, and a short notice appears in the menu. You do not need to do anything. The recommended version is always on the <a href="status.html">status page</a>. Your data is never touched.</p>
+</details>
 <details><summary>Spotify updated and the Yearly Rewind button disappeared</summary><p>Spotify updates reset Spicetify. Run this in a terminal, then reopen Spotify:</p>
 <div class="cmd"><code>spicetify backup apply</code><button type="button">Copy</button></div>
 <p>If it fails, run <code>spicetify update</code> then <code>spicetify restore backup apply</code>. Your data is not affected.</p></details>

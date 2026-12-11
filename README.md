@@ -2,6 +2,7 @@
 
 # Yearly Rewind: Wrapped for Spotify on PC
 
+## What is this
 Yearly Rewind is a [Spicetify](https://spicetify.app) extension that tracks your music, podcasts and audiobooks and turns it into **listening stats** and an animated **Wrapped-style year in review**, any time of the year: minutes listened, top artists, top songs, top albums, genres and a shareable card.
 
 Website: [apolololo.github.io/spotify-wrapped-pc](https://apolololo.github.io/spotify-wrapped-pc/)
@@ -65,6 +66,11 @@ It only resets the stored file permissions. Your history and backup files are no
 
 Other options in **My data**: change the folder, merge another folder, and import your Spotify history (request it from [your Spotify privacy page](https://www.spotify.com/account/privacy/), then import the `.json` files). After reinstalling, turn on the backup and pick the same folder to get your history back.
 
+## How it works
+- While Spotify runs, the extension counts what you listen to and stores it on your computer. Nothing is calculated until you open your Rewind.
+- You open the Rewind from the round button in Spotify's top bar, any day of the year.
+- Your data is backed up to a folder you choose, so you can reinstall or move to another computer without losing it.
+
 ## Features
 - Music, podcasts and audiobooks, counted separately (podcast and audiobook detection depends on what Spotify reports).
 - Animated stories: top artists, songs, albums, genres, calendar, habits and a summary, plus a shareable image.
@@ -80,6 +86,9 @@ Click the bug button at the top right of the menu. The form fills in your versio
 
 ## Installed twice?
 Nothing to do. If both the Marketplace and manual copies are found, the newest one runs by itself (the Marketplace one when versions are equal) and the other stays asleep.
+
+## A version has a problem?
+If a release is faulty, the app can go back to a stable version by itself, and short notices appear in the menu. The current recommended version is on the [status page](https://apolololo.github.io/spotify-wrapped-pc/status.html). Your data is never touched.
 
 ## Turn off or remove
 Marketplace install: use the Marketplace. Otherwise run (then Spotify restarts):

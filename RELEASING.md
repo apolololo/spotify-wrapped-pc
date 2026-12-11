@@ -10,6 +10,16 @@ The Marketplace loads `yearly-rewind.js` directly (see `manifest.json`), so ther
 
 To test locally, copy `yearly-rewind.js` into the Spicetify `Extensions` folder and run `spicetify apply`; no release is needed.
 
+## Safety net (status.json and tags)
+The app reads `status.json` from `main` (about every 4 hours and at each launch). It holds the recommended version, the versions with a known problem and one pre-recorded notice. Only these fixed codes are accepted: `update`, `fixed`, `stay`, `rollback`, `maintenance`.
+
+1. For every release, create a git tag `vX.Y.Z` (same as the version). The app uses the tag to go back to that exact code. The admin page has a **Tag current main** button.
+2. If a release is faulty: open `https://apolololo.github.io/spotify-wrapped-pc/admin.html`, sign in with a fine-grained GitHub token (Contents: read and write, this repository only), set the recommended version to the last good one, tick the faulty version under "known problem", choose a message and publish. Users on the faulty version switch back automatically, and nobody is offered the faulty version again.
+3. Also `git revert` the faulty commit on `main` when you can: the Marketplace and the install commands load `main` directly.
+4. When the fix is released and tagged, set the recommended version to the new one and untick the faulty version.
+
+Limits: copies older than 1.2.0 do not read `status.json`. A copy whose startup itself crashes cannot protect itself, only a stored override is dropped after repeated failed starts. Free text cannot be sent, and only accounts with write access to the repository can publish.
+
 ## Data compatibility rules
 - Never rename the database `yearly-rewind` or its stores, and never delete records during an upgrade.
 - Only add fields; unknown fields must be kept as they are.

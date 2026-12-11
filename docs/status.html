@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Yearly Rewind status</title>
+<meta name="description" content="Recommended version of Yearly Rewind and current notice from the author.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src https://raw.githubusercontent.com; img-src 'self' data:;">
+<style>
+:root{--ok:#4cf08a;--warn:#ffc542;--bad:#ff6b6b;--bg:#09070f;--ink:#fff;--mute:rgba(255,255,255,.72);--line:rgba(255,255,255,.14)}
+*{box-sizing:border-box;margin:0}
+html{color-scheme:dark}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 "Segoe UI Variable Display","Segoe UI",Inter,system-ui,sans-serif;min-height:100vh;background-image:radial-gradient(70% 50% at 8% 0%,rgba(124,58,237,.28),transparent 72%),radial-gradient(60% 45% at 96% 8%,rgba(24,200,230,.18),transparent 70%);background-repeat:no-repeat}
+main{width:min(640px,100% - 40px);margin:0 auto;padding:64px 0 80px}
+a{color:var(--ok)}
+.kick{font-weight:800;letter-spacing:.16em;text-transform:uppercase;font-size:12px;color:var(--ok)}
+h1{font-size:clamp(28px,5vw,40px);line-height:1.1;letter-spacing:-.02em;margin:10px 0 28px}
+.row{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:16px 0;border-top:1px solid var(--line)}
+.row:last-of-type{border-bottom:1px solid var(--line)}
+.row span{color:var(--mute);font-size:14px}
+.row b{font-size:20px}
+.notice{margin:28px 0 8px;padding:4px 0 4px 16px;border-left:3px solid var(--warn)}
+.notice.urgent{border-left-color:var(--bad)}
+.notice.calm{border-left-color:var(--ok)}
+.notice small{display:block;font-weight:800;letter-spacing:.12em;text-transform:uppercase;font-size:11px;color:var(--mute);margin-bottom:4px}
+.muted{color:var(--mute);font-size:14px;margin-top:24px}
+</style>
+</head>
+<body>
+<main>
+<div class="kick">Yearly Rewind</div>
+<h1>Version status</h1>
+<div class="row"><span>Recommended version</span><b id="stable">...</b></div>
+<div class="row"><span>Versions with a known problem</span><b id="blocked">...</b></div>
+<div id="notice"></div>
+<p class="muted">Nothing to do if you use the recommended version. To update, use the install command from the <a href="./#install">install guide</a> or the update popup in the app. Your data is never touched. <a href="https://github.com/apolololo/spotify-wrapped-pc/issues">Report a problem</a>.</p>
+</main>
+<script>
+const MESSAGES = {
+  update: "Please update to version {v}: it brings fixes and improvements.",
+  fixed: "The problem is fixed in version {v}. Please update.",
+  stay: "Version {v} is the recommended one. A newer version has a known problem, nothing to do.",
+  rollback: "Version {bad} has a known problem. Please switch to version {v} until it is fixed.",
+  maintenance: "A problem is being fixed. Your data is safe, nothing to do on your side."
+};
+const ok = (v) => /^\d+\.\d+\.\d+$/.test(String(v || ""));
+const set = (id, text) => { document.getElementById(id).textContent = text; };
+fetch("https://raw.githubusercontent.com/apolololo/spotify-wrapped-pc/main/status.json?t=" + Math.floor(Date.now() / 60000), { cache: "no-store" })
+  .then((r) => { if (!r.ok) throw 0; return r.json(); })
+  .then((s) => {
+    set("stable", ok(s.stable) ? "v" + s.stable : "latest");
+    const blocked = Array.isArray(s.blocked) ? s.blocked.filter(ok) : [];
+    set("blocked", blocked.length ? blocked.map((v) => "v" + v).join(", ") : "none");
+    const n = s.notice;
+    if (!n || !MESSAGES[n.code]) return;
+    const box = document.createElement("div");
+    box.className = "notice" + (n.code === "rollback" ? " urgent" : n.code === "stay" || n.code === "maintenance" ? "" : " calm");
+    const label = document.createElement("small");
+    label.textContent = "Notice from the author";
+    const text = document.createElement("div");
+    text.textContent = MESSAGES[n.code].replace("{v}", ok(n.version) ? n.version : "").replace("{bad}", ok(n.bad) ? n.bad : "");
+    box.append(label, text);
+    document.getElementById("notice").append(box);
+  })
+  .catch(() => { set("stable", "unavailable"); set("blocked", "unavailable"); });
+</script>
+</body>
+</html>

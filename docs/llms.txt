@@ -1,0 +1,27 @@
+# Yearly Rewind: Wrapped for Spotify on PC
+
+> Yearly Rewind is a free Spicetify extension that turns your Spotify listening on a Windows, macOS or Linux computer into stats and an animated Wrapped-style year in review, available any day of the year. It tracks music, podcasts and audiobooks, keeps data on your own computer, and needs no account. It is not affiliated with Spotify. There is no mobile version, because Spicetify only runs on desktop.
+
+## Install
+- Requires the desktop Spotify app from spotify.com (not the Microsoft Store or Snap version) and Spicetify (https://spicetify.app).
+- Easiest: open the Spicetify Marketplace inside Spotify, go to Extensions, search "Yearly Rewind", click Install.
+- One command, Windows PowerShell: `irm https://raw.githubusercontent.com/apolololo/spotify-wrapped-pc/main/tools/install.ps1 | iex`
+- One command, macOS and Linux: `curl -fsSL https://raw.githubusercontent.com/apolololo/spotify-wrapped-pc/main/tools/install.sh | bash`
+- After install, a round button appears in Spotify's top bar. Click it, choose a language and a backup folder.
+
+## What it does
+- Top artists, songs, albums and genres, total minutes, first song of the year, best streak, listening habits.
+- Animated stories, a shareable image, a listening-age and music-personality summary.
+- Music, podcasts and audiobooks are counted separately.
+- Each year runs from January 1 to December 31; you can watch the current year at any time.
+- Six languages: French, English, Spanish, Portuguese (Brazil), German, Hindi.
+- Private by design: data stays in a folder you choose, no server, no tracking. Genres use MusicBrainz.
+
+## Links
+- Website and full install guide: https://apolololo.github.io/spotify-wrapped-pc/
+- Source and issues: https://github.com/apolololo/spotify-wrapped-pc
+- Version status: https://apolololo.github.io/spotify-wrapped-pc/status.html
+- Author: https://x.com/justttapo
+
+## License
+All rights reserved. Free to use and to share the link; no modification, republishing or selling.

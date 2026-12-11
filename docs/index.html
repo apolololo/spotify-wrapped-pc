@@ -387,7 +387,7 @@ body.lbopen{overflow:hidden}
 <p class="label">Update</p>
 <p>You do nothing. The extension checks this repository and a popup shows what is new. Nothing is installed until you click <b>Update</b>, and your data is kept. To force a reinstall, run the one-command install again.</p>
 <p class="label">Installed it two ways by mistake?</p>
-<p>You can install from the Marketplace even if the manual file is there. The newest copy runs by itself and the other stays asleep, so nothing is counted twice.</p>
+<p>Remove the manual file first (see Help below), then keep only the Marketplace one. Two copies would count your listens twice.</p>
 </div></div>
 </div>
 </div></section>
@@ -412,8 +412,12 @@ spicetify apply</code><button type="button">Copy</button></div></div>
 <details><summary>Nothing happens when I open my Rewind</summary>
 <p>Yearly Rewind counts what you play from the moment it is installed, on your <b>desktop</b> Spotify. A brand new install has no history yet, so the menu shows a window saying so. Play a few songs, or open <b>My data</b> and import your Spotify history (the extended streaming history you can request from Spotify). There is no mobile version: Spicetify only runs on Windows, macOS and Linux.</p>
 <p>If something fails, a window shows what happened. Tap <b>Report this problem</b>: the form is already filled in, with the last extension errors. To add Spotify's own console, run <code>spicetify enable-devtools</code>, restart Spotify, press Ctrl+Shift+I (Cmd+Option+I on macOS), open <b>Console</b>, copy the red lines and paste them in the console field of the report.</p></details>
-<details><summary>I installed it twice (Marketplace and manual)</summary>
-<p>Nothing to do. If two copies are found, the newest one runs by itself (the Marketplace one when the versions are equal) and the other stays asleep, so nothing is counted twice and memory is not used twice. You can leave both installed.</p></details>
+<details><summary>Yearly Rewind is installed twice (Marketplace and manual)</summary>
+<p>The extension is installed from the Marketplace <b>and</b> as a file in your Extensions folder.</p>
+<ul><li><b>The extension keeps working</b> whichever versions you have. The newest copy runs and the older one steps aside. With the same version, the Marketplace copy wins, because it stays up to date by itself.</li>
+<li><b>A red button</b> at the top of the menu opens Settings. It shows both versions and the commands to remove one copy. Your history is never touched.</li>
+<li><b>Keep the Marketplace (recommended):</b> paste the shown command in a terminal. It deletes the manual file. Do not uninstall from the Marketplace.</li>
+<li><b>Keep the manual copy:</b> remove Yearly Rewind in the Marketplace, <b>Installed</b> tab, then paste the install command shown in the menu. It replaces any old file with the latest version.</li></ul><img class="shot" src="site/conflict.webp" alt="Red button and commands shown when Yearly Rewind is installed twice" width="780" height="660" loading="lazy"></details>
 <details><summary>Spotify updated and the Yearly Rewind button disappeared</summary><p>Spotify updates reset Spicetify. Run this in a terminal, then reopen Spotify:</p>
 <div class="cmd"><code>spicetify backup apply</code><button type="button">Copy</button></div>
 <p>If it fails, run <code>spicetify update</code> then <code>spicetify restore backup apply</code>. Your data is not affected.</p></details>

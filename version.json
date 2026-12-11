@@ -1,15 +1,13 @@
 {
-	"version": "1.1.7",
+	"version": "1.1.6",
 	"changelog": {
 		"en": [
-			"Installed twice? Nothing to do: the newest copy runs by itself (the Marketplace one on equal versions) and the other stays asleep",
-			"Fixed the Marketplace install being detected as manual",
+			"Installed twice: the newest copy takes over and the older one steps aside, nothing is blocked",
 			"Commands match your system and say where to run them",
 			"Close buttons stay visible in every popup, and a clearer colour code: green OK, yellow update, red problem"
 		],
 		"fr": [
-			"Installée deux fois ? Rien à faire : la copie la plus récente tourne toute seule (celle du Marketplace à version égale) et l'autre reste endormie",
-			"Correction de l'installation Marketplace détectée comme manuelle",
+			"Installée deux fois : la copie la plus récente prend la main et l'ancienne s'efface, rien n'est bloqué",
 			"Les commandes correspondent à ton système et disent où les lancer",
 			"Boutons fermer toujours visibles dans chaque fenêtre, et un code couleurs plus clair : vert OK, jaune mise à jour, rouge problème"
 		]

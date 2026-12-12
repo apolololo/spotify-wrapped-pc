@@ -1,6 +1,6 @@
 // NAME: Yearly Rewind - Wrapped for PC
 // DESCRIPTION: Listening stats and an animated year-in-review for Spotify. Not affiliated with Spotify.
-// VERSION: 1.2.2
+// VERSION: 1.2.3
 // AUTHOR: justttapo (https://x.com/justttapo)
 // SOURCE: https://github.com/apolololo/spotify-wrapped-pc
 // Copyright (c) 2026 justttapo (apolololo). All rights reserved. See LICENSE.
@@ -12,7 +12,7 @@
 		setTimeout(yearlyRewind, 300);
 		return;
 	}
-	const VERSION = "1.2.2";
+	const VERSION = "1.2.3";
 	const isNewerVersion = (a, b) => {
 		const x = String(a).split(".").map(Number), y = String(b).split(".").map(Number);
 		for (let k = 0; k < 3; k++) { if ((x[k] || 0) !== (y[k] || 0)) return (x[k] || 0) > (y[k] || 0); }
@@ -76,13 +76,10 @@
 	const RAW_URL = "https://raw.githubusercontent.com/apolololo/spotify-wrapped-pc/main/";
 	const RELEASE = {
 		version: VERSION,
-		changelog: {
-			en: ["Release notes are now colour-coded: purple for new features, orange for bug fixes"],
-			fr: ["Les notes de version sont maintenant en couleurs : violet pour les nouveautés, orange pour les corrections"],
-		},
+		changelog: { en: [], fr: [] },
 		fixes: {
-			en: ["The Spotify window can be moved while a menu is open, including after resizing", "Popup headers blend better with the window"],
-			fr: ["La fenêtre Spotify peut être déplacée quand un menu est ouvert, même après un redimensionnement", "Les en-têtes des fenêtres se fondent mieux dans la fenêtre"],
+			en: ["Popup headers are now part of the window: compact, flush with its edges, and the content slides under them"],
+			fr: ["Les en-têtes des fenêtres font maintenant partie de la fenêtre : compacts, collés aux bords, et le contenu glisse dessous"],
 		},
 	};
 
@@ -1751,15 +1748,15 @@ a.yr-primary,a.yr-primary:hover{color:#04210f}
 .yr-cchoice ol{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:4px;font-size:13px;line-height:1.45;color:rgba(255,255,255,.85)}
 .yr-cdont{color:#ff9db0}
 .yr-locked .yr-tabs{box-shadow:inset 0 -3px 0 #ff5e7a}
-.yr-notesdlg{align-items:stretch;text-align:left;width:min(540px,92vw);padding:0 26px 26px;gap:12px}
-.yr-dialog:has(>.yr-dbar){padding-top:0}
-.yr-dbar{position:sticky;top:0;z-index:8;align-self:stretch;flex:none;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px;margin:0 calc(var(--yr-px,30px) * -1) -4px;padding:8px 12px 8px 22px;border-bottom:1px solid transparent;transition:background .2s ease,border-color .2s ease}
-.yr-dbar.on{background:rgba(18,16,28,.9);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom-color:rgba(255,255,255,.07)}
-.yr-dbar-title{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px;font-weight:800;color:#fff;opacity:0;transition:opacity .2s ease}
-.yr-dbar.on .yr-dbar-title{opacity:1}
+.yr-notesdlg{align-items:stretch;text-align:left;width:min(540px,92vw);padding:30px 26px 26px;gap:12px}
+.yr-dialog:has(>.yr-dbar){overflow:hidden}
+.yr-dbar{position:relative;z-index:2;flex:none;align-self:stretch;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:54px;padding:8px 10px 8px 24px;border-bottom:1px solid transparent;text-align:left;transition:border-color .2s ease}
+.yr-dbar.on{border-bottom-color:rgba(255,255,255,.1)}
+.yr-dbar.solo{position:absolute;top:0;right:0;left:auto;align-self:auto;min-height:0;padding:10px;border:0;z-index:3}
+.yr-dbar-title{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:17px;font-weight:800;color:#fff}
 .yr-dbar .yr-dx{position:static;margin-left:auto;flex:none}
-.yr-notesdlg{--yr-px:26px}
-.yr-dialog:has(>.yr-dbar)>h2:first-of-type{margin-top:0}
+.yr-dbody{flex:1 1 auto;min-height:0;align-self:stretch;overflow:auto;display:flex;flex-direction:column;overscroll-behavior:contain}
+
 .yr-overlay{-webkit-app-region:drag}
 .yr-overlay *{-webkit-app-region:no-drag}
 .yr-overlay .yr-confirm{-webkit-app-region:drag}
@@ -1828,12 +1825,23 @@ a.yr-primary,a.yr-primary:hover{color:#04210f}
 		const label = el("span", { class: "yr-dbar-title" });
 		const x = withIcon(el("button", { type: "button", class: "yr-dx", "aria-label": t("Fermer", "Close"), title: t("Fermer", "Close"), onclick: onClose }), CROSS);
 		const bar = div("yr-dbar", label, x);
-		setTimeout(() => {
+		queueMicrotask(() => {
 			const host = bar.parentNode;
-			if (!host) return;
-			label.textContent = (host.querySelector(":scope>h2,:scope>h3")?.textContent || "").slice(0, 48);
-			host.addEventListener("scroll", () => bar.classList.toggle("on", host.scrollTop > 16), { passive: true });
-		}, 0);
+			if (!host || host.querySelector(":scope>.yr-dbody")) return;
+			const cs = getComputedStyle(host);
+			const body = div("yr-dbody");
+			body.style.gap = cs.rowGap;
+			body.style.alignItems = cs.alignItems;
+			body.style.textAlign = cs.textAlign;
+			const heading = host.querySelector(":scope>h2,:scope>h3,:scope>*:not(.yr-dbar)>h2:first-child,:scope>*:not(.yr-dbar)>h3:first-child");
+			body.style.padding = `${heading ? "4px" : cs.paddingTop} ${cs.paddingRight} ${cs.paddingBottom} ${cs.paddingLeft}`;
+			if (heading) { label.textContent = heading.textContent; heading.remove(); } else bar.classList.add("solo");
+			[...host.children].forEach((c) => { if (c !== bar) body.append(c); });
+			host.style.padding = "0";
+			host.style.gap = "0";
+			host.append(body);
+			body.addEventListener("scroll", () => bar.classList.toggle("on", body.scrollTop > 2), { passive: true });
+		});
 		return bar;
 	}
 

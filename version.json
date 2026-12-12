@@ -1,21 +1,15 @@
 {
-	"version": "1.2.2",
+	"version": "1.2.3",
 	"changelog": {
-		"en": [
-			"Release notes are now colour-coded: purple for new features, orange for bug fixes"
-		],
-		"fr": [
-			"Les notes de version sont maintenant en couleurs : violet pour les nouveautés, orange pour les corrections"
-		]
+		"en": [],
+		"fr": []
 	},
 	"fixes": {
 		"en": [
-			"The Spotify window can be moved while a menu is open, including after resizing",
-			"Popup headers blend better with the window"
+			"Popup headers are now part of the window: compact, flush with its edges, and the content slides under them"
 		],
 		"fr": [
-			"La fenêtre Spotify peut être déplacée quand un menu est ouvert, même après un redimensionnement",
-			"Les en-têtes des fenêtres se fondent mieux dans la fenêtre"
+			"Les en-têtes des fenêtres font maintenant partie de la fenêtre : compacts, collés aux bords, et le contenu glisse dessous"
 		]
 	},
 	"pending": {

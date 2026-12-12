@@ -1,6 +1,6 @@
 // NAME: Yearly Rewind - Wrapped for PC
 // DESCRIPTION: Listening stats and an animated year-in-review for Spotify. Not affiliated with Spotify.
-// VERSION: 1.2.1
+// VERSION: 1.2.2
 // AUTHOR: justttapo (https://x.com/justttapo)
 // SOURCE: https://github.com/apolololo/spotify-wrapped-pc
 // Copyright (c) 2026 justttapo (apolololo). All rights reserved. See LICENSE.
@@ -12,7 +12,7 @@
 		setTimeout(yearlyRewind, 300);
 		return;
 	}
-	const VERSION = "1.2.1";
+	const VERSION = "1.2.2";
 	const isNewerVersion = (a, b) => {
 		const x = String(a).split(".").map(Number), y = String(b).split(".").map(Number);
 		for (let k = 0; k < 3; k++) { if ((x[k] || 0) !== (y[k] || 0)) return (x[k] || 0) > (y[k] || 0); }
@@ -77,10 +77,13 @@
 	const RELEASE = {
 		version: VERSION,
 		changelog: {
-			en: ["The Spotify window can be moved while a menu is open", "Popup headers stay pinned while you scroll", "Better protection against duplicate copies and other extensions"],
-			fr: ["La fenêtre Spotify peut être déplacée quand un menu est ouvert", "Les en-têtes des fenêtres restent fixes pendant le défilement", "Meilleure protection contre les doublons et les autres extensions"],
+			en: ["Release notes are now colour-coded: purple for new features, orange for bug fixes"],
+			fr: ["Les notes de version sont maintenant en couleurs : violet pour les nouveautés, orange pour les corrections"],
 		},
-		fixes: { en: [], fr: [] },
+		fixes: {
+			en: ["The Spotify window can be moved while a menu is open, including after resizing", "Popup headers blend better with the window"],
+			fr: ["La fenêtre Spotify peut être déplacée quand un menu est ouvert, même après un redimensionnement", "Les en-têtes des fenêtres se fondent mieux dans la fenêtre"],
+		},
 	};
 
 	const APP_KEY = "yearly-rewind:app";
@@ -793,7 +796,7 @@
 			const writable = await (await target.getFileHandle(name, { create: true })).createWritable();
 			await writable.write("ok");
 			await writable.close();
-			await target.removeEntry(name);
+			try { await target.removeEntry(name); } catch (e) { if (e?.name !== "NoModificationAllowedError" && e?.name !== "InvalidModificationError") throw e; }
 			return "ok";
 		} catch (e) {
 			log.warn("[Rewind] access test", e);
@@ -1109,8 +1112,14 @@
 .yr-confirm{position:absolute;inset:0;z-index:5;display:flex;align-items:center;justify-content:center;background:rgba(8,6,14,.72);backdrop-filter:blur(10px);border-radius:inherit}
 .yr-confirm .yr-dialog{max-width:92%;max-height:94%}
 .yr-changes{align-self:stretch;padding:12px 14px;text-align:left;font-size:13px;line-height:1.6;border-radius:16px;background:rgba(255,255,255,.08);max-height:34vh;overflow:auto;flex:none}
-.yr-changes h3{margin:0;font-size:13px;color:#ffc542}
-.yr-changes ul{margin:4px 0 8px;padding-left:18px}
+.yr-changes{display:flex;flex-direction:column;gap:16px}
+.yr-chg{display:grid;grid-template-columns:104px minmax(0,1fr);gap:12px;align-items:start;--c:#b69cff;--cb:rgba(182,156,255,.16)}
+.yr-chg.fix{--c:#ffa14a;--cb:rgba(255,161,74,.16)}
+.yr-kind{justify-self:start;padding:3px 11px;border-radius:999px;font-size:11px;font-weight:800;letter-spacing:.04em;line-height:1.5;white-space:nowrap;color:var(--c);background:var(--cb)}
+.yr-rail{list-style:none;margin:0;padding:0 0 0 20px;position:relative;display:flex;flex-direction:column;gap:12px}
+.yr-rail::before{content:"";position:absolute;left:3px;top:.75em;bottom:.75em;width:1px;background:var(--c);opacity:.35}
+.yr-rail li{position:relative}
+.yr-rail li::before{content:"";position:absolute;left:-20px;top:.5em;width:7px;height:7px;border-radius:50%;background:var(--c)}
 .yr-foot{flex:none;display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:12px;min-height:34px}
 .yr-version{background:none;border:0;padding:0;color:rgba(235,235,245,.55);font:600 12px inherit;font-family:inherit;cursor:pointer}
 .yr-version:hover{color:#fff;text-decoration:underline}
@@ -1745,19 +1754,17 @@ a.yr-primary,a.yr-primary:hover{color:#04210f}
 .yr-notesdlg{align-items:stretch;text-align:left;width:min(540px,92vw);padding:0 26px 26px;gap:12px}
 .yr-dialog:has(>.yr-dbar){padding-top:0}
 .yr-dbar{position:sticky;top:0;z-index:8;align-self:stretch;flex:none;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px;margin:0 calc(var(--yr-px,30px) * -1) -4px;padding:8px 12px 8px 22px;border-bottom:1px solid transparent;transition:background .2s ease,border-color .2s ease}
-.yr-dbar.on{background:rgba(31,32,39,.97);border-bottom-color:rgba(255,255,255,.1)}
+.yr-dbar.on{background:rgba(18,16,28,.9);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom-color:rgba(255,255,255,.07)}
 .yr-dbar-title{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px;font-weight:800;color:#fff;opacity:0;transition:opacity .2s ease}
 .yr-dbar.on .yr-dbar-title{opacity:1}
 .yr-dbar .yr-dx{position:static;margin-left:auto;flex:none}
 .yr-notesdlg{--yr-px:26px}
 .yr-dialog:has(>.yr-dbar)>h2:first-of-type{margin-top:0}
-.yr-overlay,.yr-overlay *:not(.yr-drag){-webkit-app-region:no-drag}
-.yr-drag{position:fixed;top:0;left:0;right:0;height:52px;-webkit-app-region:drag}
+.yr-overlay{-webkit-app-region:drag}
+.yr-overlay *{-webkit-app-region:no-drag}
+.yr-overlay .yr-confirm{-webkit-app-region:drag}
 .yr-notesdlg h2{font-size:20px;line-height:1.25;margin-top:0}
 .yr-notesdlg .yr-changes{max-height:none;overflow:visible;background:none;padding:0;font-size:14px;line-height:1.55}
-.yr-notesdlg .yr-changes h3{margin:6px 0 4px;font-size:12px;letter-spacing:.12em;text-transform:uppercase}
-.yr-notesdlg .yr-changes ul{margin:0 0 6px;padding-left:20px;display:flex;flex-direction:column;gap:8px}
-.yr-notesdlg .yr-changes li::marker{color:#ffc542}
 .yr-dupnote{align-self:stretch;text-align:left;background:rgba(255,107,107,.12);border:0;border-left:3px solid #ff6b6b;border-radius:0 8px 8px 0;padding:8px 12px;color:#ff9a9a;font:700 12.5px inherit;font-family:inherit;cursor:pointer}
 .yr-dupnote:hover{text-decoration:underline}
 .yr-adv.urgent{border:1px solid #ff6b6b;background:rgba(255,107,107,.1)}
@@ -1833,7 +1840,7 @@ a.yr-primary,a.yr-primary:hover{color:#04210f}
 	function openOverlay(content, onKey, onClose, { locked = false } = {}) {
 		closeCurrent?.();
 		document.querySelectorAll(".yr-overlay").forEach((o) => o.remove());
-		const overlay = div("yr-overlay", div("yr-drag"), content);
+		const overlay = div("yr-overlay", content);
 		overlay.setAttribute("role", "dialog");
 		overlay.setAttribute("aria-modal", "true");
 		if (!locked && content.classList?.contains("yr-dialog") && !/yr-(loading|setup)/.test(content.className) && !content.querySelector(":scope>.yr-dbar")) content.prepend(dialogBar(() => close()));
@@ -3451,11 +3458,11 @@ a.yr-primary,a.yr-primary:hover{color:#04210f}
 
 	const releaseInfo = async () => JSON.parse(await fetchText(RAW_URL + "version.json"));
 	function releaseNotes(info) {
-		const section = (title, entries) => {
+		const group = (kind, title, entries) => {
 			const lines = entries?.[lang] || entries?.en || [];
-			return lines.length ? [el("h3", {}, title), el("ul", {}, lines.map((line) => el("li", {}, String(line))))] : [];
+			return lines.length ? div("yr-chg " + kind, el("span", { class: "yr-kind" }, title), el("ul", { class: "yr-rail" }, lines.map((line) => el("li", {}, String(line))))) : null;
 		};
-		return div("yr-changes", section(t("Nouveautés", "What's new"), info.changelog), section(t("Corrections", "Bug fixes"), info.fixes));
+		return div("yr-changes", group("new", t("Nouveautés", "What's new"), info.changelog), group("fix", t("Corrections", "Bug fixes"), info.fixes));
 	}
 
 	const ownBuild = () => hashText(String(yearlyRewind).replace(/\r\n/g, "\n"));

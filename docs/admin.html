@@ -20,9 +20,15 @@ input,select{width:100%;padding:11px 12px;border-radius:10px;border:1px solid va
 button{margin-top:16px;padding:11px 20px;border-radius:999px;border:0;font:800 14px inherit;font-family:inherit;cursor:pointer;background:var(--ok);color:#06210f}
 button.alt{background:rgba(255,255,255,.1);color:var(--ink)}
 button:disabled{opacity:.5;cursor:default}
-.checks{display:flex;flex-wrap:wrap;gap:8px 18px}
-.checks label{display:flex;gap:8px;align-items:center;margin:0;font-weight:600}
-.checks input{width:auto}
+.v{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:10px 0;border-top:1px solid var(--line)}
+.v:last-child{border-bottom:1px solid var(--line)}
+.v b{font-size:16px}
+.seg{display:flex;gap:4px}
+.seg button{margin:0;padding:6px 14px;font-size:13px;background:rgba(255,255,255,.08);color:var(--mute)}
+.seg button.on{color:#06210f;background:#c9c9d2}
+.seg button.on.rec{background:var(--ok)}
+.seg button.on.bad{background:var(--bad);color:#2a0707}
+.quick{display:flex;gap:10px;flex-wrap:wrap}
 .preview{margin-top:16px;padding:4px 0 4px 14px;border-left:3px solid var(--warn);min-height:24px}
 .msg{margin-top:14px;font-weight:700}
 .msg.bad{color:var(--bad)}
@@ -45,10 +51,8 @@ button:disabled{opacity:.5;cursor:default}
 
 <section id="panel" class="hidden">
 <h2>Version</h2>
-<label for="stable">Recommended</label>
-<select id="stable"></select>
-<label>Faulty</label>
-<div id="blocked" class="checks"></div>
+<div id="vlist"></div>
+<div class="quick"><button id="rollback" type="button" class="alt">Roll back latest</button><button id="reset" type="button" class="alt">Clear all</button></div>
 
 <h2>Notice</h2>
 <label for="code">Message</label>
@@ -96,11 +100,40 @@ async function gh(path, opts = {}) {
   if (!res.ok) throw new Error(data?.message || "GitHub error " + res.status);
   return data;
 }
-const fill = (select, list, empty) => {
+const fill = (select, list) => {
   select.replaceChildren();
-  if (empty) { const o = document.createElement("option"); o.value = ""; o.textContent = empty; select.append(o); }
   list.forEach((v) => { const o = document.createElement("option"); o.value = v; o.textContent = "v" + v; select.append(o); });
 };
+const view = { stable: "", blocked: new Set() };
+function paintVersions() {
+  const box = $("vlist");
+  box.replaceChildren();
+  versions.forEach((v) => {
+    const row = document.createElement("div");
+    row.className = "v";
+    const name = document.createElement("b");
+    name.textContent = "v" + v;
+    const seg = document.createElement("div");
+    seg.className = "seg";
+    [["ok", "Normal"], ["rec", "Recommended"], ["bad", "Faulty"]].forEach(([key, label]) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.textContent = label;
+      const now = view.blocked.has(v) ? "bad" : view.stable === v ? "rec" : "ok";
+      btn.className = key + (now === key ? " on" : "");
+      btn.onclick = () => {
+        view.blocked.delete(v);
+        if (view.stable === v) view.stable = "";
+        if (key === "rec") view.stable = v;
+        if (key === "bad") view.blocked.add(v);
+        paintVersions();
+      };
+      seg.append(btn);
+    });
+    row.append(name, seg);
+    box.append(row);
+  });
+}
 function refreshPreview() {
   const code = $("code").value;
   $("vWrap").classList.toggle("hidden", !["update", "fixed", "stay", "rollback"].includes(code));
@@ -108,8 +141,8 @@ function refreshPreview() {
   $("preview").textContent = code ? MESSAGES[code].replace("{v}", $("version").value).replace("{bad}", $("bad").value) : "No notice will be shown.";
 }
 function buildStatus() {
-  const stable = $("stable").value;
-  const blocked = [...document.querySelectorAll("#blocked input:checked")].map((i) => i.value);
+  const stable = view.stable;
+  const blocked = [...view.blocked];
   const code = $("code").value;
   if (stable && blocked.includes(stable)) throw new Error("The recommended version cannot be blocked.");
   let notice = null;
@@ -129,19 +162,11 @@ async function load() {
   const file = await gh(`/repos/${OWNER}/${REPO}/contents/status.json?ref=main`);
   sha = file.sha;
   current = JSON.parse(atob(file.content.replace(/\s/g, "")));
-  fill($("stable"), versions, "None (users follow the latest version)");
   fill($("version"), versions);
   fill($("bad"), versions);
-  $("blocked").replaceChildren();
-  versions.forEach((v) => {
-    const label = document.createElement("label");
-    const box = document.createElement("input");
-    box.type = "checkbox"; box.value = v;
-    label.append(box, document.createTextNode("v" + v));
-    $("blocked").append(label);
-  });
-  $("stable").value = versions.includes(current.stable) ? current.stable : "";
-  (current.blocked || []).forEach((v) => { const b = document.querySelector(`#blocked input[value="${v}"]`); if (b) b.checked = true; });
+  view.stable = versions.includes(current.stable) ? current.stable : "";
+  view.blocked = new Set((current.blocked || []).filter((v) => versions.includes(v)));
+  paintVersions();
   const n = current.notice;
   $("code").value = n?.code || "";
   if (n?.version && versions.includes(n.version)) $("version").value = n.version;
@@ -164,6 +189,19 @@ $("connect").onclick = async () => {
   } catch (e) { token = ""; say("loginMsg", e.message, "bad"); }
   $("connect").disabled = false;
 };
+$("rollback").onclick = () => {
+  if (versions.length < 2) return;
+  const latest = versions[0], before = versions.find((v) => v !== latest && !view.blocked.has(v));
+  if (!before) return;
+  view.blocked.add(latest);
+  view.stable = before;
+  $("code").value = "rollback";
+  $("version").value = before;
+  $("bad").value = latest;
+  paintVersions();
+  refreshPreview();
+};
+$("reset").onclick = () => { view.stable = ""; view.blocked = new Set(); $("code").value = ""; paintVersions(); refreshPreview(); };
 ["code", "version", "bad"].forEach((id) => $(id).addEventListener("change", refreshPreview));
 $("publish").onclick = async () => {
   $("publish").disabled = true;

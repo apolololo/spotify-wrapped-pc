@@ -1,20 +1,22 @@
 {
-	"version": "1.2.1",
+	"version": "1.2.2",
 	"changelog": {
 		"en": [
-			"The Spotify window can be moved while a menu is open",
-			"Popup headers stay pinned while you scroll",
-			"Better protection against duplicate copies and other extensions"
+			"Release notes are now colour-coded: purple for new features, orange for bug fixes"
 		],
 		"fr": [
-			"La fenêtre Spotify peut être déplacée quand un menu est ouvert",
-			"Les en-têtes des fenêtres restent fixes pendant le défilement",
-			"Meilleure protection contre les doublons et les autres extensions"
+			"Les notes de version sont maintenant en couleurs : violet pour les nouveautés, orange pour les corrections"
 		]
 	},
 	"fixes": {
-		"en": [],
-		"fr": []
+		"en": [
+			"The Spotify window can be moved while a menu is open, including after resizing",
+			"Popup headers blend better with the window"
+		],
+		"fr": [
+			"La fenêtre Spotify peut être déplacée quand un menu est ouvert, même après un redimensionnement",
+			"Les en-têtes des fenêtres se fondent mieux dans la fenêtre"
+		]
 	},
 	"pending": {
 		"changelog": {

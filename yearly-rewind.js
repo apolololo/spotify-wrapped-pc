@@ -1,6 +1,6 @@
 // NAME: Yearly Rewind - Wrapped for PC
 // DESCRIPTION: Listening stats and an animated year-in-review for Spotify. Not affiliated with Spotify.
-// VERSION: 1.3.0
+// VERSION: 1.3.1
 // AUTHOR: justttapo (https://x.com/justttapo)
 // SOURCE: https://github.com/apolololo/spotify-wrapped-pc
 // Copyright (c) 2026 justttapo (apolololo). All rights reserved. See LICENSE.
@@ -12,7 +12,7 @@
 		setTimeout(yearlyRewind, 300);
 		return;
 	}
-	const VERSION = "1.3.0";
+	const VERSION = "1.3.1";
 	const isNewerVersion = (a, b) => {
 		const x = String(a).split(".").map(Number), y = String(b).split(".").map(Number);
 		for (let k = 0; k < 3; k++) { if ((x[k] || 0) !== (y[k] || 0)) return (x[k] || 0) > (y[k] || 0); }
@@ -80,12 +80,12 @@
 	const RELEASE = {
 		version: VERSION,
 		changelog: {
-			en: ["A notification tells you as soon as an update is available, no need to restart Spotify", "The Rewind windows are now protected from themes and other extensions, so they keep their look", "Optional anonymous usage counter (version and system only), which you can turn off in My data"],
-			fr: ["Une notification t'avertit dès qu'une mise à jour est disponible, sans relancer Spotify", "Les fenêtres du Rewind sont maintenant protégées des thèmes et des autres extensions, elles gardent leur apparence", "Compteur d'utilisation anonyme et facultatif (version et système seulement), désactivable dans Mes données"],
+			en: ["A pop-up and a yellow dot on the Rewind button tell you as soon as an update is available"],
+			fr: ["Une notification et un point jaune sur le bouton Rewind t'avertissent dès qu'une mise à jour est disponible"],
 		},
 		fixes: {
-			en: ["After updating from the update window, the \"What's new\" window no longer appears a second time", "In the quiz stories, the next story no longer slides in by itself after you scrolled away and came back", "The Allow and Spotify buttons could not be clicked when choosing a backup folder", "The loading bar of the Rewind now shows a real percentage and always reaches 100%", "The round button in Spotify's top bar showed an empty square instead of the logo", "The \"What's new\" window no longer appears again after an update you already read"],
-			fr: ["Après une mise à jour depuis la fenêtre de mise à jour, la fenêtre « Nouveautés » ne s'affiche plus une deuxième fois", "Dans les stories quiz, la story suivante ne défile plus toute seule quand tu as fait défiler puis es revenu", "Les boutons Autoriser et ceux de Spotify ne répondaient plus au choix du dossier de sauvegarde", "La barre de chargement du Rewind affiche un vrai pourcentage et arrive toujours à 100 %", "Le bouton rond de la barre du haut de Spotify affichait un carré vide au lieu du logo", "La fenêtre « Nouveautés » ne réapparaît plus après une mise à jour déjà lue"],
+			en: ["After an update, Spotify could go back to an older version and you had to update a second time"],
+			fr: ["Après une mise à jour, Spotify pouvait revenir à une ancienne version et il fallait remettre à jour une deuxième fois"],
 		},
 	};
 
@@ -171,7 +171,7 @@
 	const remoteCode = () => fetchText(releaseUrl()).catch(() => fetchText(mirrorUrl()));
 
 	async function codeFor(v) {
-		for (const url of [tagUrl(v), tagMirror(v), releaseUrl(), mirrorUrl()]) {
+		for (const url of [releaseUrl(), tagUrl(v), tagMirror(v), mirrorUrl()]) {
 			try { const code = await fetchText(url); if (hasVersion(code, v)) return code; } catch {}
 		}
 		throw new Error("Version unavailable");
@@ -181,7 +181,7 @@
 		if (!okVersion(v)) throw new Error("Invalid version");
 		const code = await codeFor(v);
 		new Function(code);
-		const record = { version: v, code, pinned: !isNewer(v, VERSION) };
+		const record = { version: v, code, pinned: isNewerVersion(VERSION, v) };
 		try { localStorage.setItem(APP_KEY, JSON.stringify(record)); }
 		catch { localStorage.setItem(APP_KEY, JSON.stringify({ version: v, pinned: record.pinned })); }
 	}
@@ -1242,6 +1242,8 @@ a.yr-primary,a.yr-primary:hover{color:#04210f}
 .yr-mini b,.yr-mini span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .yr-mini b{font-size:3.4cqw}
 .yr-mini span{font-size:2.8cqw;opacity:.7}
+.yr-toast.update{background:#17131f;border:1px solid rgba(255,197,66,.6);backdrop-filter:none}
+.yr-topbar.yr-has-update::before{content:"";position:absolute;top:4px;right:4px;z-index:2;width:9px;height:9px;border-radius:50%;background:#ffc542;border:2px solid #0c0916}
 .yr-snack{font-family:-apple-system,"SF Pro Display","Segoe UI Variable Display",var(--font-family,system-ui),sans-serif;position:fixed;left:50%;bottom:32px;transform:translateX(-50%);z-index:100001;max-width:min(520px,92vw);padding:12px 20px;border-radius:999px;font-size:14px;font-weight:600;text-align:center;color:#04210f;background:#4cf08a;box-shadow:0 12px 40px rgba(0,0,0,.5);animation:yr-fade .25s ease both}
 .yr-snack.error{background:#ff6961;color:#2b0503}
 .yr-chip{display:flex;align-items:center;gap:7px;margin-left:auto;padding:7px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.06);color:rgba(235,235,245,.75);font:600 12px inherit;font-family:inherit;cursor:pointer}
@@ -3705,16 +3707,30 @@ a.yr-primary,a.yr-primary:hover{color:#04210f}
 		return true;
 	};
 
+	function announceUpdate() {
+		const info = latestRelease;
+		if (!info || suspended || uiFind(".yr-toast")) return;
+		const memo = readJson("yearly-rewind:update:toast");
+		const same = memo?.version === info.version;
+		if (same && (Number(memo.count || 0) >= 3 || Date.now() - Number(memo.at || 0) < 86400000)) return;
+		try { localStorage.setItem("yearly-rewind:update:toast", JSON.stringify({ version: info.version, count: same ? Number(memo.count || 0) + 1 : 1, at: Date.now() })); } catch {}
+		const toast = div("yr-toast update",
+			el("h2", { style: "margin:0 0 6px;color:#ffc542" }, t("Mise à jour disponible", "Update available")),
+			div("", isNewer(info.version, VERSION) ? t(`La version ${info.version} est prête. Rien n'est installé sans ton accord.`, `Version ${info.version} is ready. Nothing is installed without your consent.`) : t("Une mise à jour est prête. Rien n'est installé sans ton accord.", "An update is ready. Nothing is installed without your consent.")),
+			div("yr-row",
+				el("button", { class: "yr-btn yr-primary", onclick: () => { toast.remove(); showUpdate(); } }, t("Voir", "View")),
+				el("button", { class: "yr-btn", onclick: () => toast.remove() }, t("Plus tard", "Later"))));
+		uiBox().append(toast);
+		setTimeout(() => toast.remove(), 20000);
+	}
+
 	async function checkForUpdate() {
 		if (suspended) return "waiting";
 		const status = await lookForUpdate();
 		if (status !== "available") return status;
-		if (store.get("update:notified") !== latestRelease.version) {
-			store.set("update:notified", latestRelease.version);
-			notify(`${t("Mise à jour disponible", "Update available")} : v${latestRelease.version}`, false);
-		}
-		if (postponed || closeCurrent) return "waiting";
-		if (!quiet("update:" + latestRelease.version, 60000)) return "snoozed";
+		if (closeCurrent) return "waiting";
+		if (postponed) { announceUpdate(); return "waiting"; }
+		if (!quiet("update:" + latestRelease.version, 60000)) { announceUpdate(); return "snoozed"; }
 		showUpdate();
 		return "shown";
 	}
@@ -3754,7 +3770,7 @@ a.yr-primary,a.yr-primary:hover{color:#04210f}
 			setTimeout(() => maybeInvite().catch(log.warn), 8000),
 			setTimeout(() => maybeRemindBackup().catch(log.warn), 20000),
 			setInterval(() => maybeInvite().catch(log.warn), 6 * 3600000),
-			setInterval(() => store.get("setup") && checkForUpdate(), 3 * 3600000),
+			setInterval(() => store.get("setup") && checkForUpdate(), 30 * 60000),
 		];
 		lastTick = Date.now();
 		wasPlaying = false;
@@ -4333,6 +4349,9 @@ a.yr-primary,a.yr-primary:hover{color:#04210f}
 			'<span class="yr-top">' + LOGO + '</span>',
 			() => openDashboard().catch((e) => { log.error(e); notify("Yearly Rewind: " + e.message, true); }), false);
 		top.element?.classList.add("yr-topbar");
+		const paintDot = () => top.element?.classList.toggle("yr-has-update", Boolean(store.get("available")) && !suspended);
+		document.addEventListener("yearly-rewind:update", paintDot);
+		paintDot();
 		const hideOthers = () => { if (window.yearlyRewindTakeover) document.querySelectorAll(".yr-topbar").forEach((x) => { if (x !== top.element) x.style.display = "none"; }); };
 		[300, 1200, 3500].forEach((ms) => setTimeout(hideOthers, ms));
 		setInterval(() => {

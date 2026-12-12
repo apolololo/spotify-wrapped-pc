@@ -7,238 +7,191 @@
 <title>Yearly Rewind</title>
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src https://api.github.com https://*.workers.dev; img-src 'self' data:;">
 <style>
-:root{--ok:#4cf08a;--warn:#ffc542;--bad:#ff6b6b;--bg:#09070f;--ink:#fff;--mute:rgba(255,255,255,.72);--line:rgba(255,255,255,.14)}
+:root{--ok:#4cf08a;--warn:#ffc542;--bad:#ff6b6b;--bg:#09070f;--ink:#fff;--mute:rgba(255,255,255,.7);--line:rgba(255,255,255,.14)}
 *{box-sizing:border-box;margin:0}
 html{color-scheme:dark}
-body{background:var(--bg);color:var(--ink);font:15px/1.55 "Segoe UI Variable Display","Segoe UI",Inter,system-ui,sans-serif;min-height:100vh}
-main{width:min(760px,100% - 40px);margin:0 auto;padding:48px 0 130px}
-h1{font-size:22px;letter-spacing:-.01em;margin:0 0 4px}
-h2{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--ok);margin:34px 0 6px}
-h3{font-size:15px;margin:22px 0 4px}
-.lead{color:var(--mute);margin:0 0 18px;max-width:60ch}
-.help{color:var(--mute);font-size:13.5px;margin:0 0 12px;max-width:64ch}
-.help b,.lead b{color:var(--ink)}
-label{display:block;font-weight:700;font-size:13px;margin:16px 0 4px}
-.hint{font-weight:400;color:var(--mute);font-size:12.5px;margin:0 0 6px;max-width:64ch}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 "Segoe UI Variable Display","Segoe UI",Inter,system-ui,sans-serif;min-height:100vh}
+main{width:min(720px,100% - 32px);margin:0 auto;padding:36px 0 80px}
+h2{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--ok);margin:30px 0 10px}
+.sub{color:var(--mute);font-size:13.5px;margin:0 0 4px}
+label.t{display:block;font-weight:700;font-size:13px;margin:14px 0 6px}
 input,select{width:100%;padding:11px 12px;border-radius:10px;border:1px solid var(--line);background:#14101f;color:var(--ink);font:inherit}
 input[type=checkbox]{width:auto}
-button{margin-top:16px;padding:11px 20px;border-radius:999px;border:0;font:800 14px inherit;font-family:inherit;cursor:pointer;background:var(--ok);color:#06210f}
+button{padding:11px 22px;border-radius:999px;border:0;font:800 14px inherit;font-family:inherit;cursor:pointer;background:var(--ok);color:#06210f}
 button.alt{background:rgba(255,255,255,.1);color:var(--ink)}
 button:disabled{opacity:.5;cursor:default}
-.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin:22px 0 4px;overflow-x:auto}
-.tabs button{margin:0;border-radius:0;background:none;color:var(--mute);padding:12px 16px;font-size:14px;border-bottom:3px solid transparent;white-space:nowrap}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-bottom:1px solid var(--line);margin-bottom:6px}
+.tabs button{border-radius:0;background:none;color:var(--mute);padding:16px 8px;font-size:16px;border-bottom:3px solid transparent}
 .tabs button.on{color:var(--ink);border-bottom-color:var(--ok)}
 .tab{display:none}
 .tab.on{display:block}
-.v{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:10px 0;border-top:1px solid var(--line)}
-.v:last-child{border-bottom:1px solid var(--line)}
-.v b{font-size:16px}
-.v small{color:var(--mute);margin-left:8px;font-size:12.5px;font-weight:400}
-.seg{display:flex;gap:4px;flex-wrap:wrap}
-.seg button{margin:0;padding:6px 14px;font-size:13px;background:rgba(255,255,255,.08);color:var(--mute)}
-.seg button.on{color:#06210f;background:#c9c9d2}
-.seg button.on.rec{background:var(--ok)}
-.seg button.on.bad{background:var(--bad);color:#2a0707}
-.quick{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-.preview{margin-top:16px;padding:4px 0 4px 14px;border-left:3px solid var(--warn);min-height:24px}
-.msg{margin-top:12px;font-weight:700}
+.actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:16px}
+.msg{margin-top:10px;font-weight:700;min-height:1px}
 .msg.bad{color:var(--bad)}
 .msg.ok{color:var(--ok)}
 .hidden{display:none!important}
 .row{display:flex;gap:12px;flex-wrap:wrap}
-.row>*{flex:1 1 220px}
-.check{display:flex;gap:10px;align-items:flex-start;margin:16px 0 0;font-weight:600}
-.check input{margin-top:4px}
-.check span small{display:block;font-weight:400;color:var(--mute);font-size:12.5px}
-.figures{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:8px 0 18px}
-.figures div{padding:14px 12px;border-left:1px solid var(--line)}
+.row>*{flex:1 1 200px}
+.figures{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:6px 0 14px}
+.figures div{padding:12px 12px;border-left:1px solid var(--line)}
 .figures div:first-child{border-left:0;padding-left:0}
 .figures b{display:block;font-size:30px;line-height:1.1;letter-spacing:-.02em}
 .figures span{color:var(--mute);font-size:12.5px}
 .figures .live b{color:var(--ok)}
 .bar{display:grid;grid-template-columns:84px 1fr 46px;gap:10px;align-items:center;padding:5px 0;font-size:13.5px;cursor:pointer}
-.bar:hover b{color:var(--ok)}
-.bar.sel b{color:var(--ok)}
+.bar:hover b,.bar.sel b{color:var(--ok)}
 .bar i{display:block;height:8px;border-radius:99px;background:var(--ok)}
 .bar span{text-align:right;color:var(--mute)}
 .srow{display:grid;grid-template-columns:84px 74px 84px 104px 1fr 84px;gap:8px;padding:8px 0;border-top:1px solid var(--line);font-size:13px;color:var(--mute)}
 .srow b{color:var(--ink);font-weight:600}
 @media(max-width:620px){.srow{grid-template-columns:1fr 1fr 1fr}.figures b{font-size:24px}}
-.steps{counter-reset:s;list-style:none;padding:0;margin:8px 0 8px}
+.vrow{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 0;border-top:1px solid var(--line)}
+.vrow:last-child{border-bottom:1px solid var(--line)}
+.vrow b{font-size:16px}
+.vrow small{color:var(--mute);margin-left:8px;font-size:12.5px;font-weight:400}
+.sw{position:relative;display:inline-flex;align-items:center;gap:10px;cursor:pointer;font-weight:700;font-size:13px;color:var(--mute)}
+.sw input{position:absolute;opacity:0;width:0;height:0}
+.sw i{width:42px;height:24px;border-radius:99px;background:rgba(255,255,255,.18);position:relative;transition:background .15s}
+.sw i::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:transform .15s}
+.sw input:checked+i{background:var(--ok)}
+.sw.bad input:checked+i{background:var(--bad)}
+.sw input:checked+i::after{transform:translateX(18px)}
+.sw.bad input:checked~em{color:var(--bad)}
+.sw em{font-style:normal;min-width:48px}
+.seg{display:flex;gap:4px}
+.seg button{flex:1;background:rgba(255,255,255,.08);color:var(--mute);padding:10px 8px;font-size:13px}
+.seg button.on{background:#c9c9d2;color:#06210f}
+.see{margin-top:16px;border-top:1px solid var(--line);padding-top:12px}
+.see p{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin:0 0 8px}
+.mockbanner{padding:10px 14px;border-radius:12px;background:rgba(255,197,66,.14);border:1px solid rgba(255,197,66,.55);color:#ffe3a0;font-size:13.5px;display:flex;gap:12px;align-items:center;justify-content:space-between}
+.mockbanner.bad{background:rgba(255,107,107,.14);border-color:rgba(255,107,107,.6);color:#ffc2c2}
+.mockbanner u{font-size:12px;opacity:.8;text-decoration:none;border:1px solid currentColor;border-radius:99px;padding:2px 10px;white-space:nowrap}
+.mocktoast{margin-top:10px;width:min(320px,100%);padding:14px 16px;border-radius:14px;background:#17131f;border:1px solid rgba(255,197,66,.6);font-size:13.5px}
+.mocktoast b{display:block;color:var(--warn);margin-bottom:2px}
+.mocktoast.bad{border-color:rgba(255,107,107,.6)}
+.mocktoast.bad b{color:var(--bad)}
+.mockpop{width:min(320px,100%);padding:16px;border-radius:14px;background:#17131f;border:1px solid var(--line);font-size:13.5px}
+.mockpop b{display:block;font-size:15px;margin-bottom:2px}
+.mockpop span{color:var(--mute)}
+.mockpop em{display:inline-block;margin-top:10px;padding:6px 14px;border-radius:99px;background:var(--ok);color:#06210f;font-style:normal;font-weight:800;font-size:13px}
+.lines{margin:0;padding:0;list-style:none;font-size:14px}
+.lines li{padding:5px 0 5px 16px;position:relative;color:var(--mute)}
+.lines li::before{content:"";position:absolute;left:0;top:13px;width:7px;height:7px;border-radius:50%;background:var(--ok)}
+.lines li.bad::before{background:var(--bad)}
+.lines b{color:var(--ink)}
+.steps{counter-reset:s;list-style:none;padding:0;margin:8px 0}
 .steps li{counter-increment:s;position:relative;padding:8px 0 8px 38px;color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
 .steps li::before{content:counter(s);position:absolute;left:0;top:8px;width:26px;height:26px;border-radius:50%;border:2px solid var(--ok);color:var(--ok);font-weight:800;font-size:13px;display:grid;place-items:center}
 .steps li b{color:var(--ink)}
 .steps li:last-child{border-bottom:1px solid var(--line)}
-.bar-pub{position:fixed;left:0;right:0;bottom:0;background:#0f0b1a;border-top:1px solid var(--line);padding:12px 0}
-.bar-pub .in{width:min(760px,100% - 40px);margin:0 auto;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
-.bar-pub button{margin:0}
-.bar-pub .state{flex:1 1 200px;font-size:13.5px;color:var(--mute)}
-.bar-pub .state.dirty{color:var(--warn);font-weight:700}
+details{margin-top:22px;border-top:1px solid var(--line);padding-top:10px}
+summary{cursor:pointer;font-weight:700;color:var(--mute);padding:6px 0}
 .trap{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 code{background:rgba(255,255,255,.1);padding:1px 6px;border-radius:6px;font-size:13px}
-ul.plain{margin:6px 0 10px 18px;color:var(--mute);font-size:14px}
-ul.plain li{margin:3px 0}
-.nowline{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:12px 0;margin:8px 0 6px;color:var(--mute);font-size:13.5px}
-.nowline b{color:var(--ink)}
 </style>
 </head>
 <body>
 <main>
 
 <section id="login">
-<label for="token">Jeton</label>
+<label class="t" for="token">Jeton</label>
 <div class="trap" aria-hidden="true"><label for="website">Website</label><input id="website" type="text" tabindex="-1" autocomplete="off"></div>
 <input id="token" type="password" autocomplete="off" spellcheck="false">
-<button id="connect" type="button">Connexion</button>
+<div class="actions"><button id="connect" type="button">Connexion</button></div>
 <div id="loginMsg" class="msg"></div>
 </section>
 
 <section id="panel" class="hidden">
-<h1>Panneau de gestion</h1>
-<p class="lead">Ici tu vois combien de personnes utilisent l'extension, tu choisis la version à conseiller, et tu peux afficher un message dans l'app. Rien n'est envoyé aux utilisateurs tant que tu n'as pas cliqué sur <b>Publier</b> en bas de la page.</p>
-
 <nav class="tabs" id="tabs">
-<button type="button" class="on" data-tab="stats">Statistiques</button>
-<button type="button" data-tab="versions">Versions</button>
+<button type="button" class="on" data-tab="stats">Stats</button>
+<button type="button" data-tab="version">Version</button>
 <button type="button" data-tab="message">Message</button>
-<button type="button" data-tab="guide">Guide</button>
 </nav>
 
 <div class="tab on" id="tab-stats">
 <div id="statsSetup" class="hidden">
-<h2>Activer les statistiques</h2>
-<p class="help">Les statistiques ont besoin d'un petit serveur gratuit chez Cloudflare. Tu ne le fais qu'une seule fois, environ 10 minutes.</p>
+<h2>Mettre en route</h2>
+<p class="sub">Une seule fois, gratuit.</p>
 <ol class="steps">
-<li>Crée un compte gratuit sur <b>dash.cloudflare.com</b>.</li>
-<li>Va dans <b>Workers et Pages</b>, clique sur <b>Créer</b> puis <b>Worker</b>. Donne-lui un nom (par exemple <code>yearly-rewind-stats</code>) et déploie. Clique ensuite sur <b>Modifier le code</b>, remplace tout par le contenu du fichier <code>tools/stats/worker.js</code> du dépôt, puis <b>Déployer</b>.</li>
-<li>Va dans <b>Stockage et bases de données</b>, puis <b>D1</b>, et crée une base. Ouvre sa <b>Console</b>, colle le contenu de <code>tools/stats/schema.sql</code> et exécute.</li>
-<li>Retourne dans ton Worker, <b>Paramètres</b>, <b>Liaisons</b>, <b>Ajouter</b>, <b>D1</b>. Mets le nom <code>DB</code>, choisis ta base, enregistre et redéploie.</li>
-<li>Copie l'adresse de ton Worker (elle finit par <code>.workers.dev</code>), colle-la ci-dessous, puis clique sur <b>Publier</b>.</li>
+<li>Compte gratuit sur <b>dash.cloudflare.com</b>.</li>
+<li><b>Workers et Pages</b>, <b>Créer</b>, <b>Worker</b>, déployer, puis <b>Modifier le code</b> : colle le fichier <code>tools/stats/worker.js</code>, <b>Déployer</b>.</li>
+<li><b>Stockage et bases de données</b>, <b>D1</b>, créer une base, <b>Console</b> : colle <code>tools/stats/schema.sql</code>, exécute.</li>
+<li>Dans le Worker : <b>Paramètres</b>, <b>Liaisons</b>, <b>D1</b>, nom <code>DB</code>, choisis la base, redéploie.</li>
+<li>Colle l'adresse du Worker (<code>...workers.dev</code>) ci-dessous.</li>
 </ol>
 </div>
-<label for="statsUrl">Adresse du serveur de statistiques</label>
-<p class="hint">Exemple : https://yearly-rewind-stats.ton-nom.workers.dev. Si tu la vides puis publies, les statistiques s'arrêtent chez tous les utilisateurs.</p>
-<input id="statsUrl" type="text" autocomplete="off" spellcheck="false" placeholder="https://...workers.dev">
-
 <div id="statsBody" class="hidden">
-<h2>En direct</h2>
-<p class="help">Une session = un lancement de Spotify avec l'extension. Ce ne sont pas des personnes uniques : la même personne compte à nouveau à chaque nouveau lancement. Une session est dite <b>active</b> tant qu'elle a donné signe de vie dans les 15 dernières minutes.</p>
+<p class="sub">Une session = un lancement de Spotify avec l'extension.</p>
 <div class="figures">
-<div class="live"><b id="fActive">0</b><span>sessions actives maintenant</span></div>
-<div><b id="fTotal">0</b><span id="fTotalLabel">sessions sur la période</span></div>
-<div><b id="fCount">0</b><span>versions différentes</span></div>
+<div class="live"><b id="fActive">0</b><span>actives maintenant</span></div>
+<div><b id="fTotal">0</b><span id="fTotalLabel">sur la période</span></div>
+<div><b id="fCount">0</b><span>versions</span></div>
 </div>
 <div class="row">
-<div><label for="fVersion">Filtrer par version</label><select id="fVersion"></select></div>
-<div><label for="fRange">Période</label><select id="fRange"><option value="15">Les 15 dernières minutes</option><option value="60">La dernière heure</option><option value="1440">Les dernières 24 heures</option><option value="10080">Les 7 derniers jours</option></select></div>
+<div><label class="t" for="fVersion">Version</label><select id="fVersion"></select></div>
+<div><label class="t" for="fRange">Période</label><select id="fRange"><option value="15">15 dernières minutes</option><option value="60">Dernière heure</option><option value="1440">24 heures</option><option value="10080">7 jours</option></select></div>
 </div>
-<div class="quick"><button id="loadStats" type="button" class="alt">Actualiser</button><label class="check" for="autoStats" style="margin:16px 0 0"><input id="autoStats" type="checkbox" checked><span>Actualiser toutes les 30 secondes</span></label></div>
-<h3>Répartition par version</h3>
-<p class="hint">Clique sur une version pour ne voir qu'elle.</p>
+<div class="actions"><button id="loadStats" type="button" class="alt">Actualiser</button><label class="sw" for="autoStats"><input id="autoStats" type="checkbox" checked><i></i><em>Auto</em></label></div>
+<h2>Par version</h2>
 <div id="statsBars"></div>
-<h3>Détail des sessions</h3>
+<h2>Sessions</h2>
 <div id="statsList"></div>
 </div>
-<div id="statsNow" class="hidden"></div>
 <div id="statsMsg" class="msg"></div>
+<details id="statsSettings">
+<summary>Adresse du serveur</summary>
+<label class="t" for="statsUrl">Adresse</label>
+<input id="statsUrl" type="text" autocomplete="off" spellcheck="false" placeholder="https://...workers.dev">
+<div class="actions"><button id="saveStats" type="button">Enregistrer l'adresse</button></div>
+<div id="saveStatsMsg" class="msg"></div>
+</details>
 </div>
 
-<div class="tab" id="tab-versions">
-<h2>Versions</h2>
-<p class="help">Voici les versions qui ont une <b>étiquette</b> sur GitHub. Pour chacune, choisis son état :</p>
-<ul class="plain">
-<li><b>Normale</b> : rien de particulier.</li>
-<li><b>Conseillée</b> : la version que les utilisateurs doivent avoir. La fenêtre de mise à jour propose celle-ci, même s'il en existe une plus récente. Une seule à la fois.</li>
-<li><b>À problème</b> : une version avec un bug connu. Ceux qui l'utilisent sont ramenés à la version conseillée, et plus personne ne se la voit proposer.</li>
-</ul>
+<div class="tab" id="tab-version">
+<h2>Version conseillée</h2>
+<select id="stable"></select>
+<h2>Versions cassées</h2>
 <div id="vlist"></div>
-<div class="quick">
-<button id="rollback" type="button" class="alt">Annuler la dernière version</button>
-<button id="reset" type="button" class="alt">Tout remettre à zéro</button>
-</div>
-<p class="help" style="margin-top:10px"><b>Annuler la dernière version</b> : marque la plus récente comme « à problème », conseille la précédente et prépare le message qui va avec. <b>Tout remettre à zéro</b> : efface tous les choix et le message, les utilisateurs suivent de nouveau la version la plus récente.</p>
-<label class="check" for="auto"><input id="auto" type="checkbox" checked><span>Ramener automatiquement les utilisateurs d'une version à problème<small>Activé : ils changent de version tout seuls au prochain lancement de Spotify (ou dans les 4 heures). Désactivé : ils voient seulement le message et gardent la version à problème.</small></span></label>
-
-<h2>Étiqueter la version actuelle</h2>
-<p class="help">Une étiquette (tag) est un repère sur GitHub qui garde le code exact d'une version. L'app s'en sert pour revenir à une ancienne version. <b>Après chaque nouvelle version envoyée sur GitHub, clique ici</b> : le bouton étiquette la version écrite dans <code>version.json</code> (par exemple <code>v1.3.0</code>). Sans étiquette, la version n'apparaît pas dans la liste ci-dessus.</p>
-<button id="tag" type="button" class="alt">Étiqueter la version actuelle</button>
+<div class="actions"><label class="sw" for="auto"><input id="auto" type="checkbox" checked><i></i><span>Ramener les utilisateurs automatiquement</span></label></div>
+<div class="see"><p>Ce qui va se passer</p><ul class="lines" id="vLines"></ul><div class="mockpop" id="vMock" style="margin-top:10px"></div></div>
+<div class="actions"><button id="saveVersions" type="button">Enregistrer les versions</button><button id="rollback" type="button" class="alt">Annuler la dernière version</button></div>
+<div id="versionMsg" class="msg"></div>
+<h2>Nouvelle version</h2>
+<p class="sub" id="tagState"></p>
+<div class="actions"><button id="tag" type="button" class="alt">Valider la version actuelle</button></div>
 <div id="tagMsg" class="msg"></div>
 </div>
 
 <div class="tab" id="tab-message">
-<h2>Message dans l'app</h2>
-<p class="help">Tu ne peux pas écrire ton propre texte : tu choisis un message prévu à l'avance, traduit dans toutes les langues de l'app. Une personne à qui le message ne sert à rien (par exemple déjà sur la bonne version) ne le voit pas.</p>
-<label for="code">Message</label>
+<h2>Message</h2>
 <select id="code">
 <option value="">Aucun message</option>
-<option value="update">Inviter à passer à une version plus récente</option>
-<option value="fixed">Le problème est corrigé dans une version plus récente</option>
-<option value="stay">Rester sur cette version, une plus récente a un souci</option>
-<option value="rollback">Cette version a un problème, passer à une autre</option>
-<option value="maintenance">Un problème est en cours de réparation, rien à faire</option>
+<option value="update">Mettre à jour</option>
+<option value="fixed">Problème corrigé</option>
+<option value="stay">Rester sur cette version</option>
+<option value="rollback">Changer de version</option>
+<option value="maintenance">Réparation en cours</option>
 </select>
 <div class="row">
-<div id="vWrap"><label for="version">Version à utiliser</label><p class="hint">La version citée dans le message.</p><select id="version"></select></div>
-<div id="bWrap"><label for="bad">Version qui a le problème</label><p class="hint">Seules les personnes sur cette version voient le message.</p><select id="bad"></select></div>
+<div id="vWrap"><label class="t" for="version">Version à utiliser</label><select id="version"></select></div>
+<div id="bWrap"><label class="t" for="bad">Version qui a le problème</label><select id="bad"></select></div>
 </div>
-<h3>Aperçu (en français)</h3>
-<div class="preview" id="preview"></div>
-
 <div id="opts" class="hidden">
-<h2>Options</h2>
-<label for="show">Où il s'affiche</label>
-<p class="hint">Bandeau : une bande colorée en haut du menu de l'extension, qui reste jusqu'à ce que l'utilisateur la masque. Notification : une petite alerte dans Spotify, une seule fois. Par défaut, les deux.</p>
-<select id="show">
-<option value="both">Bandeau et notification</option>
-<option value="banner">Bandeau seulement</option>
-<option value="toast">Notification seulement</option>
-</select>
-<label for="below">Qui le voit</label>
-<p class="hint">Limite le message aux personnes qui ont une version plus ancienne que celle choisie.</p>
-<select id="below"></select>
-<label for="until">Arrêter de l'afficher après le</label>
-<p class="hint">Facultatif. Le message disparaît tout seul à cette date, tu n'as pas à penser à le retirer.</p>
-<input id="until" type="date">
-<label class="check" for="sticky"><input id="sticky" type="checkbox"><span>L'utilisateur ne peut pas le masquer<small>Désactivé par défaut. Un message de type « problème » ne peut de toute façon jamais être masqué.</small></span></label>
+<label class="t">Où l'afficher</label>
+<div class="seg" id="showSeg"><button type="button" data-v="both" class="on">Les deux</button><button type="button" data-v="banner">Bandeau</button><button type="button" data-v="toast">Notification</button></div>
+<select id="show" class="hidden"><option value="both">both</option><option value="banner">banner</option><option value="toast">toast</option></select>
+<div class="row">
+<div><label class="t" for="below">Pour qui</label><select id="below"></select></div>
+<div><label class="t" for="until">Jusqu'au (facultatif)</label><input id="until" type="date"></div>
 </div>
-<h2>Actuellement publié</h2>
-<p class="help">Ce que les utilisateurs reçoivent en ce moment (le contenu de <code>status.json</code>).</p>
-<div class="nowline" id="now"></div>
+<div class="actions"><label class="sw" for="sticky"><input id="sticky" type="checkbox"><i></i><span>Impossible à masquer</span></label></div>
 </div>
-
-<div class="tab" id="tab-guide">
-<h2>Comment ça marche</h2>
-<p class="help">L'app lit le fichier <code>status.json</code> de ton dépôt GitHub au lancement, puis toutes les 4 heures. Ce panneau écrit ce fichier pour toi. Ce que tu publies arrive donc chez les utilisateurs en quelques minutes, sans nouvelle version de l'extension.</p>
-<h3>Une version a un bug, que faire ?</h3>
-<ul class="plain">
-<li>Onglet <b>Versions</b> : clique sur <b>Annuler la dernière version</b>.</li>
-<li>Onglet <b>Message</b> : vérifie le message prévu, change-le si besoin.</li>
-<li>Clique sur <b>Publier</b> en bas.</li>
-<li>Annule aussi le changement sur la branche <code>main</code> de GitHub, car le Marketplace et les commandes d'installation lisent <code>main</code>.</li>
-<li>Quand la version corrigée est sortie et étiquetée : mets-la en <b>Conseillée</b>, remets l'ancienne en <b>Normale</b> si elle est corrigée, et publie.</li>
-</ul>
-<h3>Je veux juste prévenir d'une mise à jour</h3>
-<p class="help">Onglet <b>Message</b>, choisis « Inviter à passer à une version plus récente » et la version. Publie.</p>
-<h3>Créer le jeton</h3>
-<ul class="plain">
-<li>GitHub, <b>Settings</b>, <b>Developer settings</b>, <b>Fine-grained personal access tokens</b>, <b>Generate new token</b>.</li>
-<li>Accès au dépôt : seulement <code>spotify-wrapped-pc</code>. Permission : <b>Contents</b> en lecture et écriture.</li>
-<li>Durée courte (30 jours). Colle-le sur la page de connexion : il n'est jamais enregistré.</li>
-</ul>
-<h3>Limites à connaître</h3>
-<ul class="plain">
-<li>Les copies en version 1.1.8 ou plus ancienne ne lisent pas ces réglages.</li>
-<li>Le retour en arrière a lieu au prochain lancement de Spotify de l'utilisateur, ou dans les 4 heures.</li>
-<li>Une copie qui plante dès son démarrage ne peut pas se réparer seule.</li>
-<li>Les statistiques comptent des sessions, pas des personnes uniques.</li>
-</ul>
+<div class="see" id="seeNotice"><p>Ce que verront les utilisateurs</p><div id="mockBanner"></div><div id="mockToast"></div></div>
+<div class="actions"><button id="sendNotice" type="button">Envoyer le message</button><button id="clearNotice" type="button" class="alt">Retirer le message</button></div>
+<div id="noticeMsg" class="msg"></div>
+<h2>En ce moment chez les utilisateurs</h2>
+<p class="sub" id="now"></p>
 </div>
-
-<div class="bar-pub"><div class="in">
-<button id="publish" type="button">Publier</button>
-<div class="state" id="pubState">Aucun changement en attente.</div>
-<div id="pubMsg" class="msg hidden" style="margin:0;flex:1 1 100%"></div>
-</div></div>
 </section>
 
 </main>
@@ -251,23 +204,21 @@ const MESSAGES = {
   rollback: "La version {bad} a un problème connu. Merci de passer à la version {v} le temps de le corriger.",
   maintenance: "Un problème est en cours de réparation. Tes données sont en sécurité, rien à faire de ton côté."
 };
-const CODES = { update: "invitation à mettre à jour", fixed: "problème corrigé", stay: "rester sur la version conseillée", rollback: "passer à une autre version", maintenance: "réparation en cours" };
+const TITLES = { update: "Mise à jour disponible", fixed: "Problème corrigé", stay: "Version conseillée", rollback: "Problème connu", maintenance: "Réparation en cours" };
+const NEEDS_V = ["update", "fixed", "stay", "rollback"];
 const $ = (id) => document.getElementById(id);
 const okV = (v) => /^\d+\.\d+\.\d+$/.test(String(v || ""));
 const cmp = (a, b) => { const x = a.split(".").map(Number), y = b.split(".").map(Number); for (let i = 0; i < 3; i++) if (x[i] !== y[i]) return y[i] - x[i]; return 0; };
 const LOCK = "yr-admin-gate", opened = Date.now();
-let token = "", sha = "", current = null, versions = [], dirty = false, statsTimer = 0;
+let token = "", current = null, versions = [], codeVersion = "", statsTimer = 0;
+const view = { stable: "", blocked: new Set() };
 
-const say = (id, text, kind) => { const n = $(id); n.textContent = text; n.className = "msg" + (kind ? " " + kind : "") + (text ? "" : " hidden"); };
+const say = (id, text, kind) => { const n = $(id); n.textContent = text; n.className = "msg" + (kind ? " " + kind : ""); };
 const gate = () => { try { return JSON.parse(localStorage.getItem(LOCK)) || { n: 0, until: 0 }; } catch { return { n: 0, until: 0 }; } };
 const saveGate = (g) => { try { localStorage.setItem(LOCK, JSON.stringify(g)); } catch {} };
 const failed = () => { const g = gate(); g.n += 1; g.until = g.n >= 3 ? Date.now() + Math.min(3600000, 30000 * 2 ** (g.n - 3)) : 0; saveGate(g); };
 const pause = (ms) => new Promise((r) => setTimeout(r, ms));
-const mark = (on = true) => {
-  dirty = on;
-  $("pubState").textContent = on ? "Modifications non publiées. Les utilisateurs ne les voient pas encore." : "Aucun changement en attente.";
-  $("pubState").className = "state" + (on ? " dirty" : "");
-};
+const make = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
 
 async function gh(path, opts = {}) {
   const res = await fetch(API + path, { ...opts, headers: { Accept: "application/vnd.github+json", Authorization: "Bearer " + token, ...(opts.body ? { "Content-Type": "application/json" } : {}) } });
@@ -275,103 +226,141 @@ async function gh(path, opts = {}) {
   if (!res.ok) throw new Error(data?.message || "Erreur GitHub " + res.status);
   return data;
 }
+const readFile = async (path) => { const f = await gh(`/repos/${OWNER}/${REPO}/contents/${path}?ref=main`); return { sha: f.sha, data: JSON.parse(atob(f.content.replace(/\s/g, ""))) }; };
 const fill = (select, list, empty) => {
   select.replaceChildren();
-  if (empty) { const o = document.createElement("option"); o.value = ""; o.textContent = empty; select.append(o); }
-  list.forEach((v) => { const o = document.createElement("option"); o.value = v; o.textContent = "v" + v; select.append(o); });
+  if (empty) { const o = make("option", "", empty); o.value = ""; select.append(o); }
+  list.forEach((v) => { const o = make("option", "", "v" + v); o.value = v; select.append(o); });
 };
-const view = { stable: "", blocked: new Set() };
+
+async function commit(patch) {
+  const { sha, data: cur } = await readFile("status.json");
+  const next = { stable: cur.stable || "", blocked: cur.blocked || [] };
+  const stats = "stats" in patch ? patch.stats : cur.stats;
+  const auto = "auto" in patch ? patch.auto : cur.auto !== false;
+  const notice = "notice" in patch ? patch.notice : cur.notice || null;
+  if ("stable" in patch) next.stable = patch.stable;
+  if ("blocked" in patch) next.blocked = patch.blocked;
+  if (next.stable && next.blocked.includes(next.stable)) throw new Error("La version conseillée ne peut pas être une version cassée.");
+  if (stats) next.stats = stats;
+  if (!auto) next.auto = false;
+  if (notice) {
+    const old = cur.notice;
+    const same = old && ["code", "version", "bad", "show", "until", "below"].every((k) => (old[k] || "") === (notice[k] || "")) && Boolean(old.sticky) === Boolean(notice.sticky);
+    next.notice = { id: same ? old.id : Number(old?.id || 0) + 1, ...notice };
+  } else next.notice = null;
+  const label = "notice" in patch ? "notice " + (next.notice ? next.notice.code : "off") : "stable" in patch ? "versions" : "stats";
+  await gh(`/repos/${OWNER}/${REPO}/contents/status.json`, { method: "PUT", body: JSON.stringify({ message: "Status: " + label, content: btoa(JSON.stringify(next, null, "\t") + "\n"), sha, branch: "main" }) });
+  current = next;
+  paintNow();
+  paintStatsMode();
+}
+const guard = async (button, msgId, work, okText) => {
+  button.disabled = true;
+  say(msgId, "...");
+  try { await work(); say(msgId, okText, "ok"); } catch (e) { say(msgId, e.message, "bad"); }
+  button.disabled = false;
+};
 
 function paintNow() {
   const n = current?.notice;
-  const parts = [
-    ["Version conseillée", current?.stable ? "v" + current.stable : "aucune (les utilisateurs suivent la plus récente)"],
-    ["Versions à problème", (current?.blocked || []).length ? current.blocked.map((v) => "v" + v).join(", ") : "aucune"],
-    ["Retour automatique", current?.auto === false ? "désactivé" : "activé"],
-    ["Message", n ? (CODES[n.code] || n.code) + (n.version ? " (v" + n.version + ")" : "") : "aucun"],
-    ["Statistiques", current?.stats ? "activées" : "désactivées"]
+  const bits = [
+    "Version conseillée : " + (current?.stable ? "v" + current.stable : "la plus récente"),
+    "Cassées : " + ((current?.blocked || []).length ? current.blocked.map((v) => "v" + v).join(", ") : "aucune"),
+    "Message : " + (n ? (TITLES[n.code] || n.code) : "aucun"),
+    "Stats : " + (current?.stats ? "activées" : "désactivées")
   ];
-  $("now").replaceChildren(...parts.map(([k, v]) => { const row = document.createElement("div"); const b = document.createElement("b"); b.textContent = k + " : "; row.append(b, document.createTextNode(v)); return row; }));
-}
-function paintVersions() {
-  const box = $("vlist");
-  box.replaceChildren();
-  if (!versions.length) { const p = document.createElement("p"); p.className = "help"; p.textContent = "Aucune version étiquetée pour l'instant. Utilise le bouton « Étiqueter la version actuelle » ci-dessous."; box.append(p); return; }
-  versions.forEach((v, i) => {
-    const row = document.createElement("div");
-    row.className = "v";
-    const name = document.createElement("span");
-    const b = document.createElement("b"); b.textContent = "v" + v; name.append(b);
-    if (i === 0) { const s = document.createElement("small"); s.textContent = "la plus récente"; name.append(s); }
-    const seg = document.createElement("div");
-    seg.className = "seg";
-    [["ok", "Normale"], ["rec", "Conseillée"], ["bad", "À problème"]].forEach(([key, label]) => {
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.textContent = label;
-      const now = view.blocked.has(v) ? "bad" : view.stable === v ? "rec" : "ok";
-      btn.className = key + (now === key ? " on" : "");
-      btn.onclick = () => {
-        view.blocked.delete(v);
-        if (view.stable === v) view.stable = "";
-        if (key === "rec") view.stable = v;
-        if (key === "bad") view.blocked.add(v);
-        paintVersions();
-        mark();
-      };
-      seg.append(btn);
-    });
-    row.append(name, seg);
-    box.append(row);
-  });
-}
-function refreshPreview() {
-  const code = $("code").value;
-  $("vWrap").classList.toggle("hidden", !["update", "fixed", "stay", "rollback"].includes(code));
-  $("bWrap").classList.toggle("hidden", code !== "rollback");
-  $("opts").classList.toggle("hidden", !code);
-  $("preview").textContent = code ? MESSAGES[code].replace("{v}", $("version").value).replace("{bad}", $("bad").value) : "Aucun message ne sera affiché.";
-}
-function buildStatus() {
-  const stable = view.stable;
-  const blocked = [...view.blocked];
-  const code = $("code").value;
-  if (stable && blocked.includes(stable)) throw new Error("La version conseillée ne peut pas être une version à problème.");
-  let notice = null;
-  if (code) {
-    const needsVersion = ["update", "fixed", "stay", "rollback"].includes(code);
-    const version = needsVersion ? $("version").value : "";
-    const bad = code === "rollback" ? $("bad").value : "";
-    if (needsVersion && !okV(version)) throw new Error("Onglet Message : choisis une version pour ce message.");
-    if (code === "rollback" && (!okV(bad) || bad === version)) throw new Error("Onglet Message : choisis deux versions différentes.");
-    const fields = { code, version, bad };
-    if ($("show").value !== "both") fields.show = $("show").value;
-    if ($("sticky").checked) fields.sticky = true;
-    if ($("until").value) fields.until = $("until").value;
-    if ($("below").value) fields.below = $("below").value;
-    const old = current?.notice;
-    const same = old && ["code", "version", "bad", "show", "until", "below"].every((k) => (old[k] || "") === (fields[k] || "")) && Boolean(old.sticky) === Boolean(fields.sticky);
-    notice = { id: same ? old.id : Number(old?.id || 0) + 1, ...fields };
-  }
-  const statsUrl = $("statsUrl").value.trim().replace(/\/$/, "");
-  if (statsUrl && !/^https:\/\/[a-z0-9.-]+(:\d+)?$/i.test(statsUrl)) throw new Error("L'adresse des statistiques doit ressembler à https://nom.workers.dev");
-  const status = { stable, blocked };
-  if (statsUrl) status.stats = statsUrl;
-  if (!$("auto").checked) status.auto = false;
-  status.notice = notice;
-  return status;
+  $("now").textContent = bits.join("  |  ");
 }
 function paintStatsMode() {
   const on = Boolean(current?.stats);
   $("statsSetup").classList.toggle("hidden", on);
   $("statsBody").classList.toggle("hidden", !on);
+  $("statsSettings").open = !on;
 }
+
+function target() { return view.stable || versions.find((v) => !view.blocked.has(v)) || ""; }
+function paintVersions() {
+  fill($("stable"), versions.filter((v) => !view.blocked.has(v)), "Automatique (la plus récente)");
+  $("stable").value = view.stable;
+  const box = $("vlist");
+  box.replaceChildren();
+  if (!versions.length) box.append(make("p", "sub", "Aucune version validée pour l'instant."));
+  versions.forEach((v, i) => {
+    const row = make("div", "vrow");
+    const name = make("span"); name.append(make("b", "", "v" + v));
+    if (i === 0) name.append(make("small", "", "la plus récente"));
+    const sw = make("label", "sw bad");
+    const box2 = make("input"); box2.type = "checkbox"; box2.checked = view.blocked.has(v);
+    const em = make("em", "", box2.checked ? "Cassée" : "Normale");
+    box2.onchange = () => {
+      if (box2.checked) { view.blocked.add(v); if (view.stable === v) view.stable = ""; } else view.blocked.delete(v);
+      paintVersions();
+    };
+    sw.append(box2, make("i"), em);
+    row.append(name, sw);
+    box.append(row);
+  });
+  const to = target(), auto = $("auto").checked;
+  const lines = [];
+  lines.push(to ? ["Mise à jour proposée : ", "v" + to] : ["Mise à jour proposée : ", "la plus récente"]);
+  [...view.blocked].sort(cmp).forEach((v) => lines.push(auto ? ["Ceux qui ont v" + v + " sont ramenés à ", to ? "v" + to : "une version saine"] : ["Ceux qui ont v" + v + " gardent leur version : ", "aucun retour automatique"]));
+  $("vLines").replaceChildren(...lines.map((l, i) => { const li = make("li", i > 0 ? "bad" : ""); li.append(document.createTextNode(l[0]), make("b", "", l[1])); return li; }));
+  const mock = $("vMock");
+  mock.replaceChildren(make("b", "", "Mise à jour disponible"), make("span", "", to ? "Version " + to : "Dernière version"), document.createElement("br"), make("em", "", "Mettre à jour"));
+}
+function paintTag() {
+  const done = versions.includes(codeVersion);
+  $("tagState").textContent = codeVersion ? "v" + codeVersion + (done ? " est validée." : " n'est pas encore validée. Valide-la après l'avoir envoyée sur GitHub.") : "Version actuelle illisible.";
+  $("tag").disabled = !codeVersion || done;
+}
+
+function noticeText() {
+  const code = $("code").value;
+  return code ? MESSAGES[code].replace("{v}", $("version").value).replace("{bad}", $("bad").value) : "";
+}
+function paintNotice() {
+  const code = $("code").value;
+  $("vWrap").classList.toggle("hidden", !NEEDS_V.includes(code));
+  $("bWrap").classList.toggle("hidden", code !== "rollback");
+  $("opts").classList.toggle("hidden", !code);
+  document.querySelectorAll("#showSeg button").forEach((b) => b.classList.toggle("on", b.dataset.v === $("show").value));
+  const banner = $("mockBanner"), toast = $("mockToast");
+  banner.replaceChildren(); toast.replaceChildren();
+  if (!code) { banner.append(make("p", "sub", "Aucun message ne sera affiché.")); return; }
+  const bad = code === "rollback", show = $("show").value;
+  if (show !== "toast") {
+    const b = make("div", "mockbanner" + (bad ? " bad" : ""));
+    b.append(make("span", "", noticeText()));
+    if (!$("sticky").checked && !bad) b.append(make("u", "", "Masquer"));
+    banner.append(b);
+  }
+  if (show !== "banner") {
+    const t = make("div", "mocktoast" + (bad ? " bad" : ""));
+    t.append(make("b", "", TITLES[code]), document.createTextNode(noticeText()));
+    toast.append(t);
+  }
+}
+function readNotice() {
+  const code = $("code").value;
+  if (!code) return null;
+  const version = NEEDS_V.includes(code) ? $("version").value : "";
+  const bad = code === "rollback" ? $("bad").value : "";
+  if (NEEDS_V.includes(code) && !okV(version)) throw new Error("Choisis la version à utiliser.");
+  if (code === "rollback" && (!okV(bad) || bad === version)) throw new Error("Choisis deux versions différentes.");
+  const fields = { code, version, bad };
+  if ($("show").value !== "both") fields.show = $("show").value;
+  if ($("sticky").checked) fields.sticky = true;
+  if ($("until").value) fields.until = $("until").value;
+  if ($("below").value) fields.below = $("below").value;
+  return fields;
+}
+
 async function load() {
   const tags = await gh(`/repos/${OWNER}/${REPO}/tags?per_page=100`);
   versions = tags.map((t) => t.name.replace(/^v/, "")).filter(okV).sort(cmp);
-  const file = await gh(`/repos/${OWNER}/${REPO}/contents/status.json?ref=main`);
-  sha = file.sha;
-  current = JSON.parse(atob(file.content.replace(/\s/g, "")));
+  current = (await readFile("status.json")).data;
+  try { codeVersion = (await readFile("version.json")).data.version; } catch { codeVersion = ""; }
   fill($("version"), versions);
   fill($("bad"), versions);
   fill($("below"), versions, "Tout le monde");
@@ -379,9 +368,6 @@ async function load() {
   view.blocked = new Set((current.blocked || []).filter((v) => versions.includes(v)));
   $("auto").checked = current.auto !== false;
   $("statsUrl").value = current.stats || "";
-  paintVersions();
-  paintNow();
-  paintStatsMode();
   const n = current.notice;
   $("code").value = n?.code || "";
   if (n?.version && versions.includes(n.version)) $("version").value = n.version;
@@ -390,9 +376,9 @@ async function load() {
   $("below").value = n?.below && versions.includes(n.below) ? n.below : "";
   $("until").value = n?.until || "";
   $("sticky").checked = Boolean(n?.sticky);
-  refreshPreview();
-  mark(false);
+  paintVersions(); paintTag(); paintNow(); paintStatsMode(); paintNotice();
 }
+
 $("connect").onclick = async () => {
   const value = $("token").value.trim();
   const g = gate();
@@ -402,12 +388,12 @@ $("connect").onclick = async () => {
   if (!/^(github_pat_|ghp_)[A-Za-z0-9_]{20,}$/.test(value)) { failed(); await pause(800); return say("loginMsg", "Connexion impossible.", "bad"); }
   token = value;
   $("connect").disabled = true;
-  say("loginMsg", "Vérification...");
+  say("loginMsg", "...");
   try {
     const me = await gh("/user");
     if (String(me.login).toLowerCase() !== OWNER) throw new Error("Ce compte n'est pas le propriétaire du dépôt.");
     const repo = await gh(`/repos/${OWNER}/${REPO}`);
-    if (!repo.permissions?.push) throw new Error("Ce jeton n'a pas le droit d'écrire dans le dépôt.");
+    if (!repo.permissions?.push) throw new Error("Ce jeton ne peut pas écrire dans le dépôt.");
     await load();
     saveGate({ n: 0, until: 0 });
     $("token").value = "";
@@ -425,6 +411,9 @@ $("tabs").addEventListener("click", (e) => {
   document.querySelectorAll(".tab").forEach((t) => t.classList.toggle("on", t.id === "tab-" + btn.dataset.tab));
   if (btn.dataset.tab === "stats" && current?.stats) loadStats();
 });
+
+$("stable").onchange = () => { view.stable = $("stable").value; paintVersions(); };
+$("auto").onchange = paintVersions;
 $("rollback").onclick = () => {
   if (versions.length < 2) return;
   const latest = versions[0], before = versions.find((v) => v !== latest && !view.blocked.has(v));
@@ -435,36 +424,33 @@ $("rollback").onclick = () => {
   $("version").value = before;
   $("bad").value = latest;
   paintVersions();
-  refreshPreview();
-  mark();
+  paintNotice();
+  say("versionMsg", "Prêt : vérifie puis enregistre. Le message « Changer de version » est préparé dans l'onglet Message.", "");
 };
-$("reset").onclick = () => { view.stable = ""; view.blocked = new Set(); $("code").value = ""; paintVersions(); refreshPreview(); mark(); };
-["code", "version", "bad"].forEach((id) => $(id).addEventListener("change", refreshPreview));
-["code", "version", "bad", "show", "below", "until", "sticky", "auto", "statsUrl"].forEach((id) => { $(id).addEventListener("input", () => mark()); $(id).addEventListener("change", () => mark()); });
-$("publish").onclick = async () => {
-  $("publish").disabled = true;
-  say("pubMsg", "Publication...");
-  try {
-    const status = buildStatus();
-    const body = { message: "Status: " + (status.notice ? status.notice.code : "no notice") + ", stable " + (status.stable || "latest"), content: btoa(JSON.stringify(status, null, "\t") + "\n"), sha, branch: "main" };
-    const res = await gh(`/repos/${OWNER}/${REPO}/contents/status.json`, { method: "PUT", body: JSON.stringify(body) });
-    sha = res.content.sha;
-    current = status;
-    paintNow();
-    paintStatsMode();
-    mark(false);
-    say("pubMsg", "Publié. Les utilisateurs le voient d'ici quelques minutes.", "ok");
-    if (current.stats) loadStats();
-  } catch (e) { say("pubMsg", e.message, "bad"); }
-  $("publish").disabled = false;
-};
+$("saveVersions").onclick = () => guard($("saveVersions"), "versionMsg", () => commit({ stable: view.stable, blocked: [...view.blocked], auto: $("auto").checked }), "Enregistré. Les utilisateurs le voient d'ici quelques minutes.");
+$("tag").onclick = () => guard($("tag"), "tagMsg", async () => {
+  const head = await gh(`/repos/${OWNER}/${REPO}/git/ref/heads/main`);
+  await gh(`/repos/${OWNER}/${REPO}/git/refs`, { method: "POST", body: JSON.stringify({ ref: "refs/tags/v" + codeVersion, sha: head.object.sha }) });
+  await load();
+}, "Version validée.");
+
+["code", "version", "bad", "until", "below", "sticky"].forEach((id) => $(id).addEventListener("change", paintNotice));
+document.querySelectorAll("#showSeg button").forEach((b) => { b.onclick = () => { $("show").value = b.dataset.v; paintNotice(); }; });
+$("sendNotice").onclick = () => guard($("sendNotice"), "noticeMsg", () => commit({ notice: readNotice() }), "Envoyé. Les utilisateurs le voient d'ici quelques minutes.");
+$("clearNotice").onclick = () => guard($("clearNotice"), "noticeMsg", async () => { await commit({ notice: null }); $("code").value = ""; paintNotice(); }, "Message retiré.");
+
+$("saveStats").onclick = () => guard($("saveStats"), "saveStatsMsg", async () => {
+  const value = $("statsUrl").value.trim().replace(/\/$/, "");
+  if (value && !/^https:\/\/[a-z0-9.-]+(:\d+)?$/i.test(value)) throw new Error("L'adresse doit ressembler à https://nom.workers.dev");
+  await commit({ stats: value });
+  if (value) loadStats();
+}, "Enregistré.");
 
 const ago = (s) => s < 90 ? s + " s" : s < 5400 ? Math.round(s / 60) + " min" : s < 172800 ? Math.round(s / 3600) + " h" : Math.round(s / 86400) + " j";
-const fromDays = (n) => n === 1 ? "1 session" : n + " sessions";
 async function loadStats() {
   const base = (current?.stats || "").replace(/\/$/, "");
   if (!base) return;
-  say("statsMsg", "Chargement...");
+  say("statsMsg", "...");
   try {
     const res = await fetch(base + "/stats?minutes=" + $("fRange").value, { headers: { Authorization: "Bearer " + token } });
     const data = await res.json().catch(() => null);
@@ -475,25 +461,22 @@ async function loadStats() {
     const total = wanted ? rows.length : (data.total ?? rows.length);
     $("fActive").textContent = data.active ?? 0;
     $("fTotal").textContent = total;
-    $("fTotalLabel").textContent = wanted ? "sessions sur la v" + wanted : "sessions sur la période";
+    $("fTotalLabel").textContent = wanted ? "sur v" + wanted : "sur la période";
     $("fCount").textContent = kept.length;
-    $("statsNow").textContent = fromDays(total) + (wanted ? " sur v" + wanted : " sur la période") + (data.active != null ? " | " + data.active + " actives maintenant" : "");
     const max = Math.max(1, ...kept.map((x) => x.n));
-    $("statsBars").replaceChildren(...(kept.length ? kept : []).map((x) => {
-      const row = document.createElement("div"); row.className = "bar" + (wanted === x.v ? " sel" : "");
-      const name = document.createElement("b"); name.textContent = "v" + x.v;
-      const track = document.createElement("div"); const fillBar = document.createElement("i"); fillBar.style.width = Math.max(3, x.n / max * 100) + "%"; track.append(fillBar);
-      const n = document.createElement("span"); n.textContent = x.n;
-      row.append(name, track, n);
+    $("statsBars").replaceChildren(...kept.map((x) => {
+      const row = make("div", "bar" + (wanted === x.v ? " sel" : ""));
+      const track = make("div"); const fillBar = make("i"); fillBar.style.width = Math.max(3, x.n / max * 100) + "%"; track.append(fillBar);
+      row.append(make("b", "", "v" + x.v), track, make("span", "", x.n));
       row.onclick = () => { $("fVersion").value = wanted === x.v ? "" : x.v; loadStats(); };
       return row;
     }));
-    if (!kept.length) { const p = document.createElement("p"); p.className = "help"; p.textContent = "Aucune session sur cette période."; $("statsBars").append(p); }
-    const head = document.createElement("div"); head.className = "srow";
-    ["Session", "Version", "Système", "Installation", "Dernier signal", "Durée"].forEach((h) => { const c = document.createElement("b"); c.textContent = h; head.append(c); });
+    if (!kept.length) $("statsBars").append(make("p", "sub", "Aucune session sur cette période."));
+    const head = make("div", "srow");
+    ["Session", "Version", "Système", "Installation", "Dernier signal", "Durée"].forEach((h) => head.append(make("b", "", h)));
     $("statsList").replaceChildren(...(rows.length ? [head] : []), ...rows.slice(0, 200).map((x) => {
-      const row = document.createElement("div"); row.className = "srow";
-      [String(x.s).slice(0, 6), "v" + x.v, x.os, x.src === "manual" ? "Manuelle" : "Marketplace", "il y a " + ago(x.seen), ago(Math.max(0, x.length))].forEach((text) => { const c = document.createElement("span"); c.textContent = text; row.append(c); });
+      const row = make("div", "srow");
+      [String(x.s).slice(0, 6), "v" + x.v, x.os, x.src === "manual" ? "Manuelle" : "Marketplace", "il y a " + ago(x.seen), ago(Math.max(0, x.length))].forEach((text) => row.append(make("span", "", text)));
       return row;
     }));
     say("statsMsg", "");
@@ -502,10 +485,10 @@ async function loadStats() {
 function syncVersions(list) {
   const select = $("fVersion"), keep = select.value;
   const all = [...new Set(list.map((x) => x.v))].sort(cmp);
-  if (all.join() !== [...select.options].slice(1).map((o) => o.value).join()) { fill(select, all, "Toutes les versions"); select.value = all.includes(keep) ? keep : ""; }
+  if (all.join() !== [...select.options].slice(1).map((o) => o.value).join()) { fill(select, all, "Toutes"); select.value = all.includes(keep) ? keep : ""; }
   return list.slice().sort((a, b) => cmp(a.v, b.v));
 }
-fill($("fVersion"), [], "Toutes les versions");
+fill($("fVersion"), [], "Toutes");
 function startAuto() {
   clearInterval(statsTimer);
   if ($("autoStats").checked) statsTimer = setInterval(() => { if (!document.hidden && $("tab-stats").classList.contains("on")) loadStats(); }, 30000);
@@ -514,23 +497,6 @@ $("loadStats").onclick = loadStats;
 $("fVersion").onchange = loadStats;
 $("fRange").onchange = loadStats;
 $("autoStats").onchange = () => { startAuto(); if ($("autoStats").checked) loadStats(); };
-$("tag").onclick = async () => {
-  $("tag").disabled = true;
-  say("tagMsg", "Création de l'étiquette...");
-  try {
-    const file = await gh(`/repos/${OWNER}/${REPO}/contents/version.json?ref=main`);
-    const version = JSON.parse(atob(file.content.replace(/\s/g, ""))).version;
-    if (!okV(version)) throw new Error("version.json illisible.");
-    const head = await gh(`/repos/${OWNER}/${REPO}/git/ref/heads/main`);
-    await gh(`/repos/${OWNER}/${REPO}/git/refs`, { method: "POST", body: JSON.stringify({ ref: "refs/tags/v" + version, sha: head.object.sha }) });
-    say("tagMsg", "Étiquette v" + version + " créée.", "ok");
-    const wasDirty = dirty;
-    await load();
-    if (wasDirty) mark();
-  } catch (e) { say("tagMsg", /already exists/i.test(e.message) ? "Cette version a déjà une étiquette." : e.message, "bad"); }
-  $("tag").disabled = false;
-};
-window.addEventListener("beforeunload", (e) => { if (dirty) { e.preventDefault(); e.returnValue = ""; } });
 </script>
 </body>
 </html>

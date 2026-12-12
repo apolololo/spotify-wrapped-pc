@@ -17,13 +17,17 @@
 			"After updating from the update window, the \"What's new\" window no longer appears a second time",
 			"In the quiz stories, the next story no longer slides in by itself after you scrolled away and came back",
 			"The Allow and Spotify buttons could not be clicked when choosing a backup folder",
-			"The loading bar of the Rewind now shows a real percentage and always reaches 100%"
+			"The loading bar of the Rewind now shows a real percentage and always reaches 100%",
+			"The round button in Spotify's top bar showed an empty square instead of the logo",
+			"The \"What's new\" window no longer appears again after an update you already read"
 		],
 		"fr": [
 			"Après une mise à jour depuis la fenêtre de mise à jour, la fenêtre « Nouveautés » ne s'affiche plus une deuxième fois",
 			"Dans les stories quiz, la story suivante ne défile plus toute seule quand tu as fait défiler puis es revenu",
 			"Les boutons Autoriser et ceux de Spotify ne répondaient plus au choix du dossier de sauvegarde",
-			"La barre de chargement du Rewind affiche un vrai pourcentage et arrive toujours à 100 %"
+			"La barre de chargement du Rewind affiche un vrai pourcentage et arrive toujours à 100 %",
+			"Le bouton rond de la barre du haut de Spotify affichait un carré vide au lieu du logo",
+			"La fenêtre « Nouveautés » ne réapparaît plus après une mise à jour déjà lue"
 		]
 	},
 	"pending": {

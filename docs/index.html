@@ -32,7 +32,7 @@
 {"@type":"Question","name":"How do I get Spotify Wrapped on PC at any time of the year?","acceptedAnswer":{"@type":"Answer","text":"Install the free Yearly Rewind extension for Spicetify. It counts your listens as you play music and shows a Wrapped-style recap whenever you want."}},
 {"@type":"Question","name":"Is Yearly Rewind free and safe?","acceptedAnswer":{"@type":"Answer","text":"It is free. Your listening history stays on your computer in a folder you choose, nothing is sent to a server, and updates are only installed when you click Update."}},
 {"@type":"Question","name":"Does Yearly Rewind work on Linux and macOS?","acceptedAnswer":{"@type":"Answer","text":"Yes. It runs wherever Spicetify runs, and the install and removal commands are provided for Windows, Linux and macOS."}},
-{"@type":"Question","name":"How do I install Yearly Rewind without the Spicetify Marketplace?","acceptedAnswer":{"@type":"Answer","text":"Run the one-line install command for your system shown on this page, or download yearly-rewind.js from the latest GitHub release and run spicetify config extensions yearly-rewind.js then spicetify apply."}},
+{"@type":"Question","name":"How do I install Yearly Rewind without the Spicetify Marketplace?","acceptedAnswer":{"@type":"Answer","text":"Run the one-line install command for your system shown on this page, or download yearly-rewind.js from the GitHub repository and run spicetify config extensions yearly-rewind.js then spicetify apply."}},
 {"@type":"Question","name":"Does it use my real Spotify Wrapped data?","acceptedAnswer":{"@type":"Answer","text":"No. It builds its own statistics from what you play while the extension is installed. It is not affiliated with Spotify."}}
 ]}]}
 </script>
@@ -367,7 +367,7 @@ body.lbopen{overflow:hidden}
 <div class="sub" data-g="app" id="app-unix"><div class="cmd"><code>curl -fsSL https://raw.githubusercontent.com/apolololo/spotify-wrapped-pc/main/tools/install.sh | bash</code><button type="button">Copy</button></div></div>
 </div>
 <div class="sub" data-g="how" id="how-file">
-<ol><li>Download <b>yearly-rewind.js</b> from the <a href="https://github.com/apolololo/spotify-wrapped-pc/releases/latest" rel="noopener">latest release</a>, or use the file from the repository.</li><li>Find the Extensions folder: run <code>spicetify path userdata</code>. The file goes in its <b>Extensions</b> subfolder.</li><li>Run these two commands, one after the other:</li></ol>
+<ol><li>Download <b>yearly-rewind.js</b> from the <a href="https://github.com/apolololo/spotify-wrapped-pc/blob/main/yearly-rewind.js" rel="noopener">repository</a> (button <b>Download raw file</b>).</li><li>Find the Extensions folder: run <code>spicetify path userdata</code>. The file goes in its <b>Extensions</b> subfolder.</li><li>Run these two commands, one after the other:</li></ol>
 <div class="cmd"><code>spicetify config extensions yearly-rewind.js<br>spicetify apply</code><button type="button">Copy</button></div>
 </div>
 </div></div>
@@ -438,7 +438,7 @@ spicetify apply</code><button type="button">Copy</button></div></div>
 <h2>Links</h2>
 <p>Made by justttapo. Free to use and to share.</p>
 <div class="links">
-<a class="link" href="https://github.com/apolololo/spotify-wrapped-pc" rel="noopener"><b>GitHub</b><span>Source, releases and issues</span><span>github.com/apolololo/spotify-wrapped-pc</span></a>
+<a class="link" href="https://github.com/apolololo/spotify-wrapped-pc" rel="noopener"><b>GitHub</b><span>Source code and issues</span><span>github.com/apolololo/spotify-wrapped-pc</span></a>
 <a class="link" href="https://x.com/justttapo" rel="noopener"><b>x.com/justttapo</b><span>News and updates from the author</span><span>@justttapo</span></a>
 <a class="link" href="status.html"><b>Version status</b><span>Recommended version and notices from the author</span><span>Open the status page</span></a>
 <a class="link" href="https://github.com/apolololo/spotify-wrapped-pc/issues" rel="noopener"><b>Report or suggest</b><span>Bugs and ideas are welcome</span><span>Open an issue</span></a>

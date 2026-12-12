@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="fr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -11,158 +11,268 @@
 *{box-sizing:border-box;margin:0}
 html{color-scheme:dark}
 body{background:var(--bg);color:var(--ink);font:15px/1.55 "Segoe UI Variable Display","Segoe UI",Inter,system-ui,sans-serif;min-height:100vh}
-main{width:min(720px,100% - 40px);margin:0 auto;padding:64px 0 90px}
-h2{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--ok);margin:40px 0 6px}
-.help{color:var(--mute);font-size:13.5px;margin:0 0 14px;max-width:62ch}
-.help b{color:var(--ink)}
+main{width:min(760px,100% - 40px);margin:0 auto;padding:48px 0 130px}
+h1{font-size:22px;letter-spacing:-.01em;margin:0 0 4px}
+h2{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--ok);margin:34px 0 6px}
+h3{font-size:15px;margin:22px 0 4px}
+.lead{color:var(--mute);margin:0 0 18px;max-width:60ch}
+.help{color:var(--mute);font-size:13.5px;margin:0 0 12px;max-width:64ch}
+.help b,.lead b{color:var(--ink)}
 label{display:block;font-weight:700;font-size:13px;margin:16px 0 4px}
-.hint{font-weight:400;color:var(--mute);font-size:12.5px;margin:0 0 6px}
+.hint{font-weight:400;color:var(--mute);font-size:12.5px;margin:0 0 6px;max-width:64ch}
 input,select{width:100%;padding:11px 12px;border-radius:10px;border:1px solid var(--line);background:#14101f;color:var(--ink);font:inherit}
 input[type=checkbox]{width:auto}
 button{margin-top:16px;padding:11px 20px;border-radius:999px;border:0;font:800 14px inherit;font-family:inherit;cursor:pointer;background:var(--ok);color:#06210f}
 button.alt{background:rgba(255,255,255,.1);color:var(--ink)}
 button:disabled{opacity:.5;cursor:default}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin:22px 0 4px;overflow-x:auto}
+.tabs button{margin:0;border-radius:0;background:none;color:var(--mute);padding:12px 16px;font-size:14px;border-bottom:3px solid transparent;white-space:nowrap}
+.tabs button.on{color:var(--ink);border-bottom-color:var(--ok)}
+.tab{display:none}
+.tab.on{display:block}
 .v{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:10px 0;border-top:1px solid var(--line)}
 .v:last-child{border-bottom:1px solid var(--line)}
 .v b{font-size:16px}
-.seg{display:flex;gap:4px}
+.v small{color:var(--mute);margin-left:8px;font-size:12.5px;font-weight:400}
+.seg{display:flex;gap:4px;flex-wrap:wrap}
 .seg button{margin:0;padding:6px 14px;font-size:13px;background:rgba(255,255,255,.08);color:var(--mute)}
 .seg button.on{color:#06210f;background:#c9c9d2}
 .seg button.on.rec{background:var(--ok)}
 .seg button.on.bad{background:var(--bad);color:#2a0707}
-.quick{display:flex;gap:10px;flex-wrap:wrap}
+.quick{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .preview{margin-top:16px;padding:4px 0 4px 14px;border-left:3px solid var(--warn);min-height:24px}
-.msg{margin-top:14px;font-weight:700}
+.msg{margin-top:12px;font-weight:700}
 .msg.bad{color:var(--bad)}
 .msg.ok{color:var(--ok)}
-.hidden{display:none}
+.hidden{display:none!important}
 .row{display:flex;gap:12px;flex-wrap:wrap}
-.row>*{flex:1 1 200px}
+.row>*{flex:1 1 220px}
 .check{display:flex;gap:10px;align-items:flex-start;margin:16px 0 0;font-weight:600}
 .check input{margin-top:4px}
 .check span small{display:block;font-weight:400;color:var(--mute);font-size:12.5px}
-.now{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:12px 0;margin-top:8px;color:var(--mute);font-size:13.5px}
-.now b{color:var(--ink)}
-.bar{display:grid;grid-template-columns:84px 1fr 46px;gap:10px;align-items:center;padding:4px 0;font-size:13.5px}
+.figures{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:8px 0 18px}
+.figures div{padding:14px 12px;border-left:1px solid var(--line)}
+.figures div:first-child{border-left:0;padding-left:0}
+.figures b{display:block;font-size:30px;line-height:1.1;letter-spacing:-.02em}
+.figures span{color:var(--mute);font-size:12.5px}
+.figures .live b{color:var(--ok)}
+.bar{display:grid;grid-template-columns:84px 1fr 46px;gap:10px;align-items:center;padding:5px 0;font-size:13.5px;cursor:pointer}
+.bar:hover b{color:var(--ok)}
+.bar.sel b{color:var(--ok)}
 .bar i{display:block;height:8px;border-radius:99px;background:var(--ok)}
 .bar span{text-align:right;color:var(--mute)}
-.srow{display:grid;grid-template-columns:96px 70px 80px 90px 1fr;gap:8px;padding:7px 0;border-top:1px solid var(--line);font-size:13px;color:var(--mute)}
+.srow{display:grid;grid-template-columns:84px 74px 84px 104px 1fr 84px;gap:8px;padding:8px 0;border-top:1px solid var(--line);font-size:13px;color:var(--mute)}
 .srow b{color:var(--ink);font-weight:600}
-@media(max-width:560px){.srow{grid-template-columns:1fr 1fr}}
+@media(max-width:620px){.srow{grid-template-columns:1fr 1fr 1fr}.figures b{font-size:24px}}
+.steps{counter-reset:s;list-style:none;padding:0;margin:8px 0 8px}
+.steps li{counter-increment:s;position:relative;padding:8px 0 8px 38px;color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
+.steps li::before{content:counter(s);position:absolute;left:0;top:8px;width:26px;height:26px;border-radius:50%;border:2px solid var(--ok);color:var(--ok);font-weight:800;font-size:13px;display:grid;place-items:center}
+.steps li b{color:var(--ink)}
+.steps li:last-child{border-bottom:1px solid var(--line)}
+.bar-pub{position:fixed;left:0;right:0;bottom:0;background:#0f0b1a;border-top:1px solid var(--line);padding:12px 0}
+.bar-pub .in{width:min(760px,100% - 40px);margin:0 auto;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.bar-pub button{margin:0}
+.bar-pub .state{flex:1 1 200px;font-size:13.5px;color:var(--mute)}
+.bar-pub .state.dirty{color:var(--warn);font-weight:700}
 .trap{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 code{background:rgba(255,255,255,.1);padding:1px 6px;border-radius:6px;font-size:13px}
+ul.plain{margin:6px 0 10px 18px;color:var(--mute);font-size:14px}
+ul.plain li{margin:3px 0}
+.nowline{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:12px 0;margin:8px 0 6px;color:var(--mute);font-size:13.5px}
+.nowline b{color:var(--ink)}
 </style>
 </head>
 <body>
 <main>
 
 <section id="login">
-<label for="token">Token</label>
+<label for="token">Jeton</label>
 <div class="trap" aria-hidden="true"><label for="website">Website</label><input id="website" type="text" tabindex="-1" autocomplete="off"></div>
 <input id="token" type="password" autocomplete="off" spellcheck="false">
-<button id="connect" type="button">Connect</button>
+<button id="connect" type="button">Connexion</button>
 <div id="loginMsg" class="msg"></div>
 </section>
 
 <section id="panel" class="hidden">
+<h1>Panneau de gestion</h1>
+<p class="lead">Ici tu vois combien de personnes utilisent l'extension, tu choisis la version à conseiller, et tu peux afficher un message dans l'app. Rien n'est envoyé aux utilisateurs tant que tu n'as pas cliqué sur <b>Publier</b> en bas de la page.</p>
 
-<h2>Right now</h2>
-<p class="help">What users currently receive. It is the content of <code>status.json</code> on the main branch.</p>
-<div class="now" id="now"></div>
+<nav class="tabs" id="tabs">
+<button type="button" class="on" data-tab="stats">Statistiques</button>
+<button type="button" data-tab="versions">Versions</button>
+<button type="button" data-tab="message">Message</button>
+<button type="button" data-tab="guide">Guide</button>
+</nav>
 
+<div class="tab on" id="tab-stats">
+<div id="statsSetup" class="hidden">
+<h2>Activer les statistiques</h2>
+<p class="help">Les statistiques ont besoin d'un petit serveur gratuit chez Cloudflare. Tu ne le fais qu'une seule fois, environ 10 minutes.</p>
+<ol class="steps">
+<li>Crée un compte gratuit sur <b>dash.cloudflare.com</b>.</li>
+<li>Va dans <b>Workers et Pages</b>, clique sur <b>Créer</b> puis <b>Worker</b>. Donne-lui un nom (par exemple <code>yearly-rewind-stats</code>) et déploie. Clique ensuite sur <b>Modifier le code</b>, remplace tout par le contenu du fichier <code>tools/stats/worker.js</code> du dépôt, puis <b>Déployer</b>.</li>
+<li>Va dans <b>Stockage et bases de données</b>, puis <b>D1</b>, et crée une base. Ouvre sa <b>Console</b>, colle le contenu de <code>tools/stats/schema.sql</code> et exécute.</li>
+<li>Retourne dans ton Worker, <b>Paramètres</b>, <b>Liaisons</b>, <b>Ajouter</b>, <b>D1</b>. Mets le nom <code>DB</code>, choisis ta base, enregistre et redéploie.</li>
+<li>Copie l'adresse de ton Worker (elle finit par <code>.workers.dev</code>), colle-la ci-dessous, puis clique sur <b>Publier</b>.</li>
+</ol>
+</div>
+<label for="statsUrl">Adresse du serveur de statistiques</label>
+<p class="hint">Exemple : https://yearly-rewind-stats.ton-nom.workers.dev. Si tu la vides puis publies, les statistiques s'arrêtent chez tous les utilisateurs.</p>
+<input id="statsUrl" type="text" autocomplete="off" spellcheck="false" placeholder="https://...workers.dev">
+
+<div id="statsBody" class="hidden">
+<h2>En direct</h2>
+<p class="help">Une session = un lancement de Spotify avec l'extension. Ce ne sont pas des personnes uniques : la même personne compte à nouveau à chaque nouveau lancement. Une session est dite <b>active</b> tant qu'elle a donné signe de vie dans les 15 dernières minutes.</p>
+<div class="figures">
+<div class="live"><b id="fActive">0</b><span>sessions actives maintenant</span></div>
+<div><b id="fTotal">0</b><span id="fTotalLabel">sessions sur la période</span></div>
+<div><b id="fCount">0</b><span>versions différentes</span></div>
+</div>
+<div class="row">
+<div><label for="fVersion">Filtrer par version</label><select id="fVersion"></select></div>
+<div><label for="fRange">Période</label><select id="fRange"><option value="15">Les 15 dernières minutes</option><option value="60">La dernière heure</option><option value="1440">Les dernières 24 heures</option><option value="10080">Les 7 derniers jours</option></select></div>
+</div>
+<div class="quick"><button id="loadStats" type="button" class="alt">Actualiser</button><label class="check" for="autoStats" style="margin:16px 0 0"><input id="autoStats" type="checkbox" checked><span>Actualiser toutes les 30 secondes</span></label></div>
+<h3>Répartition par version</h3>
+<p class="hint">Clique sur une version pour ne voir qu'elle.</p>
+<div id="statsBars"></div>
+<h3>Détail des sessions</h3>
+<div id="statsList"></div>
+</div>
+<div id="statsNow" class="hidden"></div>
+<div id="statsMsg" class="msg"></div>
+</div>
+
+<div class="tab" id="tab-versions">
 <h2>Versions</h2>
-<p class="help">One line per version that has a <b>tag</b> on GitHub. <b>Recommended</b> is the version users should run: the update popup offers this one instead of the newest. <b>Faulty</b> marks a version with a known problem: people running it are moved back to the recommended version, and nobody is offered it again. <b>Normal</b> changes nothing. A version can be only one of the three. No tag, no line: create the tag below first.</p>
+<p class="help">Voici les versions qui ont une <b>étiquette</b> sur GitHub. Pour chacune, choisis son état :</p>
+<ul class="plain">
+<li><b>Normale</b> : rien de particulier.</li>
+<li><b>Conseillée</b> : la version que les utilisateurs doivent avoir. La fenêtre de mise à jour propose celle-ci, même s'il en existe une plus récente. Une seule à la fois.</li>
+<li><b>À problème</b> : une version avec un bug connu. Ceux qui l'utilisent sont ramenés à la version conseillée, et plus personne ne se la voit proposer.</li>
+</ul>
 <div id="vlist"></div>
-<div class="quick"><button id="rollback" type="button" class="alt">Roll back latest</button><button id="reset" type="button" class="alt">Clear all</button></div>
-<p class="help" style="margin-top:10px"><b>Roll back latest</b> in one click: marks the newest version Faulty, recommends the one before it and prepares the matching message. <b>Clear all</b> removes every choice and the message, so users follow the newest version again.</p>
+<div class="quick">
+<button id="rollback" type="button" class="alt">Annuler la dernière version</button>
+<button id="reset" type="button" class="alt">Tout remettre à zéro</button>
+</div>
+<p class="help" style="margin-top:10px"><b>Annuler la dernière version</b> : marque la plus récente comme « à problème », conseille la précédente et prépare le message qui va avec. <b>Tout remettre à zéro</b> : efface tous les choix et le message, les utilisateurs suivent de nouveau la version la plus récente.</p>
+<label class="check" for="auto"><input id="auto" type="checkbox" checked><span>Ramener automatiquement les utilisateurs d'une version à problème<small>Activé : ils changent de version tout seuls au prochain lancement de Spotify (ou dans les 4 heures). Désactivé : ils voient seulement le message et gardent la version à problème.</small></span></label>
 
-<label class="check" for="auto"><input id="auto" type="checkbox" checked><span>Move users off faulty versions automatically<small>On: they switch back by themselves at their next launch (or within about 4 hours). Off: they only see the notice and keep running the faulty version until they act.</small></span></label>
+<h2>Étiqueter la version actuelle</h2>
+<p class="help">Une étiquette (tag) est un repère sur GitHub qui garde le code exact d'une version. L'app s'en sert pour revenir à une ancienne version. <b>Après chaque nouvelle version envoyée sur GitHub, clique ici</b> : le bouton étiquette la version écrite dans <code>version.json</code> (par exemple <code>v1.3.0</code>). Sans étiquette, la version n'apparaît pas dans la liste ci-dessus.</p>
+<button id="tag" type="button" class="alt">Étiqueter la version actuelle</button>
+<div id="tagMsg" class="msg"></div>
+</div>
 
-<h2>Notice</h2>
-<p class="help">A short message shown inside the app. You cannot type your own text: you pick one of the pre-recorded messages, which are translated in every language of the app. Users who do not need it (for example already on the new version) never see it.</p>
+<div class="tab" id="tab-message">
+<h2>Message dans l'app</h2>
+<p class="help">Tu ne peux pas écrire ton propre texte : tu choisis un message prévu à l'avance, traduit dans toutes les langues de l'app. Une personne à qui le message ne sert à rien (par exemple déjà sur la bonne version) ne le voit pas.</p>
 <label for="code">Message</label>
 <select id="code">
-<option value="">No notice</option>
-<option value="update">Please update to a newer version</option>
-<option value="fixed">The problem is fixed in a newer version</option>
-<option value="stay">Stay on this version, a newer one has a problem</option>
-<option value="rollback">This version has a problem, switch to another</option>
-<option value="maintenance">A problem is being fixed, nothing to do</option>
+<option value="">Aucun message</option>
+<option value="update">Inviter à passer à une version plus récente</option>
+<option value="fixed">Le problème est corrigé dans une version plus récente</option>
+<option value="stay">Rester sur cette version, une plus récente a un souci</option>
+<option value="rollback">Cette version a un problème, passer à une autre</option>
+<option value="maintenance">Un problème est en cours de réparation, rien à faire</option>
 </select>
 <div class="row">
-<div id="vWrap"><label for="version">Version to use</label><p class="hint">The version named in the message.</p><select id="version"></select></div>
-<div id="bWrap"><label for="bad">Version with the problem</label><p class="hint">Only people on this version see the message.</p><select id="bad"></select></div>
+<div id="vWrap"><label for="version">Version à utiliser</label><p class="hint">La version citée dans le message.</p><select id="version"></select></div>
+<div id="bWrap"><label for="bad">Version qui a le problème</label><p class="hint">Seules les personnes sur cette version voient le message.</p><select id="bad"></select></div>
 </div>
+<h3>Aperçu (en français)</h3>
 <div class="preview" id="preview"></div>
 
 <div id="opts" class="hidden">
-<label for="show">Where it appears</label>
-<p class="hint">Banner: a coloured strip at the top of the menu, always there until hidden. Notification: one short pop-up the next time the app is open. Both is the default.</p>
+<h2>Options</h2>
+<label for="show">Où il s'affiche</label>
+<p class="hint">Bandeau : une bande colorée en haut du menu de l'extension, qui reste jusqu'à ce que l'utilisateur la masque. Notification : une petite alerte dans Spotify, une seule fois. Par défaut, les deux.</p>
 <select id="show">
-<option value="both">Banner and notification</option>
-<option value="banner">Banner only</option>
-<option value="toast">Notification only</option>
+<option value="both">Bandeau et notification</option>
+<option value="banner">Bandeau seulement</option>
+<option value="toast">Notification seulement</option>
 </select>
-<label for="below">Who sees it</label>
-<p class="hint">Limit the message to people running a version older than the one you choose.</p>
+<label for="below">Qui le voit</label>
+<p class="hint">Limite le message aux personnes qui ont une version plus ancienne que celle choisie.</p>
 <select id="below"></select>
-<label for="until">Stop showing it after</label>
-<p class="hint">Optional. The message disappears by itself after this day, so you do not have to remember to remove it.</p>
+<label for="until">Arrêter de l'afficher après le</label>
+<p class="hint">Facultatif. Le message disparaît tout seul à cette date, tu n'as pas à penser à le retirer.</p>
 <input id="until" type="date">
-<label class="check" for="sticky"><input id="sticky" type="checkbox"><span>Users cannot hide it<small>Off by default. A "problem" message can never be hidden anyway.</small></span></label>
+<label class="check" for="sticky"><input id="sticky" type="checkbox"><span>L'utilisateur ne peut pas le masquer<small>Désactivé par défaut. Un message de type « problème » ne peut de toute façon jamais être masqué.</small></span></label>
+</div>
+<h2>Actuellement publié</h2>
+<p class="help">Ce que les utilisateurs reçoivent en ce moment (le contenu de <code>status.json</code>).</p>
+<div class="nowline" id="now"></div>
 </div>
 
-<button id="publish" type="button">Publish</button>
-<p class="help" style="margin-top:10px">Publishing writes <code>status.json</code> on GitHub (including the statistics address). Users receive the change within a few minutes, the next time their app checks.</p>
-<div id="pubMsg" class="msg"></div>
-
-<h2>Live usage</h2>
-<p class="help">Anonymous sessions of Spotify running the extension. Each launch of Spotify is one session with a random code, so the same person on two days counts twice. Nothing identifies anyone: only the version, system, install type and language are sent. A session counts as active for 15 minutes after its last signal.</p>
-<label for="statsUrl">Statistics server address</label>
-<p class="hint">The address of your statistics server (see RELEASING.md). Saved in <code>status.json</code> when you press Publish. Leave empty to turn statistics off for everyone.</p>
-<input id="statsUrl" type="text" autocomplete="off" spellcheck="false" placeholder="https://yearly-rewind-stats.example.workers.dev">
-<div class="row" style="margin-top:6px">
-<div><label for="fVersion">Show version</label><select id="fVersion"></select></div>
-<div><label for="fRange">Show sessions seen in</label><select id="fRange"><option value="15">The last 15 minutes (active)</option><option value="60">The last hour</option><option value="1440">The last 24 hours</option><option value="10080">The last 7 days</option></select></div>
+<div class="tab" id="tab-guide">
+<h2>Comment ça marche</h2>
+<p class="help">L'app lit le fichier <code>status.json</code> de ton dépôt GitHub au lancement, puis toutes les 4 heures. Ce panneau écrit ce fichier pour toi. Ce que tu publies arrive donc chez les utilisateurs en quelques minutes, sans nouvelle version de l'extension.</p>
+<h3>Une version a un bug, que faire ?</h3>
+<ul class="plain">
+<li>Onglet <b>Versions</b> : clique sur <b>Annuler la dernière version</b>.</li>
+<li>Onglet <b>Message</b> : vérifie le message prévu, change-le si besoin.</li>
+<li>Clique sur <b>Publier</b> en bas.</li>
+<li>Annule aussi le changement sur la branche <code>main</code> de GitHub, car le Marketplace et les commandes d'installation lisent <code>main</code>.</li>
+<li>Quand la version corrigée est sortie et étiquetée : mets-la en <b>Conseillée</b>, remets l'ancienne en <b>Normale</b> si elle est corrigée, et publie.</li>
+</ul>
+<h3>Je veux juste prévenir d'une mise à jour</h3>
+<p class="help">Onglet <b>Message</b>, choisis « Inviter à passer à une version plus récente » et la version. Publie.</p>
+<h3>Créer le jeton</h3>
+<ul class="plain">
+<li>GitHub, <b>Settings</b>, <b>Developer settings</b>, <b>Fine-grained personal access tokens</b>, <b>Generate new token</b>.</li>
+<li>Accès au dépôt : seulement <code>spotify-wrapped-pc</code>. Permission : <b>Contents</b> en lecture et écriture.</li>
+<li>Durée courte (30 jours). Colle-le sur la page de connexion : il n'est jamais enregistré.</li>
+</ul>
+<h3>Limites à connaître</h3>
+<ul class="plain">
+<li>Les copies en version 1.1.8 ou plus ancienne ne lisent pas ces réglages.</li>
+<li>Le retour en arrière a lieu au prochain lancement de Spotify de l'utilisateur, ou dans les 4 heures.</li>
+<li>Une copie qui plante dès son démarrage ne peut pas se réparer seule.</li>
+<li>Les statistiques comptent des sessions, pas des personnes uniques.</li>
+</ul>
 </div>
-<div class="quick"><button id="loadStats" type="button" class="alt">Refresh</button><label class="check" for="autoStats" style="margin:16px 0 0"><input id="autoStats" type="checkbox"><span>Refresh every 30 seconds</span></label></div>
-<div class="now" id="statsNow" style="margin-top:14px">No data yet.</div>
-<div id="statsBars"></div>
-<div id="statsList"></div>
-<div id="statsMsg" class="msg"></div>
 
-<h2>Tag</h2>
-<p class="help">A tag is a bookmark on GitHub for the exact code of one release. The app uses it to go back to that version later, so create one for every release, right after you push it. This button tags the version currently written in <code>version.json</code> on the main branch as <code>v1.2.3</code> style.</p>
-<button id="tag" type="button" class="alt">Tag current main</button>
-<div id="tagMsg" class="msg"></div>
+<div class="bar-pub"><div class="in">
+<button id="publish" type="button">Publier</button>
+<div class="state" id="pubState">Aucun changement en attente.</div>
+<div id="pubMsg" class="msg hidden" style="margin:0;flex:1 1 100%"></div>
+</div></div>
 </section>
 
 </main>
 <script>
 const OWNER = "apolololo", REPO = "spotify-wrapped-pc", API = "https://api.github.com";
 const MESSAGES = {
-  update: "Please update to version {v}: it brings fixes and improvements.",
-  fixed: "The problem is fixed in version {v}. Please update.",
-  stay: "Version {v} is the recommended one. A newer version has a known problem, nothing to do.",
-  rollback: "Version {bad} has a known problem. Please switch to version {v} until it is fixed.",
-  maintenance: "A problem is being fixed. Your data is safe, nothing to do on your side."
+  update: "Merci de passer à la version {v} : elle apporte des corrections et des améliorations.",
+  fixed: "Le problème est corrigé dans la version {v}. Merci de mettre à jour.",
+  stay: "La version {v} est la version conseillée. Une version plus récente a un problème connu, rien à faire de ton côté.",
+  rollback: "La version {bad} a un problème connu. Merci de passer à la version {v} le temps de le corriger.",
+  maintenance: "Un problème est en cours de réparation. Tes données sont en sécurité, rien à faire de ton côté."
 };
+const CODES = { update: "invitation à mettre à jour", fixed: "problème corrigé", stay: "rester sur la version conseillée", rollback: "passer à une autre version", maintenance: "réparation en cours" };
 const $ = (id) => document.getElementById(id);
 const okV = (v) => /^\d+\.\d+\.\d+$/.test(String(v || ""));
 const cmp = (a, b) => { const x = a.split(".").map(Number), y = b.split(".").map(Number); for (let i = 0; i < 3; i++) if (x[i] !== y[i]) return y[i] - x[i]; return 0; };
 const LOCK = "yr-admin-gate", opened = Date.now();
-let token = "", sha = "", current = null, versions = [];
+let token = "", sha = "", current = null, versions = [], dirty = false, statsTimer = 0;
 
-const say = (id, text, kind) => { const n = $(id); n.textContent = text; n.className = "msg" + (kind ? " " + kind : ""); };
+const say = (id, text, kind) => { const n = $(id); n.textContent = text; n.className = "msg" + (kind ? " " + kind : "") + (text ? "" : " hidden"); };
 const gate = () => { try { return JSON.parse(localStorage.getItem(LOCK)) || { n: 0, until: 0 }; } catch { return { n: 0, until: 0 }; } };
 const saveGate = (g) => { try { localStorage.setItem(LOCK, JSON.stringify(g)); } catch {} };
 const failed = () => { const g = gate(); g.n += 1; g.until = g.n >= 3 ? Date.now() + Math.min(3600000, 30000 * 2 ** (g.n - 3)) : 0; saveGate(g); };
 const pause = (ms) => new Promise((r) => setTimeout(r, ms));
+const mark = (on = true) => {
+  dirty = on;
+  $("pubState").textContent = on ? "Modifications non publiées. Les utilisateurs ne les voient pas encore." : "Aucun changement en attente.";
+  $("pubState").className = "state" + (on ? " dirty" : "");
+};
 
 async function gh(path, opts = {}) {
   const res = await fetch(API + path, { ...opts, headers: { Accept: "application/vnd.github+json", Authorization: "Bearer " + token, ...(opts.body ? { "Content-Type": "application/json" } : {}) } });
   const data = res.status === 204 ? null : await res.json().catch(() => null);
-  if (!res.ok) throw new Error(data?.message || "GitHub error " + res.status);
+  if (!res.ok) throw new Error(data?.message || "Erreur GitHub " + res.status);
   return data;
 }
 const fill = (select, list, empty) => {
@@ -171,27 +281,31 @@ const fill = (select, list, empty) => {
   list.forEach((v) => { const o = document.createElement("option"); o.value = v; o.textContent = "v" + v; select.append(o); });
 };
 const view = { stable: "", blocked: new Set() };
+
 function paintNow() {
   const n = current?.notice;
   const parts = [
-    ["Recommended", current?.stable ? "v" + current.stable : "none (users follow the newest version)"],
-    ["Faulty", (current?.blocked || []).length ? current.blocked.map((v) => "v" + v).join(", ") : "none"],
-    ["Automatic rollback", current?.auto === false ? "off" : "on"],
-    ["Notice", n ? n.code + (n.version ? " (v" + n.version + ")" : "") : "none"]
+    ["Version conseillée", current?.stable ? "v" + current.stable : "aucune (les utilisateurs suivent la plus récente)"],
+    ["Versions à problème", (current?.blocked || []).length ? current.blocked.map((v) => "v" + v).join(", ") : "aucune"],
+    ["Retour automatique", current?.auto === false ? "désactivé" : "activé"],
+    ["Message", n ? (CODES[n.code] || n.code) + (n.version ? " (v" + n.version + ")" : "") : "aucun"],
+    ["Statistiques", current?.stats ? "activées" : "désactivées"]
   ];
-  $("now").replaceChildren(...parts.flatMap(([k, v], i) => { const row = document.createElement("div"); const b = document.createElement("b"); b.textContent = k + ": "; row.append(b, document.createTextNode(v)); return [row]; }));
+  $("now").replaceChildren(...parts.map(([k, v]) => { const row = document.createElement("div"); const b = document.createElement("b"); b.textContent = k + " : "; row.append(b, document.createTextNode(v)); return row; }));
 }
 function paintVersions() {
   const box = $("vlist");
   box.replaceChildren();
-  versions.forEach((v) => {
+  if (!versions.length) { const p = document.createElement("p"); p.className = "help"; p.textContent = "Aucune version étiquetée pour l'instant. Utilise le bouton « Étiqueter la version actuelle » ci-dessous."; box.append(p); return; }
+  versions.forEach((v, i) => {
     const row = document.createElement("div");
     row.className = "v";
-    const name = document.createElement("b");
-    name.textContent = "v" + v;
+    const name = document.createElement("span");
+    const b = document.createElement("b"); b.textContent = "v" + v; name.append(b);
+    if (i === 0) { const s = document.createElement("small"); s.textContent = "la plus récente"; name.append(s); }
     const seg = document.createElement("div");
     seg.className = "seg";
-    [["ok", "Normal"], ["rec", "Recommended"], ["bad", "Faulty"]].forEach(([key, label]) => {
+    [["ok", "Normale"], ["rec", "Conseillée"], ["bad", "À problème"]].forEach(([key, label]) => {
       const btn = document.createElement("button");
       btn.type = "button";
       btn.textContent = label;
@@ -203,6 +317,7 @@ function paintVersions() {
         if (key === "rec") view.stable = v;
         if (key === "bad") view.blocked.add(v);
         paintVersions();
+        mark();
       };
       seg.append(btn);
     });
@@ -215,20 +330,20 @@ function refreshPreview() {
   $("vWrap").classList.toggle("hidden", !["update", "fixed", "stay", "rollback"].includes(code));
   $("bWrap").classList.toggle("hidden", code !== "rollback");
   $("opts").classList.toggle("hidden", !code);
-  $("preview").textContent = code ? MESSAGES[code].replace("{v}", $("version").value).replace("{bad}", $("bad").value) : "No notice will be shown.";
+  $("preview").textContent = code ? MESSAGES[code].replace("{v}", $("version").value).replace("{bad}", $("bad").value) : "Aucun message ne sera affiché.";
 }
 function buildStatus() {
   const stable = view.stable;
   const blocked = [...view.blocked];
   const code = $("code").value;
-  if (stable && blocked.includes(stable)) throw new Error("The recommended version cannot be faulty.");
+  if (stable && blocked.includes(stable)) throw new Error("La version conseillée ne peut pas être une version à problème.");
   let notice = null;
   if (code) {
     const needsVersion = ["update", "fixed", "stay", "rollback"].includes(code);
     const version = needsVersion ? $("version").value : "";
     const bad = code === "rollback" ? $("bad").value : "";
-    if (needsVersion && !okV(version)) throw new Error("Pick a version for this message.");
-    if (code === "rollback" && (!okV(bad) || bad === version)) throw new Error("Pick two different versions.");
+    if (needsVersion && !okV(version)) throw new Error("Onglet Message : choisis une version pour ce message.");
+    if (code === "rollback" && (!okV(bad) || bad === version)) throw new Error("Onglet Message : choisis deux versions différentes.");
     const fields = { code, version, bad };
     if ($("show").value !== "both") fields.show = $("show").value;
     if ($("sticky").checked) fields.sticky = true;
@@ -239,12 +354,17 @@ function buildStatus() {
     notice = { id: same ? old.id : Number(old?.id || 0) + 1, ...fields };
   }
   const statsUrl = $("statsUrl").value.trim().replace(/\/$/, "");
-  if (statsUrl && !/^https:\/\/[a-z0-9.-]+(:\d+)?$/i.test(statsUrl)) throw new Error("The statistics address must look like https://name.workers.dev");
+  if (statsUrl && !/^https:\/\/[a-z0-9.-]+(:\d+)?$/i.test(statsUrl)) throw new Error("L'adresse des statistiques doit ressembler à https://nom.workers.dev");
   const status = { stable, blocked };
   if (statsUrl) status.stats = statsUrl;
   if (!$("auto").checked) status.auto = false;
   status.notice = notice;
   return status;
+}
+function paintStatsMode() {
+  const on = Boolean(current?.stats);
+  $("statsSetup").classList.toggle("hidden", on);
+  $("statsBody").classList.toggle("hidden", !on);
 }
 async function load() {
   const tags = await gh(`/repos/${OWNER}/${REPO}/tags?per_page=100`);
@@ -254,13 +374,14 @@ async function load() {
   current = JSON.parse(atob(file.content.replace(/\s/g, "")));
   fill($("version"), versions);
   fill($("bad"), versions);
-  fill($("below"), versions, "Everyone");
+  fill($("below"), versions, "Tout le monde");
   view.stable = versions.includes(current.stable) ? current.stable : "";
   view.blocked = new Set((current.blocked || []).filter((v) => versions.includes(v)));
   $("auto").checked = current.auto !== false;
   $("statsUrl").value = current.stats || "";
   paintVersions();
   paintNow();
+  paintStatsMode();
   const n = current.notice;
   $("code").value = n?.code || "";
   if (n?.version && versions.includes(n.version)) $("version").value = n.version;
@@ -270,30 +391,40 @@ async function load() {
   $("until").value = n?.until || "";
   $("sticky").checked = Boolean(n?.sticky);
   refreshPreview();
+  mark(false);
 }
 $("connect").onclick = async () => {
   const value = $("token").value.trim();
   const g = gate();
-  if (g.until > Date.now()) return say("loginMsg", "Too many attempts. Try again in " + Math.ceil((g.until - Date.now()) / 60000) + " min.", "bad");
-  if ($("website").value) { await pause(1500 + Math.random() * 1500); return say("loginMsg", "Could not connect.", "bad"); }
-  if (Date.now() - opened < 1500) return say("loginMsg", "Try again in a moment.", "bad");
-  if (!/^(github_pat_|ghp_)[A-Za-z0-9_]{20,}$/.test(value)) { failed(); await pause(800); return say("loginMsg", "Could not connect.", "bad"); }
+  if (g.until > Date.now()) return say("loginMsg", "Trop d'essais. Réessaie dans " + Math.ceil((g.until - Date.now()) / 60000) + " min.", "bad");
+  if ($("website").value) { await pause(1500 + Math.random() * 1500); return say("loginMsg", "Connexion impossible.", "bad"); }
+  if (Date.now() - opened < 1500) return say("loginMsg", "Réessaie dans un instant.", "bad");
+  if (!/^(github_pat_|ghp_)[A-Za-z0-9_]{20,}$/.test(value)) { failed(); await pause(800); return say("loginMsg", "Connexion impossible.", "bad"); }
   token = value;
   $("connect").disabled = true;
-  say("loginMsg", "Checking...");
+  say("loginMsg", "Vérification...");
   try {
     const me = await gh("/user");
-    if (String(me.login).toLowerCase() !== OWNER) throw new Error("This account is not the repository owner.");
+    if (String(me.login).toLowerCase() !== OWNER) throw new Error("Ce compte n'est pas le propriétaire du dépôt.");
     const repo = await gh(`/repos/${OWNER}/${REPO}`);
-    if (!repo.permissions?.push) throw new Error("This token cannot write to the repository.");
+    if (!repo.permissions?.push) throw new Error("Ce jeton n'a pas le droit d'écrire dans le dépôt.");
     await load();
     saveGate({ n: 0, until: 0 });
     $("token").value = "";
     $("login").classList.add("hidden");
     $("panel").classList.remove("hidden");
+    if (current.stats) loadStats();
+    startAuto();
   } catch (e) { token = ""; failed(); await pause(600 * Math.min(gate().n, 5)); say("loginMsg", e.message, "bad"); }
   $("connect").disabled = false;
 };
+$("tabs").addEventListener("click", (e) => {
+  const btn = e.target.closest("button[data-tab]");
+  if (!btn) return;
+  document.querySelectorAll("#tabs button").forEach((b) => b.classList.toggle("on", b === btn));
+  document.querySelectorAll(".tab").forEach((t) => t.classList.toggle("on", t.id === "tab-" + btn.dataset.tab));
+  if (btn.dataset.tab === "stats" && current?.stats) loadStats();
+});
 $("rollback").onclick = () => {
   if (versions.length < 2) return;
   const latest = versions[0], before = versions.find((v) => v !== latest && !view.blocked.has(v));
@@ -305,12 +436,14 @@ $("rollback").onclick = () => {
   $("bad").value = latest;
   paintVersions();
   refreshPreview();
+  mark();
 };
-$("reset").onclick = () => { view.stable = ""; view.blocked = new Set(); $("code").value = ""; paintVersions(); refreshPreview(); };
+$("reset").onclick = () => { view.stable = ""; view.blocked = new Set(); $("code").value = ""; paintVersions(); refreshPreview(); mark(); };
 ["code", "version", "bad"].forEach((id) => $(id).addEventListener("change", refreshPreview));
+["code", "version", "bad", "show", "below", "until", "sticky", "auto", "statsUrl"].forEach((id) => { $(id).addEventListener("input", () => mark()); $(id).addEventListener("change", () => mark()); });
 $("publish").onclick = async () => {
   $("publish").disabled = true;
-  say("pubMsg", "Publishing...");
+  say("pubMsg", "Publication...");
   try {
     const status = buildStatus();
     const body = { message: "Status: " + (status.notice ? status.notice.code : "no notice") + ", stable " + (status.stable || "latest"), content: btoa(JSON.stringify(status, null, "\t") + "\n"), sha, branch: "main" };
@@ -318,72 +451,86 @@ $("publish").onclick = async () => {
     sha = res.content.sha;
     current = status;
     paintNow();
-    say("pubMsg", "Published. Users see it within a few minutes.", "ok");
+    paintStatsMode();
+    mark(false);
+    say("pubMsg", "Publié. Les utilisateurs le voient d'ici quelques minutes.", "ok");
+    if (current.stats) loadStats();
   } catch (e) { say("pubMsg", e.message, "bad"); }
   $("publish").disabled = false;
 };
-let statsTimer = 0;
-const ago = (s) => s < 90 ? s + " s" : s < 5400 ? Math.round(s / 60) + " min" : s < 172800 ? Math.round(s / 3600) + " h" : Math.round(s / 86400) + " d";
+
+const ago = (s) => s < 90 ? s + " s" : s < 5400 ? Math.round(s / 60) + " min" : s < 172800 ? Math.round(s / 3600) + " h" : Math.round(s / 86400) + " j";
+const fromDays = (n) => n === 1 ? "1 session" : n + " sessions";
 async function loadStats() {
   const base = (current?.stats || "").replace(/\/$/, "");
-  if (!base) return say("statsMsg", "Add the statistics address and press Publish first.", "bad");
-  say("statsMsg", "Loading...");
+  if (!base) return;
+  say("statsMsg", "Chargement...");
   try {
     const res = await fetch(base + "/stats?minutes=" + $("fRange").value, { headers: { Authorization: "Bearer " + token } });
     const data = await res.json().catch(() => null);
-    if (!res.ok || !data) throw new Error(data?.error || "Server error " + res.status);
+    if (!res.ok || !data) throw new Error(data?.error === "forbidden" ? "Accès refusé : le serveur n'accepte que ton jeton GitHub." : data?.error || "Erreur du serveur " + res.status);
     const wanted = $("fVersion").value;
-    const kept = fVersion(data.versions || []);
+    const kept = syncVersions(data.versions || []);
     const rows = (data.sessions || []).filter((x) => !wanted || x.v === wanted);
     const total = wanted ? rows.length : (data.total ?? rows.length);
-    $("statsNow").replaceChildren();
-    const b = document.createElement("b");
-    b.textContent = total + (total === 1 ? " session" : " sessions");
-    $("statsNow").append(b, document.createTextNode((wanted ? " on v" + wanted : " in this period") + (data.active != null ? " | " + data.active + " active now" : "")));
+    $("fActive").textContent = data.active ?? 0;
+    $("fTotal").textContent = total;
+    $("fTotalLabel").textContent = wanted ? "sessions sur la v" + wanted : "sessions sur la période";
+    $("fCount").textContent = kept.length;
+    $("statsNow").textContent = fromDays(total) + (wanted ? " sur v" + wanted : " sur la période") + (data.active != null ? " | " + data.active + " actives maintenant" : "");
     const max = Math.max(1, ...kept.map((x) => x.n));
-    $("statsBars").replaceChildren(...kept.map((x) => {
-      const row = document.createElement("div"); row.className = "bar";
+    $("statsBars").replaceChildren(...(kept.length ? kept : []).map((x) => {
+      const row = document.createElement("div"); row.className = "bar" + (wanted === x.v ? " sel" : "");
       const name = document.createElement("b"); name.textContent = "v" + x.v;
       const track = document.createElement("div"); const fillBar = document.createElement("i"); fillBar.style.width = Math.max(3, x.n / max * 100) + "%"; track.append(fillBar);
       const n = document.createElement("span"); n.textContent = x.n;
       row.append(name, track, n);
+      row.onclick = () => { $("fVersion").value = wanted === x.v ? "" : x.v; loadStats(); };
       return row;
     }));
+    if (!kept.length) { const p = document.createElement("p"); p.className = "help"; p.textContent = "Aucune session sur cette période."; $("statsBars").append(p); }
     const head = document.createElement("div"); head.className = "srow";
-    ["Session", "Version", "System", "Install", "Seen / length"].forEach((h) => { const c = document.createElement("b"); c.textContent = h; head.append(c); });
+    ["Session", "Version", "Système", "Installation", "Dernier signal", "Durée"].forEach((h) => { const c = document.createElement("b"); c.textContent = h; head.append(c); });
     $("statsList").replaceChildren(...(rows.length ? [head] : []), ...rows.slice(0, 200).map((x) => {
       const row = document.createElement("div"); row.className = "srow";
-      [String(x.s).slice(0, 6), "v" + x.v, x.os, x.src, ago(x.seen) + " ago, " + ago(Math.max(0, x.length)) + " long"].forEach((text) => { const c = document.createElement("span"); c.textContent = text; row.append(c); });
+      [String(x.s).slice(0, 6), "v" + x.v, x.os, x.src === "manual" ? "Manuelle" : "Marketplace", "il y a " + ago(x.seen), ago(Math.max(0, x.length))].forEach((text) => { const c = document.createElement("span"); c.textContent = text; row.append(c); });
       return row;
     }));
     say("statsMsg", "");
   } catch (e) { say("statsMsg", e.message, "bad"); }
 }
-function fVersion(list) {
+function syncVersions(list) {
   const select = $("fVersion"), keep = select.value;
-  const all = [...new Set([...list.map((x) => x.v)])].sort(cmp);
-  if (all.join() !== [...select.options].slice(1).map((o) => o.value).join()) { fill(select, all, "All versions"); select.value = all.includes(keep) ? keep : ""; }
+  const all = [...new Set(list.map((x) => x.v))].sort(cmp);
+  if (all.join() !== [...select.options].slice(1).map((o) => o.value).join()) { fill(select, all, "Toutes les versions"); select.value = all.includes(keep) ? keep : ""; }
   return list.slice().sort((a, b) => cmp(a.v, b.v));
 }
-fill($("fVersion"), [], "All versions");
+fill($("fVersion"), [], "Toutes les versions");
+function startAuto() {
+  clearInterval(statsTimer);
+  if ($("autoStats").checked) statsTimer = setInterval(() => { if (!document.hidden && $("tab-stats").classList.contains("on")) loadStats(); }, 30000);
+}
 $("loadStats").onclick = loadStats;
 $("fVersion").onchange = loadStats;
 $("fRange").onchange = loadStats;
-$("autoStats").onchange = () => { clearInterval(statsTimer); if ($("autoStats").checked) { loadStats(); statsTimer = setInterval(loadStats, 30000); } };
+$("autoStats").onchange = () => { startAuto(); if ($("autoStats").checked) loadStats(); };
 $("tag").onclick = async () => {
   $("tag").disabled = true;
-  say("tagMsg", "Tagging...");
+  say("tagMsg", "Création de l'étiquette...");
   try {
     const file = await gh(`/repos/${OWNER}/${REPO}/contents/version.json?ref=main`);
     const version = JSON.parse(atob(file.content.replace(/\s/g, ""))).version;
-    if (!okV(version)) throw new Error("Unreadable version.json.");
+    if (!okV(version)) throw new Error("version.json illisible.");
     const head = await gh(`/repos/${OWNER}/${REPO}/git/ref/heads/main`);
     await gh(`/repos/${OWNER}/${REPO}/git/refs`, { method: "POST", body: JSON.stringify({ ref: "refs/tags/v" + version, sha: head.object.sha }) });
-    say("tagMsg", "Tag v" + version + " created.", "ok");
+    say("tagMsg", "Étiquette v" + version + " créée.", "ok");
+    const wasDirty = dirty;
     await load();
-  } catch (e) { say("tagMsg", e.message, "bad"); }
+    if (wasDirty) mark();
+  } catch (e) { say("tagMsg", /already exists/i.test(e.message) ? "Cette version a déjà une étiquette." : e.message, "bad"); }
   $("tag").disabled = false;
 };
+window.addEventListener("beforeunload", (e) => { if (dirty) { e.preventDefault(); e.returnValue = ""; } });
 </script>
 </body>
 </html>

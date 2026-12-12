@@ -84,8 +84,8 @@
 			fr: ["Une notification t'avertit dès qu'une mise à jour est disponible, sans relancer Spotify", "Les fenêtres du Rewind sont maintenant protégées des thèmes et des autres extensions, elles gardent leur apparence", "Compteur d'utilisation anonyme et facultatif (version et système seulement), désactivable dans Mes données"],
 		},
 		fixes: {
-			en: ["After updating from the update window, the \"What's new\" window no longer appears a second time", "In the quiz stories, the next story no longer slides in by itself after you scrolled away and came back", "The Allow and Spotify buttons could not be clicked when choosing a backup folder", "The loading bar of the Rewind now shows a real percentage and always reaches 100%"],
-			fr: ["Après une mise à jour depuis la fenêtre de mise à jour, la fenêtre « Nouveautés » ne s'affiche plus une deuxième fois", "Dans les stories quiz, la story suivante ne défile plus toute seule quand tu as fait défiler puis es revenu", "Les boutons Autoriser et ceux de Spotify ne répondaient plus au choix du dossier de sauvegarde", "La barre de chargement du Rewind affiche un vrai pourcentage et arrive toujours à 100 %"],
+			en: ["After updating from the update window, the \"What's new\" window no longer appears a second time", "In the quiz stories, the next story no longer slides in by itself after you scrolled away and came back", "The Allow and Spotify buttons could not be clicked when choosing a backup folder", "The loading bar of the Rewind now shows a real percentage and always reaches 100%", "The round button in Spotify's top bar showed an empty square instead of the logo", "The \"What's new\" window no longer appears again after an update you already read"],
+			fr: ["Après une mise à jour depuis la fenêtre de mise à jour, la fenêtre « Nouveautés » ne s'affiche plus une deuxième fois", "Dans les stories quiz, la story suivante ne défile plus toute seule quand tu as fait défiler puis es revenu", "Les boutons Autoriser et ceux de Spotify ne répondaient plus au choix du dossier de sauvegarde", "La barre de chargement du Rewind affiche un vrai pourcentage et arrive toujours à 100 %", "Le bouton rond de la barre du haut de Spotify affichait un carré vide au lieu du logo", "La fenêtre « Nouveautés » ne réapparaît plus après une mise à jour déjà lue"],
 		},
 	};
 
@@ -1426,9 +1426,9 @@ a.yr-primary,a.yr-primary:hover{color:#04210f}
 @keyframes yr-flick{from{transform:translateY(0);filter:brightness(1)}to{transform:translateY(-.5cqw);filter:brightness(1.12)}}
 @keyframes yr-burst{0%{transform:scale(.7)}60%{transform:scale(1.18)}100%{transform:scale(1)}}
 @keyframes yr-spark{0%{opacity:0;transform:translateY(0) scale(1)}15%{opacity:.95}100%{opacity:0;transform:translateY(-15cqw) scale(.3)}}
-.yr-topbar{display:inline-flex!important;align-items:center!important;justify-content:center!important;flex:none!important;position:relative!important;overflow:hidden!important;width:34px!important;min-width:34px!important;max-width:34px!important;height:34px!important;padding:0!important;margin:0 8px!important;border-radius:10px!important;border:1px solid rgba(255,255,255,.18)!important;cursor:pointer;box-sizing:border-box!important;color:#fff!important;background:radial-gradient(90% 90% at 10% 0,#8b5cff,transparent 62%),radial-gradient(80% 80% at 100% 100%,#2ee6ff,transparent 62%),radial-gradient(60% 60% at 100% 0,#ff5e7a,transparent 70%),#0c0916!important}
+.yr-topbar{display:inline-flex!important;align-items:center!important;justify-content:center!important;flex:none!important;position:relative!important;overflow:hidden!important;width:34px!important;min-width:34px!important;max-width:34px!important;height:34px!important;padding:0!important;margin:0 8px!important;border-radius:50%!important;border:1px solid rgba(255,255,255,.18)!important;cursor:pointer;box-sizing:border-box!important;color:#fff!important;background:radial-gradient(90% 90% at 10% 0,#8b5cff,transparent 62%),radial-gradient(80% 80% at 100% 100%,#2ee6ff,transparent 62%),radial-gradient(60% 60% at 100% 0,#ff5e7a,transparent 70%),#0c0916!important}
 .yr-topbar{position:relative!important;align-self:center!important}
-.yr-topbar::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.42;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 1.5 0 0 0 -.5'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.yr-topbar::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.16;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 1.5 0 0 0 -.5'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 .yr-topbar:hover{filter:brightness(1.18)}
 .yr-top{position:relative;z-index:1;display:inline-flex;align-items:center;justify-content:center;width:100%;height:100%;line-height:0}
 .yr-top svg{width:20px;height:20px;stroke-width:2.2}
@@ -1797,7 +1797,7 @@ a.yr-primary,a.yr-primary:hover{color:#04210f}
 @media (prefers-reduced-motion:reduce){.yr-sec.on .yr-rib{animation:none}}
 @media (prefers-reduced-motion:reduce){.yr-in,.yr-pop,.yr-col i,.yr-blob,.yr-fill{animation:none}}
 `;
-	const OUTER_CSS = CSS.split("\n").filter((line) => line.startsWith(".yr-topbar")).join("\n");
+	const OUTER_CSS = CSS.split("\n").filter((line) => /^\.yr-top(bar)?[\s{:.]/.test(line)).join("\n");
 	const ROOT_CSS = `.yr-root{font-family:-apple-system,"SF Pro Display","Segoe UI Variable Display",var(--font-family,system-ui),sans-serif;font-size:16px;line-height:1.4;color:#fff;pointer-events:none;-webkit-font-smoothing:antialiased;text-align:start;letter-spacing:normal;text-transform:none}
 .yr-root *{box-sizing:border-box}
 .yr-overlay,.yr-snack,.yr-toast{pointer-events:auto}`;
@@ -3725,6 +3725,7 @@ a.yr-primary,a.yr-primary:hover{color:#04210f}
 		if (previous === VERSION) return;
 		if (!store.get("setup")) return store.set("version", VERSION);
 		if (previous && !isNewer(VERSION, previous)) return store.set("version", VERSION);
+		if (Number(store.get("n:update:" + VERSION + ":count") || 0) > 0) return store.set("version", VERSION);
 		if (closeCurrent) return;
 		store.set("version", VERSION);
 		shownNotes = true;

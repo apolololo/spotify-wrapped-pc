@@ -100,6 +100,7 @@ The full commands (turn back on, delete the file) are on the [website](https://a
 
 ## Privacy
 - Your history stays on your computer, in Spotify and in your backup folder.
+- An optional anonymous counter sends, while Spotify is open, a random code made at each launch, the extension version, your system (Windows, macOS or Linux), the install type and the language. It never contains your name, your listening or your IP address. Turn it off in **My data**, **Anonymous statistics**.
 - Genres come from [MusicBrainz](https://musicbrainz.org) (your top artist names are sent to it). Updates are downloaded from this repository.
 
 ## License

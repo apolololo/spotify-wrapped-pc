@@ -1,6 +1,6 @@
 // NAME: Yearly Rewind - Wrapped for PC
 // DESCRIPTION: Listening stats and an animated year-in-review for Spotify. Not affiliated with Spotify.
-// VERSION: 1.2.3
+// VERSION: 1.3.0
 // AUTHOR: justttapo (https://x.com/justttapo)
 // SOURCE: https://github.com/apolololo/spotify-wrapped-pc
 // Copyright (c) 2026 justttapo (apolololo). All rights reserved. See LICENSE.
@@ -12,7 +12,7 @@
 		setTimeout(yearlyRewind, 300);
 		return;
 	}
-	const VERSION = "1.2.3";
+	const VERSION = "1.3.0";
 	const isNewerVersion = (a, b) => {
 		const x = String(a).split(".").map(Number), y = String(b).split(".").map(Number);
 		for (let k = 0; k < 3; k++) { if ((x[k] || 0) !== (y[k] || 0)) return (x[k] || 0) > (y[k] || 0); }
@@ -20,6 +20,9 @@
 	};
 	let suspended = false;
 	let stopEngine = null;
+	let uiNodes = null;
+	function uiFind(selector) { return uiNodes?.box.querySelector(selector) || null; }
+	function uiFindAll(selector) { return uiNodes ? [...uiNodes.box.querySelectorAll(selector)] : []; }
 	const SOURCE = /\/extensions\/yearly-rewind\.js/i.test((document.currentScript && document.currentScript.src) || "") ? "manual" : "marketplace";
 	window.yearlyRewindCopies = [...(window.yearlyRewindCopies || []), { version: VERSION, source: SOURCE }];
 	if (window.YearlyRewind) {
@@ -45,7 +48,7 @@
 		suspended = true;
 		stopEngine?.();
 		d.replaced = true;
-		document.querySelectorAll(".yr-overlay").forEach((o) => o.remove());
+		uiFindAll(".yr-overlay").forEach((o) => o.remove());
 	});
 	const LOG = [];
 	const logLine = (level, args) => {
@@ -76,10 +79,13 @@
 	const RAW_URL = "https://raw.githubusercontent.com/apolololo/spotify-wrapped-pc/main/";
 	const RELEASE = {
 		version: VERSION,
-		changelog: { en: [], fr: [] },
+		changelog: {
+			en: ["A notification tells you as soon as an update is available, no need to restart Spotify", "The Rewind windows are now protected from themes and other extensions, so they keep their look", "Optional anonymous usage counter (version and system only), which you can turn off in My data"],
+			fr: ["Une notification t'avertit dès qu'une mise à jour est disponible, sans relancer Spotify", "Les fenêtres du Rewind sont maintenant protégées des thèmes et des autres extensions, elles gardent leur apparence", "Compteur d'utilisation anonyme et facultatif (version et système seulement), désactivable dans Mes données"],
+		},
 		fixes: {
-			en: ["Popup headers are now part of the window: compact, flush with its edges, and the content slides under them"],
-			fr: ["Les en-têtes des fenêtres font maintenant partie de la fenêtre : compacts, collés aux bords, et le contenu glisse dessous"],
+			en: ["After updating from the update window, the \"What's new\" window no longer appears a second time", "In the quiz stories, the next story no longer slides in by itself after you scrolled away and came back", "The Allow and Spotify buttons could not be clicked when choosing a backup folder", "The loading bar of the Rewind now shows a real percentage and always reaches 100%"],
+			fr: ["Après une mise à jour depuis la fenêtre de mise à jour, la fenêtre « Nouveautés » ne s'affiche plus une deuxième fois", "Dans les stories quiz, la story suivante ne défile plus toute seule quand tu as fait défiler puis es revenu", "Les boutons Autoriser et ceux de Spotify ne répondaient plus au choix du dossier de sauvegarde", "La barre de chargement du Rewind affiche un vrai pourcentage et arrive toujours à 100 %"],
 		},
 	};
 
@@ -99,8 +105,18 @@
 		const stable = okVersion(raw.stable) ? raw.stable : "";
 		const blocked = Array.isArray(raw.blocked) ? raw.blocked.filter(okVersion).slice(0, 30) : [];
 		const n = raw.notice && typeof raw.notice === "object" ? raw.notice : null;
-		const notice = n && NOTICE_CODES.includes(n.code) && Number.isFinite(Number(n.id)) ? { id: Number(n.id), code: n.code, version: okVersion(n.version) ? n.version : "", bad: okVersion(n.bad) ? n.bad : "" } : null;
-		return { stable, blocked, notice };
+		const notice = n && NOTICE_CODES.includes(n.code) && Number.isFinite(Number(n.id)) ? {
+			id: Number(n.id),
+			code: n.code,
+			version: okVersion(n.version) ? n.version : "",
+			bad: okVersion(n.bad) ? n.bad : "",
+			show: ["banner", "toast"].includes(n.show) ? n.show : "both",
+			sticky: n.sticky === true,
+			until: /^\d{4}-\d{2}-\d{2}$/.test(String(n.until || "")) ? n.until : "",
+			below: okVersion(n.below) ? n.below : "",
+		} : null;
+		const stats = /^https:\/\/[a-z0-9.-]+(:\d+)?\/?$/i.test(String(raw.stats || "")) ? String(raw.stats).replace(/\/$/, "") : "";
+		return { stable, blocked, auto: raw.auto !== false, stats, notice };
 	}
 	const savedStatus = () => cleanStatus(readJson(STATUS_KEY)?.status);
 	const badLocal = () => { const b = readJson(BAD_KEY); return b && okVersion(b.version) && Date.now() - Number(b.at || 0) < 3 * 86400000 ? b : null; };
@@ -186,7 +202,7 @@
 		const held = readJson(APP_KEY);
 		if (held?.pinned && held.version !== status.stable && held.version !== VERSION) { try { localStorage.removeItem(APP_KEY); } catch {} }
 		if (held?.pinned && held.version === status.stable) return;
-		if (!status.blocked.includes(VERSION) || !status.stable || status.stable === VERSION || status.blocked.includes(status.stable)) return;
+		if (!status.auto || !status.blocked.includes(VERSION) || !status.stable || status.stable === VERSION || status.blocked.includes(status.stable)) return;
 		const last = readJson(SWITCH_KEY);
 		if (last && last.v === status.stable && Date.now() - Number(last.at || 0) < 1800000) return;
 		try {
@@ -726,7 +742,15 @@
 		return { added, files, partial: seen >= SEARCH_LIMIT };
 	}
 
-	const pickFolder = (mode = "read", startIn = "documents") => window.showDirectoryPicker({ mode, startIn });
+	const nativePrompt = async (fn) => {
+		const host = document.getElementById("yearly-rewind-root");
+		const before = host?.style.visibility;
+		if (host) host.style.setProperty("visibility", "hidden", "important");
+		try { return await fn(); }
+		finally { if (host) host.style.setProperty("visibility", before || "visible", "important"); }
+	};
+	const pickFolder = (mode = "read", startIn = "documents") => nativePrompt(() => window.showDirectoryPicker({ mode, startIn }));
+	const askPermission = (handle) => nativePrompt(() => handle.requestPermission({ mode: "readwrite" }));
 
 	const RAW_PLATFORM = String(navigator.userAgentData?.platform || navigator.platform || navigator.userAgent || "");
 	const OS_KNOWN = /mac|darwin|win|linux|x11|cros/i.test(RAW_PLATFORM);
@@ -995,10 +1019,11 @@
 		let errors = 0;
 		for (let i = 0; i < subset.length && errors < 3 && !stopped?.(); i++) {
 			const tags = await artistGenres(subset[i].name);
-			if (!tags) { errors++; continue; }
-			tags.forEach((g, rank) => scores.set(g, (scores.get(g) || 0) + subset[i].ms / (rank + 1)));
+			if (!tags) errors++;
+			else tags.forEach((g, rank) => scores.set(g, (scores.get(g) || 0) + subset[i].ms / (rank + 1)));
 			onProgress?.(i + 1, subset.length);
 		}
+		onProgress?.(subset.length, subset.length);
 		const total = [...scores.values()].reduce((a, b) => a + b, 0);
 		return [...scores].sort((a, b) => b[1] - a[1]).slice(0, 5).map(([name, v]) => ({ name, share: v / total }));
 	}
@@ -1129,7 +1154,8 @@ a.yr-primary,a.yr-primary:hover{color:#04210f}
 .yr-check{display:flex;gap:8px;align-items:center;font-size:14px;cursor:pointer}
 .yr-spinner{width:44px;height:44px;border-radius:50%;border:4px solid rgba(255,255,255,.18);border-top-color:#4cf08a;animation:yr-spin .9s linear infinite}
 .yr-progress{width:100%;height:8px;border-radius:99px;background:rgba(255,255,255,.14);overflow:hidden}
-.yr-progress i{display:block;height:100%;width:0;border-radius:99px;background:#4cf08a;transition:width .4s}
+.yr-progress i{display:block;height:100%;width:0;border-radius:99px;background:#4cf08a;transition:width .25s linear}
+.yr-percent{font-size:15px;font-weight:700;font-variant-numeric:tabular-nums;color:#fff}
 @keyframes yr-spin{to{transform:rotate(360deg)}}
 .yr-box{padding:16px}
 .yr-box h3{margin:0 0 8px;font-size:15px;color:#fff}
@@ -1757,7 +1783,7 @@ a.yr-primary,a.yr-primary:hover{color:#04210f}
 .yr-dbar .yr-dx{position:static;margin-left:auto;flex:none}
 .yr-dbody{flex:1 1 auto;min-height:0;align-self:stretch;overflow:auto;display:flex;flex-direction:column;overscroll-behavior:contain}
 
-.yr-overlay{-webkit-app-region:drag}
+.yr-overlay{-webkit-app-region:drag;clip-path:polygon(84px 0,calc(100% - 160px) 0,calc(100% - 160px) 44px,100% 44px,100% 100%,0 100%,0 44px,84px 44px)}
 .yr-overlay *{-webkit-app-region:no-drag}
 .yr-overlay .yr-confirm{-webkit-app-region:drag}
 .yr-notesdlg h2{font-size:20px;line-height:1.25;margin-top:0}
@@ -1771,16 +1797,34 @@ a.yr-primary,a.yr-primary:hover{color:#04210f}
 @media (prefers-reduced-motion:reduce){.yr-sec.on .yr-rib{animation:none}}
 @media (prefers-reduced-motion:reduce){.yr-in,.yr-pop,.yr-col i,.yr-blob,.yr-fill{animation:none}}
 `;
+	const OUTER_CSS = CSS.split("\n").filter((line) => line.startsWith(".yr-topbar")).join("\n");
+	const ROOT_CSS = `.yr-root{font-family:-apple-system,"SF Pro Display","Segoe UI Variable Display",var(--font-family,system-ui),sans-serif;font-size:16px;line-height:1.4;color:#fff;pointer-events:none;-webkit-font-smoothing:antialiased;text-align:start;letter-spacing:normal;text-transform:none}
+.yr-root *{box-sizing:border-box}
+.yr-overlay,.yr-snack,.yr-toast{pointer-events:auto}`;
 	document.querySelectorAll("#yearly-rewind-style").forEach((x) => x.remove());
-	document.head.append(el("style", { id: "yearly-rewind-style" }, CSS));
+	document.head.append(el("style", { id: "yearly-rewind-style" }, OUTER_CSS));
+
+	function uiBox() {
+		if (uiNodes?.host.isConnected) return uiNodes.box;
+		document.querySelectorAll("#yearly-rewind-root").forEach((x) => x.remove());
+		const host = document.createElement("div");
+		host.id = "yearly-rewind-root";
+		host.style.cssText = "all:initial!important;position:fixed!important;inset:0!important;z-index:2147483000!important;pointer-events:none!important;display:block!important";
+		const shadow = host.attachShadow({ mode: "open" });
+		const box = div("yr-root");
+		shadow.append(el("style", {}, CSS + ROOT_CSS), box);
+		document.body.append(host);
+		uiNodes = { host, box };
+		return box;
+	}
 
 	let closeCurrent = null;
 
 	function notify(message, isError) {
-		document.querySelector(".yr-snack")?.remove();
+		uiFind(".yr-snack")?.remove();
 		const snack = div("yr-snack" + (isError ? " error" : ""), message);
 		snack.setAttribute("role", "status");
-		document.body.append(snack);
+		uiBox().append(snack);
 		setTimeout(() => snack.remove(), isError ? 6000 : 3500);
 	}
 
@@ -1847,7 +1891,7 @@ a.yr-primary,a.yr-primary:hover{color:#04210f}
 
 	function openOverlay(content, onKey, onClose, { locked = false } = {}) {
 		closeCurrent?.();
-		document.querySelectorAll(".yr-overlay").forEach((o) => o.remove());
+		uiFindAll(".yr-overlay").forEach((o) => o.remove());
 		const overlay = div("yr-overlay", content);
 		overlay.setAttribute("role", "dialog");
 		overlay.setAttribute("aria-modal", "true");
@@ -1873,7 +1917,7 @@ a.yr-primary,a.yr-primary:hover{color:#04210f}
 			onClose?.();
 		}
 		window.addEventListener("keydown", key, true);
-		document.body.append(overlay);
+		uiBox().append(overlay);
 		closeCurrent = close;
 		return close;
 	}
@@ -2336,7 +2380,7 @@ a.yr-primary,a.yr-primary:hover{color:#04210f}
 				button.classList.add("right");
 				feedback.textContent = success;
 				feedback.classList.add("show");
-				{ const from = api.index(); setTimeout(() => { if (api.index() === from) api.next(); }, 2400); }
+				{ const from = api.index(), seen = api.touches(); setTimeout(() => { if (api.index() === from && api.touches() === seen) api.next(); }, 2400); }
 			} else {
 				button.classList.add("wrong", "gone");
 			}
@@ -2692,6 +2736,7 @@ a.yr-primary,a.yr-primary:hover{color:#04210f}
 			next: () => go(index + 1),
 			go: (i) => go(i),
 			index: () => index,
+			touches: () => touches,
 		};
 		sections = buildSections(stats, genres, api);
 		const scroller = div("yr-scroll");
@@ -2729,7 +2774,8 @@ a.yr-primary,a.yr-primary:hover{color:#04210f}
 		const stage = div("yr-rwstage", scroller, div("yr-rwtop", eq), nextButton, stamp);
 		const frame = div("yr-rwframe", stage, closeButton, dots);
 		let manual = false;
-		const touched = () => { manual = true; clearTimeout(timer); };
+		let touches = 0;
+		const touched = () => { manual = true; touches++; clearTimeout(timer); };
 		let wheelAt = 0, wheelSum = 0;
 		frame.addEventListener("wheel", (e) => {
 			touched();
@@ -3102,8 +3148,12 @@ a.yr-primary,a.yr-primary:hover{color:#04210f}
 		let cancelled = false;
 		const label = div("yr-muted", t("Lecture de tes écoutes…", "Reading your history…"));
 		const fill = el("i");
+		const percent = el("b", { class: "yr-percent" }, "0%");
+		let shown = 0;
 		const progress = (value, message) => {
-			fill.style.width = value + "%";
+			shown = Math.max(shown, Math.min(100, Math.round(value)));
+			fill.style.width = shown + "%";
+			percent.textContent = shown + "%";
 			if (message) label.textContent = message;
 		};
 		const close = openOverlay(div("yr-dialog yr-loading",
@@ -3111,6 +3161,7 @@ a.yr-primary,a.yr-primary:hover{color:#04210f}
 			el("h2", {}, t("Préparation de ton Rewind", "Preparing your Rewind")),
 			label,
 			div("yr-progress", fill),
+			percent,
 			div("yr-muted", t("Jusqu'à une minute la première fois", "Up to a minute the first time")),
 			el("button", { type: "button", class: "yr-btn", onclick: () => { cancelled = true; preparing = false; closeCurrent?.(); } }, t("Annuler", "Cancel"))),
 			null, null, { locked: true });
@@ -3128,9 +3179,11 @@ a.yr-primary,a.yr-primary:hover{color:#04210f}
 			if (cancelled) return;
 			progress(55, t("Analyse de tes genres…", "Analysing your genres…"));
 			const genres = await topGenres(stats, (i, n) => {
-				if (!cancelled) progress(55 + (i / n) * 45, t(`Analyse de tes genres… ${i}/${n}`, `Analysing your genres… ${i}/${n}`));
+				if (!cancelled) progress(55 + (i / n) * 40, t("Analyse de tes genres…", "Analysing your genres…"));
 			}, () => cancelled).catch(() => []);
 			if (cancelled) return;
+			progress(100, t("C'est prêt", "Ready"));
+			await new Promise((r) => setTimeout(r, 350));
 			return playScroll(stats, genres);
 		} catch (e) {
 			log.error("[Rewind] launch", e);
@@ -3190,7 +3243,7 @@ a.yr-primary,a.yr-primary:hover{color:#04210f}
 	async function openFolder(dir) {
 		let start = dir;
 		try { if (await folderAllowed(dir)) start = await dataFolder(dir); } catch {}
-		try { await window.showDirectoryPicker({ mode: "read", startIn: start }); }
+		try { await nativePrompt(() => window.showDirectoryPicker({ mode: "read", startIn: start })); }
 		catch (e) { if (e.name !== "AbortError") notify(t("Impossible d'ouvrir le dossier.", "Could not open the folder."), true); }
 	}
 
@@ -3210,7 +3263,7 @@ a.yr-primary,a.yr-primary:hover{color:#04210f}
 	const sameFolder = async (a, b) => (a?.isSameEntry ? a.isSameEntry(b) : a?.name === b?.name);
 
 	async function removeBackups(dir) {
-		if (!(await folderAllowed(dir)) && (await dir.requestPermission({ mode: "readwrite" })) !== "granted") throw Object.assign(new Error("permission"), { name: "NotAllowedError" });
+		if (!(await folderAllowed(dir)) && (await askPermission(dir)) !== "granted") throw Object.assign(new Error("permission"), { name: "NotAllowedError" });
 		const data = await findData(dir);
 		if (!data) return 0;
 		const names = [];
@@ -3275,7 +3328,7 @@ a.yr-primary,a.yr-primary:hover{color:#04210f}
 		const allow = () => guard(async () => {
 			if (!(await folderAllowed(target))) {
 				const started = Date.now();
-				if ((await target.requestPermission({ mode: "readwrite" })) !== "granted") return refused(Date.now() - started < 400);
+				if ((await askPermission(target)) !== "granted") return refused(Date.now() - started < 400);
 			}
 			await connect();
 		});
@@ -3395,7 +3448,7 @@ a.yr-primary,a.yr-primary:hover{color:#04210f}
 		const dir = await folderHandle();
 		if (!dir) return showAccess("off", null);
 		try {
-			if ((await dir.requestPermission({ mode: "readwrite" })) === "granted") {
+			if ((await askPermission(dir)) === "granted") {
 				await syncFolder();
 				if ((await checkAccess()) === "ok") {
 					store.del("access-failures");
@@ -3544,6 +3597,7 @@ a.yr-primary,a.yr-primary:hover{color:#04210f}
 			return;
 		}
 		store.del("available");
+		store.set("version", version);
 		tick();
 		savePending();
 		await flush();
@@ -3554,6 +3608,8 @@ a.yr-primary,a.yr-primary:hover{color:#04210f}
 	function activeNotice() {
 		const status = savedStatus(), n = status?.notice;
 		if (!n) return null;
+		if (n.until && new Date().toISOString().slice(0, 10) > n.until) return null;
+		if (n.below && !isNewerVersion(n.below, VERSION)) return null;
 		let relevant = true;
 		if (n.code === "update" || n.code === "fixed") relevant = Boolean(n.version) && isNewerVersion(n.version, VERSION);
 		else if (n.code === "stay") relevant = n.version === VERSION;
@@ -3571,12 +3627,12 @@ a.yr-primary,a.yr-primary:hover{color:#04210f}
 
 	function noticeBar(onChange) {
 		const n = activeNotice();
-		if (!n || (n.code !== "rollback" && store.get("notice:hidden") === String(n.id))) return [];
+		if (!n || n.show === "toast" || (n.code !== "rollback" && !n.sticky && store.get("notice:hidden") === String(n.id))) return [];
 		const urgent = n.code === "rollback";
 		const target = n.code === "rollback" || n.code === "update" || n.code === "fixed" ? n.version : "";
 		const buttons = [];
 		if (target) buttons.push(dialogButton(n.code === "rollback" ? t("Passer à cette version", "Switch to this version") : t("Mise à jour", "Update"), (e) => busy(e.currentTarget, t("Installation…", "Installing…"), () => applyVersion(target)), urgent ? "yr-bad-btn" : "yr-primary"));
-		if (!urgent) buttons.push(dialogButton(t("Masquer", "Hide"), () => { store.set("notice:hidden", String(n.id)); onChange(); }));
+		if (!urgent && !n.sticky) buttons.push(dialogButton(t("Masquer", "Hide"), () => { store.set("notice:hidden", String(n.id)); onChange(); }));
 		return [div("yr-notice" + (urgent ? " urgent" : ""),
 			div("yr-notice-text", noticeText(n), target ? el("b", {}, ` v${target}`) : null),
 			buttons.length ? div("yr-notice-actions", buttons) : null)];
@@ -3590,13 +3646,41 @@ a.yr-primary,a.yr-primary:hover{color:#04210f}
 			notify(t("Retour à une version précédente à cause d'un problème connu.", "Switched to a previous version because of a known problem."), false);
 			return;
 		}
-		if (n && store.get("notice:toast") !== String(n.id)) {
+		if (n && n.show !== "banner" && store.get("notice:toast") !== String(n.id)) {
 			store.set("notice:toast", String(n.id));
 			notify(noticeText(n), n.code === "rollback");
 		}
 	}
 
 	document.addEventListener("yearly-rewind:status", announceNotice);
+
+	const SESSION = Array.from(crypto.getRandomValues(new Uint8Array(8)), (b) => b.toString(16).padStart(2, "0")).join("");
+	const statsOn = () => store.get("stats") !== "off";
+	let pingFails = 0, lastPing = 0;
+	const platformName = () => {
+		const p = String(navigator.userAgentData?.platform || navigator.platform || navigator.userAgent || "");
+		return /win/i.test(p) ? "Windows" : /mac/i.test(p) ? "macOS" : /linux|x11/i.test(p) ? "Linux" : "Other";
+	};
+	async function pingStats() {
+		if (suspended || !statsOn() || pingFails >= 3 || Date.now() - lastPing < 120000) return;
+		lastPing = Date.now();
+		const url = savedStatus()?.stats;
+		if (!url) return;
+		try {
+			const controller = new AbortController();
+			const timer = setTimeout(() => controller.abort(), 8000);
+			const res = await fetch(url + "/ping", {
+				method: "POST", mode: "cors", keepalive: true, credentials: "omit", signal: controller.signal,
+				headers: { "Content-Type": "text/plain" },
+				body: JSON.stringify({ s: SESSION, v: VERSION, os: platformName(), src: SOURCE === "manual" ? "manual" : "marketplace", lang: lang || "auto" }),
+			});
+			clearTimeout(timer);
+			pingFails = res.ok ? 0 : pingFails + 1;
+		} catch { pingFails++; }
+	}
+	setTimeout(pingStats, 20000);
+	setInterval(pingStats, 300000);
+	document.addEventListener("yearly-rewind:status", () => { if (!pingFails) setTimeout(pingStats, 1500); });
 
 	let postponed = false;
 	function showUpdate() {
@@ -3625,6 +3709,10 @@ a.yr-primary,a.yr-primary:hover{color:#04210f}
 		if (suspended) return "waiting";
 		const status = await lookForUpdate();
 		if (status !== "available") return status;
+		if (store.get("update:notified") !== latestRelease.version) {
+			store.set("update:notified", latestRelease.version);
+			notify(`${t("Mise à jour disponible", "Update available")} : v${latestRelease.version}`, false);
+		}
 		if (postponed || closeCurrent) return "waiting";
 		if (!quiet("update:" + latestRelease.version, 60000)) return "snoozed";
 		showUpdate();
@@ -3688,7 +3776,7 @@ a.yr-primary,a.yr-primary:hover{color:#04210f}
 			window.removeEventListener("beforeunload", persist);
 			window.removeEventListener("pagehide", persist);
 			document.removeEventListener("visibilitychange", loop);
-			document.querySelector(".yr-toast")?.remove();
+			uiFind(".yr-toast")?.remove();
 			stopEngine = null;
 		};
 	}
@@ -3878,6 +3966,19 @@ a.yr-primary,a.yr-primary:hover{color:#04210f}
 				on ? t("Activé : tes écoutes sont comptées", "On: your listening is counted") : t("Désactivé : l'extension est à l'arrêt, rien n'est compté", "Off: the extension is stopped, nothing is counted"), toggle);
 		}
 
+		function statsEntry(entry) {
+			let on = statsOn();
+			const toggle = el("button", { type: "button", class: "yr-switch", role: "switch", "aria-checked": String(on), "aria-label": t("Statistiques anonymes", "Anonymous statistics"),
+				onclick: () => {
+					on = !on;
+					store.set("stats", on ? "on" : "off");
+					toggle.setAttribute("aria-checked", String(on));
+					if (on) pingFails = 0;
+				} }, el("i", {}));
+			return entry(t("Statistiques anonymes", "Anonymous statistics"),
+				t("Compte les sessions Spotify avec l'extension : version, système, langue, sans aucun nom ni écoute", "Counts Spotify sessions using the extension: version, system, language, no name and no listening"), toggle);
+		}
+
 		async function confirmErase() {
 			const total = active ? plays.length : await tx("plays", "readonly", (x) => x.count());
 			const current = await folderHandle();
@@ -4042,6 +4143,7 @@ a.yr-primary,a.yr-primary:hover{color:#04210f}
 			const entry = (title, hint, ...actions) => div("yr-box yr-entry", div("", el("h3", {}, title), div("yr-muted", hint)), div("yr-actions", actions));
 			return [file,
 				trackingEntry(entry),
+				statsEntry(entry),
 				...[folderEntry(entry)].flat().filter(Boolean).map(greyed),
 				greyed(entry(t("Importer mon historique", "Import my history"), t("Fichiers JSON envoyés par Spotify", "JSON files sent by Spotify"),
 					link(t("Demander mes données", "Request my data"), "https://www.spotify.com/account/privacy/"),
@@ -4207,7 +4309,7 @@ a.yr-primary,a.yr-primary:hover{color:#04210f}
 	async function maybeInvite(now = new Date()) {
 		if (now.getMonth() > 2) return false;
 		const year = now.getFullYear() - 1;
-		if (store.get("seen:" + year) || document.querySelector(".yr-toast") || !store.get("setup")) return false;
+		if (store.get("seen:" + year) || uiFind(".yr-toast") || !store.get("setup")) return false;
 		if (Number(store.get("snooze") || 0) > now.getTime()) return false;
 		const stats = compute(await snapshot(), year);
 		if (stats.totalMs < 30 * 60000) return false;
@@ -4217,7 +4319,7 @@ a.yr-primary,a.yr-primary:hover{color:#04210f}
 			div("yr-row",
 				el("button", { class: "yr-btn yr-primary", onclick: () => { store.set("seen:" + year, "1"); toast.remove(); launch(year); } }, t("Voir", "Watch")),
 				el("button", { class: "yr-btn", onclick: () => { store.set("snooze", String(Date.now() + 86400000)); toast.remove(); } }, t("Plus tard", "Later"))));
-		document.body.append(toast);
+		uiBox().append(toast);
 		return true;
 	}
 

@@ -1,0 +1,10 @@
+CREATE TABLE IF NOT EXISTS sessions (
+	id TEXT PRIMARY KEY,
+	v TEXT NOT NULL,
+	os TEXT NOT NULL,
+	src TEXT NOT NULL,
+	lang TEXT NOT NULL,
+	first INTEGER NOT NULL,
+	last INTEGER NOT NULL
+);
+CREATE INDEX IF NOT EXISTS sessions_last ON sessions (last);

@@ -1,6 +1,6 @@
 // NAME: Yearly Rewind - Wrapped for PC
 // DESCRIPTION: Listening stats and an animated year-in-review for Spotify. Not affiliated with Spotify.
-// VERSION: 1.3.2
+// VERSION: 1.3.3
 // AUTHOR: justttapo (https://x.com/justttapo)
 // SOURCE: https://github.com/apolololo/spotify-wrapped-pc
 // Copyright (c) 2026 justttapo (apolololo). All rights reserved. See LICENSE.
@@ -12,7 +12,7 @@
 		setTimeout(yearlyRewind, 300);
 		return;
 	}
-	const VERSION = "1.3.2";
+	const VERSION = "1.3.3";
 	const isNewerVersion = (a, b) => {
 		const x = String(a).split(".").map(Number), y = String(b).split(".").map(Number);
 		for (let k = 0; k < 3; k++) { if ((x[k] || 0) !== (y[k] || 0)) return (x[k] || 0) > (y[k] || 0); }
@@ -80,12 +80,12 @@
 	const RELEASE = {
 		version: VERSION,
 		changelog: {
-			en: ["A small \"online now\" counter in the menu and a button to suggest an idea", "The My data tab turns red when your data is not protected by a folder, with a clear explanation"],
-			fr: ["Un petit compteur « en ligne » dans le menu et un bouton pour proposer une idée", "L'onglet Mes données devient rouge quand tes données ne sont pas protégées par un dossier, avec une explication claire"],
+			en: ["A bigger, clearer dot on the extension icon when an update is available", "My data now shows whether the anonymous counter is connected"],
+			fr: ["Un point plus gros et plus visible sur l'icône quand une mise à jour est disponible", "Mes données indique maintenant si le compteur anonyme est connecté"],
 		},
 		fixes: {
-			en: ["The anonymous counter now counts people online more accurately"],
-			fr: ["Le compteur anonyme compte plus précisément les personnes en ligne"],
+			en: ["The online counter could stay empty with no explanation"],
+			fr: ["Le compteur « en ligne » pouvait rester vide sans aucune explication"],
 		},
 	};
 
@@ -1243,7 +1243,7 @@ a.yr-primary,a.yr-primary:hover{color:#04210f}
 .yr-mini b{font-size:3.4cqw}
 .yr-mini span{font-size:2.8cqw;opacity:.7}
 .yr-toast.update{background:#17131f;border:1px solid rgba(255,197,66,.6);backdrop-filter:none}
-.yr-topbar.yr-has-update::before{content:"";position:absolute;top:4px;right:4px;z-index:2;width:9px;height:9px;border-radius:50%;background:#ffc542;border:2px solid #0c0916}
+.yr-topbar.yr-has-update::before{content:"";position:absolute;top:-3px;right:-3px;z-index:2;width:14px;height:14px;border-radius:50%;background:#ffc542;border:2px solid #0c0916;box-shadow:0 0 0 2px rgba(255,197,66,.35)}
 .yr-snack{font-family:-apple-system,"SF Pro Display","Segoe UI Variable Display",var(--font-family,system-ui),sans-serif;position:fixed;left:50%;bottom:32px;transform:translateX(-50%);z-index:100001;max-width:min(520px,92vw);padding:12px 20px;border-radius:999px;font-size:14px;font-weight:600;text-align:center;color:#04210f;background:#4cf08a;box-shadow:0 12px 40px rgba(0,0,0,.5);animation:yr-fade .25s ease both}
 .yr-snack.error{background:#ff6961;color:#2b0503}
 .yr-chip{display:flex;align-items:center;gap:7px;margin-left:auto;padding:7px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.06);color:rgba(235,235,245,.75);font:600 12px inherit;font-family:inherit;cursor:pointer}
@@ -1436,7 +1436,7 @@ a.yr-primary,a.yr-primary:hover{color:#04210f}
 @keyframes yr-flick{from{transform:translateY(0);filter:brightness(1)}to{transform:translateY(-.5cqw);filter:brightness(1.12)}}
 @keyframes yr-burst{0%{transform:scale(.7)}60%{transform:scale(1.18)}100%{transform:scale(1)}}
 @keyframes yr-spark{0%{opacity:0;transform:translateY(0) scale(1)}15%{opacity:.95}100%{opacity:0;transform:translateY(-15cqw) scale(.3)}}
-.yr-topbar{display:inline-flex!important;align-items:center!important;justify-content:center!important;flex:none!important;position:relative!important;overflow:hidden!important;width:34px!important;min-width:34px!important;max-width:34px!important;height:34px!important;padding:0!important;margin:0 8px!important;border-radius:50%!important;border:1px solid rgba(255,255,255,.18)!important;cursor:pointer;box-sizing:border-box!important;color:#fff!important;background:radial-gradient(90% 90% at 10% 0,#8b5cff,transparent 62%),radial-gradient(80% 80% at 100% 100%,#2ee6ff,transparent 62%),radial-gradient(60% 60% at 100% 0,#ff5e7a,transparent 70%),#0c0916!important}
+.yr-topbar{display:inline-flex!important;align-items:center!important;justify-content:center!important;flex:none!important;position:relative!important;overflow:visible!important;width:34px!important;min-width:34px!important;max-width:34px!important;height:34px!important;padding:0!important;margin:0 8px!important;border-radius:50%!important;border:1px solid rgba(255,255,255,.18)!important;cursor:pointer;box-sizing:border-box!important;color:#fff!important;background:radial-gradient(90% 90% at 10% 0,#8b5cff,transparent 62%),radial-gradient(80% 80% at 100% 100%,#2ee6ff,transparent 62%),radial-gradient(60% 60% at 100% 0,#ff5e7a,transparent 70%),#0c0916!important}
 .yr-topbar{position:relative!important;align-self:center!important}
 .yr-topbar::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.16;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 1.5 0 0 0 -.5'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 .yr-topbar:hover{filter:brightness(1.18)}
@@ -3681,9 +3681,11 @@ a.yr-primary,a.yr-primary:hover{color:#04210f}
 		return /win/i.test(p) ? "Windows" : /mac/i.test(p) ? "macOS" : /linux|x11/i.test(p) ? "Linux" : "Other";
 	};
 	const planPing = (ms) => { clearTimeout(pingTimer); pingTimer = setTimeout(pingStats, ms); };
+	const netState = { ping: "", pub: "" };
 	async function pingStats() {
 		if (suspended || !statsOn()) return;
 		const url = savedStatus()?.stats;
+		if (!url) netState.ping = "no address";
 		if (!url || pingFails >= 5 || Date.now() - lastPing < 20000) return planPing(60000);
 		lastPing = Date.now();
 		let next = 60;
@@ -3696,13 +3698,14 @@ a.yr-primary,a.yr-primary:hover{color:#04210f}
 				body: JSON.stringify({ s: SESSION, u: installId(), v: VERSION, os: platformName(), src: SOURCE === "manual" ? "manual" : "marketplace", lang: lang || "auto" }),
 			});
 			clearTimeout(timer);
+			netState.ping = res.ok ? "ok" : "HTTP " + res.status;
 			if (res.ok) {
 				pingFails = 0;
 				pingOk = true;
 				const data = await res.json().catch(() => null);
 				if (Number(data?.next) >= 60 && Number(data.next) <= 900) next = Number(data.next);
 			} else pingFails++;
-		} catch { pingFails++; }
+		} catch { pingFails++; netState.ping = "network error"; }
 		planPing(next * 1000);
 	}
 	planPing(20000);
@@ -3711,16 +3714,18 @@ a.yr-primary,a.yr-primary:hover{color:#04210f}
 	let publicMemo = null;
 	async function publicStats() {
 		const url = savedStatus()?.stats;
+		if (!url) netState.pub = "no address";
 		if (!url || !statsOn() || suspended) return null;
 		if (publicMemo && Date.now() - publicMemo.at < 60000) return publicMemo;
 		try {
 			const res = await fetch(url + "/public", { mode: "cors", credentials: "omit" });
+			netState.pub = res.ok ? "ok" : "HTTP " + res.status;
 			if (!res.ok) return null;
 			const data = await res.json();
-			if (!Number.isFinite(data?.live) || !Number.isFinite(data?.users)) return null;
+			if (!Number.isFinite(data?.live) || !Number.isFinite(data?.users)) { netState.pub = "bad data"; return null; }
 			publicMemo = { at: Date.now(), live: data.live, users: data.users };
 			return publicMemo;
-		} catch { return null; }
+		} catch { netState.pub = "network error"; return null; }
 	}
 
 	let postponed = false;
@@ -4046,8 +4051,18 @@ a.yr-primary,a.yr-primary:hover{color:#04210f}
 					toggle.setAttribute("aria-checked", String(on));
 					if (on) { pingFails = 0; planPing(1500); } else { clearTimeout(pingTimer); store.set("uid", ""); }
 				} }, el("i", {}));
+			const state = () => {
+				if (!on) return t("désactivées", "turned off");
+				if (!savedStatus()?.stats) return t("serveur non configuré", "server not set up");
+				if (netState.ping === "ok") return t("connecté", "connected");
+				if (!netState.ping) return t("connexion en cours", "connecting");
+				return t("erreur : ", "error: ") + netState.ping;
+			};
+			const line = el("span", { class: "yr-statsline" }, state());
+			toggle.addEventListener("click", () => setTimeout(() => { line.textContent = state(); }, 50));
+			setTimeout(() => { line.textContent = state(); }, 4000);
 			return entry(t("Statistiques anonymes", "Anonymous statistics"),
-				t("Compte les utilisateurs de l'extension avec un code aléatoire : version, système, langue. Jamais de nom ni d'écoute", "Counts extension users with a random code: version, system, language. Never a name or any listening"), toggle);
+				el("span", {}, t("Compte les utilisateurs de l'extension avec un code aléatoire : version, système, langue. Jamais de nom ni d'écoute. État : ", "Counts extension users with a random code: version, system, language. Never a name or any listening. Status: "), line), toggle);
 		}
 
 		async function confirmErase() {
@@ -4254,7 +4269,7 @@ a.yr-primary,a.yr-primary:hover{color:#04210f}
 				if (clean(s.spicetify)) rows.push(["Spicetify", clean(s.spicetify)]);
 				rows.push(["System", labelOf(osList, osValue())], ["Install", { market: "Marketplace", manual: "Manual", unknown: "Not sure" }[installValue()]], ["Language", (LANGS.find(([c]) => c === lang) || [])[1] || lang]);
 				if (bug) {
-					rows.push(["Detected install", (installInfo().market ? (installInfo().manual ? "marketplace (manual file also present)" : "marketplace") : installInfo().manual ? "manual" : "none")], ["Marketplace keys", installInfo().keys.slice(0, 3).join(", ") || "none"], ["Tracking", trackingOn() ? "on" : "off"], ["Window", `${window.innerWidth}x${window.innerHeight}`], ["Loaded copies", ((window.yearlyRewindCopies || []).map((c) => `${c.source} ${c.version}`).join(" + ") || SOURCE + " " + VERSION) + (window.yearlyRewindTakeover ? " (took over: " + window.yearlyRewindTakeover + ")" : "")]);
+					rows.push(["Stats link", !statsOn() ? "off" : !savedStatus()?.stats ? "no address" : "ping " + (netState.ping || "none") + ", public " + (netState.pub || "none")], ["Detected install", (installInfo().market ? (installInfo().manual ? "marketplace (manual file also present)" : "marketplace") : installInfo().manual ? "manual" : "none")], ["Marketplace keys", installInfo().keys.slice(0, 3).join(", ") || "none"], ["Tracking", trackingOn() ? "on" : "off"], ["Window", `${window.innerWidth}x${window.innerHeight}`], ["Loaded copies", ((window.yearlyRewindCopies || []).map((c) => `${c.source} ${c.version}`).join(" + ") || SOURCE + " " + VERSION) + (window.yearlyRewindTakeover ? " (took over: " + window.yearlyRewindTakeover + ")" : "")]);
 					const loc = String(window.Spicetify?.Locale?.getLocale?.() || navigator.language || "").trim();
 					if (loc) rows.push(["Locale", loc]);
 				}

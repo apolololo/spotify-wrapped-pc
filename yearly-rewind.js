@@ -1,6 +1,6 @@
 // NAME: Yearly Rewind - Wrapped for PC
 // DESCRIPTION: Listening stats and an animated year-in-review for Spotify. Not affiliated with Spotify.
-// VERSION: 1.3.6
+// VERSION: 1.3.7
 // AUTHOR: justttapo (https://x.com/justttapo)
 // SOURCE: https://github.com/apolololo/spotify-wrapped-pc
 // Copyright (c) 2026 justttapo (apolololo). All rights reserved. See LICENSE.
@@ -12,7 +12,7 @@
 		setTimeout(yearlyRewind, 300);
 		return;
 	}
-	const VERSION = "1.3.6";
+	const VERSION = "1.3.7";
 	const isNewerVersion = (a, b) => {
 		const x = String(a).split(".").map(Number), y = String(b).split(".").map(Number);
 		for (let k = 0; k < 3; k++) { if ((x[k] || 0) !== (y[k] || 0)) return (x[k] || 0) > (y[k] || 0); }
@@ -80,8 +80,8 @@
 	const RELEASE = {
 		version: VERSION,
 		changelog: {
-			en: ["Matching look with the mcloud theme, and a Menu style setting"],
-			fr: ["Style assorti au thème mcloud, avec un réglage « Style du menu »"],
+			en: ["New Modern menu style"],
+			fr: ["Nouveau style de menu Moderne"],
 		},
 	};
 
@@ -1872,13 +1872,57 @@ a.yr-primary,a.yr-primary:hover{color:#04210f}
 :host(.yr-mc) .yr-statsline{color:var(--am-sub,rgb(255 255 255/.549))}
 :host(.yr-mc) .yr-statsline.bad{color:#ff6b6b}
 `;
+	const MD_CSS = `
+:host(.yr-md) .yr-root{letter-spacing:-.006em}
+:host(.yr-md) .yr-overlay:not(.yr-ambient){background:rgba(6,6,10,.62);backdrop-filter:none!important}
+:host(.yr-md) .yr-confirm{background:rgba(6,6,10,.6);backdrop-filter:none}
+:host(.yr-md) :is(.yr-panel,.yr-dialog){background:#121218;border:1px solid rgba(255,255,255,.08);border-radius:16px;box-shadow:0 12px 40px rgba(0,0,0,.5);backdrop-filter:none;animation:yr-fade .12s ease-out both;contain:layout paint}
+:host(.yr-md) :is(.yr-panel,.yr-dialog)::after{display:none}
+:host(.yr-md) .yr-panel{padding:22px}
+:host(.yr-md) .yr-panel h1{font-size:24px;font-weight:700;letter-spacing:-.02em}
+:host(.yr-md) .yr-dialog h2{font-size:19px;font-weight:700}
+:host(.yr-md) .yr-dbar-title{font-size:15px;font-weight:600}
+:host(.yr-md) :is(.yr-muted,.yr-sub){color:rgba(235,235,245,.6)}
+:host(.yr-md) :is(.yr-card,.yr-box,.yr-stat,.yr-mini){background:#1a1a22;border:1px solid rgba(255,255,255,.06);box-shadow:none;border-radius:12px;backdrop-filter:none}
+:host(.yr-md) .yr-card b{font-weight:700}
+:host(.yr-md) .yr-btn{border:1px solid rgba(255,255,255,.1);border-radius:10px;background:#22222c;color:#fff;box-shadow:none;font-weight:600;transition:background-color .1s,border-color .1s}
+:host(.yr-md) .yr-btn:hover{background:#2c2c38;border-color:rgba(255,255,255,.16)}
+:host(.yr-md) .yr-btn:active{transform:none;background:#34343f}
+:host(.yr-md) :is(.yr-primary,.yr-primary:hover){background:#1ed760;color:#04210f;border-color:transparent;box-shadow:none;font-weight:700;filter:none}
+:host(.yr-md) .yr-primary:hover{background:#3be477}
+:host(.yr-md) .yr-danger,:host(.yr-md) .yr-danger:hover{background:#e5484d;border-color:transparent;color:#fff;filter:none}
+:host(.yr-md) .yr-update,:host(.yr-md) .yr-update:hover{background:#ffc542!important;color:#2a1c00!important}
+:host(.yr-md) .yr-tabs{background:none;border:0;border-bottom:1px solid rgba(255,255,255,.08);border-radius:0;padding:0;gap:0;margin-top:14px}
+:host(.yr-md) .yr-tab{border-radius:0;padding:10px 4px;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;background:none;color:rgba(235,235,245,.6);font-weight:600;transition:color .1s,border-color .1s}
+:host(.yr-md) .yr-tab:hover{color:#fff}
+:host(.yr-md) .yr-tab[aria-selected=true]{color:#fff;border-image:none;border-bottom-color:#1ed760;background:none;box-shadow:none}
+:host(.yr-md) .yr-tabwarn{color:#ff6b6b!important}
+:host(.yr-md) .yr-switch{background:#33333f;transition:background-color .12s}
+:host(.yr-md) .yr-switch i{transition:transform .12s ease}
+:host(.yr-md) .yr-switch[aria-checked="true"]{background:#1ed760}
+:host(.yr-md) .yr-chip{border:1px solid rgba(255,255,255,.1);border-radius:8px;background:#22222c;backdrop-filter:none;transition:background-color .1s}
+:host(.yr-md) .yr-chip:hover{background:#2c2c38}
+:host(.yr-md) .yr-dx{border:1px solid rgba(255,255,255,.1);background:#22222c;transition:background-color .1s}
+:host(.yr-md) .yr-dx:hover{background:#2c2c38}
+:host(.yr-md) .yr-dbar{background:#121218;border-bottom-color:transparent}
+:host(.yr-md) .yr-dbar.solo{background:none}
+:host(.yr-md) .yr-dbar.on{border-bottom-color:rgba(255,255,255,.08)}
+:host(.yr-md) .yr-input,:host(.yr-md) .yr-rfield{border:1px solid rgba(255,255,255,.1);border-radius:8px;background:#1a1a22;box-shadow:none}
+:host(.yr-md) .yr-rfield:focus,:host(.yr-md) .yr-input:focus{outline:2px solid #1ed760;outline-offset:1px}
+:host(.yr-md) .yr-menu,:host(.yr-md) .yr-hide{background:#1d1d26;border:1px solid rgba(255,255,255,.1);border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.5);backdrop-filter:none}
+:host(.yr-md) .yr-menu button:hover{background:#2c2c38}
+:host(.yr-md) :is(.yr-body,.yr-dbody)::-webkit-scrollbar{width:6px}
+:host(.yr-md) :is(.yr-body,.yr-dbody)::-webkit-scrollbar-thumb{background:rgba(255,255,255,.14);border-radius:3px}
+:host(.yr-md) .yr-spinner{animation-duration:.7s}
+:host(.yr-md) .yr-overlay:not(.yr-ambient) :is(.yr-in,.yr-pop,.yr-slide){animation:yr-fade .12s ease-out both;animation-delay:0s!important}
+`;
 	function mcloudActive() {
 		try {
 			const style = getComputedStyle(document.documentElement);
 			return Boolean(style.getPropertyValue("--am-ink").trim() && style.getPropertyValue("--am-settings-window").trim());
 		} catch { return false; }
 	}
-	const MENU_STYLES = ["auto", "default", "mcloud"];
+	const MENU_STYLES = ["auto", "default", "mcloud", "modern"];
 	const menuStyle = () => { const v = store.get("menustyle"); return MENU_STYLES.includes(v) ? v : "auto"; };
 	function syncTheme() {
 		try { applyTheme(); } catch (e) { log.warn("theme", e); }
@@ -1888,6 +1932,10 @@ a.yr-primary,a.yr-primary:hover{color:#04210f}
 		if (!host?.isConnected) return;
 		const pref = menuStyle();
 		const on = pref === "mcloud" || (pref === "auto" && mcloudActive());
+		const modern = pref === "modern";
+		host.classList.toggle("yr-md", modern);
+		if (modern && !uiNodes.md) { uiNodes.md = el("style", {}, MD_CSS); host.shadowRoot.append(uiNodes.md); }
+		if (!modern && uiNodes.md) { uiNodes.md.remove(); uiNodes.md = null; }
 		host.classList.toggle("yr-mc", on);
 		if (!on) { uiNodes.mc?.remove(); uiNodes.mc = null; return; }
 		if (!uiNodes.mc) { uiNodes.mc = el("style", {}, MC_CSS); host.shadowRoot.append(uiNodes.mc); }
@@ -4449,7 +4497,7 @@ a.yr-primary,a.yr-primary:hover{color:#04210f}
 				store.set("lang", code);
 				openDashboard(year, "about");
 			});
-			const styleChoice = dropdown(t("Style du menu", "Menu style"), [["auto", t("Automatique", "Automatic")], ["default", t("Par défaut", "Default")], ["mcloud", t("Style mcloud", "mcloud style")]], menuStyle(), (value) => {
+			const styleChoice = dropdown(t("Style du menu", "Menu style"), [["auto", t("Automatique", "Automatic")], ["default", t("Par défaut", "Default")], ["mcloud", t("Style mcloud", "mcloud style")], ["modern", t("Moderne (rapide)", "Modern (fast)")]], menuStyle(), (value) => {
 				store.set("menustyle", value);
 				syncTheme();
 				openDashboard(year, "about");
@@ -4457,7 +4505,7 @@ a.yr-primary,a.yr-primary:hover{color:#04210f}
 			const languageBox = div("yr-box yr-entry yr-over", div("", el("h3", {}, t("Langue", "Language"))), language);
 			languageBox.style.zIndex = "12";
 			return [languageBox,
-				div("yr-box yr-entry yr-over", div("", el("h3", {}, t("Style du menu", "Menu style")), div("yr-muted", t("Automatique : le style mcloud s'applique seulement si le thème mcloud est installé.", "Automatic: the mcloud style applies only when the mcloud theme is installed."))), styleChoice),
+				div("yr-box yr-entry yr-over", div("", el("h3", {}, t("Style du menu", "Menu style")), div("yr-muted", t("Automatique : le style mcloud s'applique seulement avec le thème mcloud.", "Automatic: the mcloud style applies only with the mcloud theme."))), styleChoice),
 				updateRow(),
 				div("yr-box yr-entry", div("", el("h3", {}, t("Soutenir le projet", "Support the project")), div("yr-muted", t("Gratuit et sans pub. Si l'extension te plaît, un petit café fait plaisir.", "Free and ad-free. If you enjoy it, a small coffee is appreciated."))),
 					link(t("Offrir un café", "Buy me a coffee"), SUPPORT_URL)),

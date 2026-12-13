@@ -1,19 +1,21 @@
 {
-	"version": "1.3.1",
+	"version": "1.3.2",
 	"changelog": {
 		"en": [
-			"A pop-up and a yellow dot on the Rewind button tell you as soon as an update is available"
+			"A small \"online now\" counter in the menu and a button to suggest an idea",
+			"The My data tab turns red when your data is not protected by a folder, with a clear explanation"
 		],
 		"fr": [
-			"Une notification et un point jaune sur le bouton Rewind t'avertissent dès qu'une mise à jour est disponible"
+			"Un petit compteur « en ligne » dans le menu et un bouton pour proposer une idée",
+			"L'onglet Mes données devient rouge quand tes données ne sont pas protégées par un dossier, avec une explication claire"
 		]
 	},
 	"fixes": {
 		"en": [
-			"After an update, Spotify could go back to an older version and you had to update a second time"
+			"The anonymous counter now counts people online more accurately"
 		],
 		"fr": [
-			"Après une mise à jour, Spotify pouvait revenir à une ancienne version et il fallait remettre à jour une deuxième fois"
+			"Le compteur anonyme compte plus précisément les personnes en ligne"
 		]
 	},
 	"pending": {

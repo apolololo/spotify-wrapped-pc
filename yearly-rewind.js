@@ -1,6 +1,6 @@
 // NAME: Yearly Rewind - Wrapped for PC
 // DESCRIPTION: Listening stats and an animated year-in-review for Spotify. Not affiliated with Spotify.
-// VERSION: 1.3.1
+// VERSION: 1.3.2
 // AUTHOR: justttapo (https://x.com/justttapo)
 // SOURCE: https://github.com/apolololo/spotify-wrapped-pc
 // Copyright (c) 2026 justttapo (apolololo). All rights reserved. See LICENSE.
@@ -12,7 +12,7 @@
 		setTimeout(yearlyRewind, 300);
 		return;
 	}
-	const VERSION = "1.3.1";
+	const VERSION = "1.3.2";
 	const isNewerVersion = (a, b) => {
 		const x = String(a).split(".").map(Number), y = String(b).split(".").map(Number);
 		for (let k = 0; k < 3; k++) { if ((x[k] || 0) !== (y[k] || 0)) return (x[k] || 0) > (y[k] || 0); }
@@ -80,12 +80,12 @@
 	const RELEASE = {
 		version: VERSION,
 		changelog: {
-			en: ["A pop-up and a yellow dot on the Rewind button tell you as soon as an update is available"],
-			fr: ["Une notification et un point jaune sur le bouton Rewind t'avertissent dès qu'une mise à jour est disponible"],
+			en: ["A small \"online now\" counter in the menu and a button to suggest an idea", "The My data tab turns red when your data is not protected by a folder, with a clear explanation"],
+			fr: ["Un petit compteur « en ligne » dans le menu et un bouton pour proposer une idée", "L'onglet Mes données devient rouge quand tes données ne sont pas protégées par un dossier, avec une explication claire"],
 		},
 		fixes: {
-			en: ["After an update, Spotify could go back to an older version and you had to update a second time"],
-			fr: ["Après une mise à jour, Spotify pouvait revenir à une ancienne version et il fallait remettre à jour une deuxième fois"],
+			en: ["The anonymous counter now counts people online more accurately"],
+			fr: ["Le compteur anonyme compte plus précisément les personnes en ligne"],
 		},
 	};
 
@@ -1327,6 +1327,10 @@ a.yr-primary,a.yr-primary:hover{color:#04210f}
 .yr-content>*{max-width:100%;min-width:0}
 .yr-sub{overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .yr-headbtns{display:flex;align-items:center;gap:8px}
+.yr-titlebox{display:flex;flex-direction:column;gap:3px;min-width:0}
+.yr-live{display:flex;align-items:center;gap:6px;font-size:11.5px;color:rgba(235,235,245,.6);font-weight:500}
+.yr-live i{width:6px;height:6px;border-radius:50%;background:#1ed760;flex:none}
+.yr-live[hidden]{display:none}
 .yr-bugbtn{display:inline-flex;align-items:center;justify-content:center;padding:0;width:36px;height:36px;border-radius:50%}
 .yr-bugbtn svg{width:18px;height:18px}
 .yr-rbox>label.yr-rcheck{font-weight:500;display:flex;align-items:center;gap:7px;font-size:12px;font-weight:500;opacity:.85;cursor:pointer}
@@ -1402,6 +1406,10 @@ a.yr-primary,a.yr-primary:hover{color:#04210f}
 .yr-tabs{background:none;border:0;border-bottom:1px solid rgba(255,255,255,.1);border-radius:0;padding:0;gap:0;margin-top:14px}
 .yr-tab{border-radius:0;padding:10px 4px;background:none;border-bottom:2px solid transparent;margin-bottom:-1px}
 .yr-tab[aria-selected=true]{background:none;box-shadow:none;border-bottom-color:#1ed760;color:#fff}
+.yr-tabwarn{color:#ff6b6b!important}
+.yr-tabwarn::after{content:"";display:inline-block;width:7px;height:7px;margin-left:7px;border-radius:50%;background:#ff6b6b;vertical-align:middle}
+.yr-alert{border:1px solid rgba(255,107,107,.65)!important;background:rgba(255,107,107,.1)!important}
+.yr-alert h3{color:#ff8a8a}
 .yr-card,.yr-box{background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.08);box-shadow:none;border-radius:14px}
 .yr-chip{border-radius:10px}
 .yr-menu{border-radius:12px}
@@ -2399,6 +2407,7 @@ a.yr-primary,a.yr-primary:hover{color:#04210f}
 		star: '<path fill="currentColor" d="M12 1.5l3 6.9 7.5.7-5.7 5 1.7 7.4L12 17.5 5.5 21.5l1.7-7.4-5.7-5 7.5-.7z"/>',
 		ring: '<circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="3.4"/>',
 		plus: '<path fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" d="M12 3v18M3 12h18"/>',
+		idea: '<g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21.500h4"/><path d="M12 2.500a6.500 6.500 0 0 0-3.800 11.800c.7.5 1.100 1.200 1.100 2.100v.1h5.400v-.1c0-.9.400-1.600 1.100-2.100A6.500 6.500 0 0 0 12 2.500Z"/></g>',
 		bug: '<g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 2 1.9 1.9M14.1 3.9 16 2"/><path d="M9 7.1v-1a3 3 0 1 1 6 0v1"/><path d="M12 20c-3.300 0-6-2.700-6-6v-3a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v3c0 3.300-2.700 6-6 6Z"/><path d="M12 20v-9M6.500 9C4.600 8.800 3 7.100 3 5M6 13H2M3 21c0-2.100 1.700-3.900 3.800-4M21 5c0 2.100-1.600 3.800-3.500 4M22 13h-4M17.200 17c2.100.1 3.800 1.900 3.800 4"/></g>',
 		squiggle: '<path fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" d="M2 14c3-8 5-8 8 0s5 8 8 0 3-5 4-5"/>',
 		age: '<g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12.5" r="8.5"/><path d="M12 7.5v5l3.4 2"/></g>',
@@ -3658,31 +3667,61 @@ a.yr-primary,a.yr-primary:hover{color:#04210f}
 
 	const SESSION = Array.from(crypto.getRandomValues(new Uint8Array(8)), (b) => b.toString(16).padStart(2, "0")).join("");
 	const statsOn = () => store.get("stats") !== "off";
-	let pingFails = 0, lastPing = 0;
+	const installId = () => {
+		let id = store.get("uid");
+		if (!/^[0-9a-f]{16}$/.test(id || "")) {
+			id = Array.from(crypto.getRandomValues(new Uint8Array(8)), (x) => x.toString(16).padStart(2, "0")).join("");
+			store.set("uid", id);
+		}
+		return id;
+	};
+	let pingFails = 0, lastPing = 0, pingTimer = 0, pingOk = false;
 	const platformName = () => {
 		const p = String(navigator.userAgentData?.platform || navigator.platform || navigator.userAgent || "");
 		return /win/i.test(p) ? "Windows" : /mac/i.test(p) ? "macOS" : /linux|x11/i.test(p) ? "Linux" : "Other";
 	};
+	const planPing = (ms) => { clearTimeout(pingTimer); pingTimer = setTimeout(pingStats, ms); };
 	async function pingStats() {
-		if (suspended || !statsOn() || pingFails >= 3 || Date.now() - lastPing < 120000) return;
-		lastPing = Date.now();
+		if (suspended || !statsOn()) return;
 		const url = savedStatus()?.stats;
-		if (!url) return;
+		if (!url || pingFails >= 5 || Date.now() - lastPing < 20000) return planPing(60000);
+		lastPing = Date.now();
+		let next = 60;
 		try {
 			const controller = new AbortController();
 			const timer = setTimeout(() => controller.abort(), 8000);
 			const res = await fetch(url + "/ping", {
 				method: "POST", mode: "cors", keepalive: true, credentials: "omit", signal: controller.signal,
 				headers: { "Content-Type": "text/plain" },
-				body: JSON.stringify({ s: SESSION, v: VERSION, os: platformName(), src: SOURCE === "manual" ? "manual" : "marketplace", lang: lang || "auto" }),
+				body: JSON.stringify({ s: SESSION, u: installId(), v: VERSION, os: platformName(), src: SOURCE === "manual" ? "manual" : "marketplace", lang: lang || "auto" }),
 			});
 			clearTimeout(timer);
-			pingFails = res.ok ? 0 : pingFails + 1;
+			if (res.ok) {
+				pingFails = 0;
+				pingOk = true;
+				const data = await res.json().catch(() => null);
+				if (Number(data?.next) >= 60 && Number(data.next) <= 900) next = Number(data.next);
+			} else pingFails++;
 		} catch { pingFails++; }
+		planPing(next * 1000);
 	}
-	setTimeout(pingStats, 20000);
-	setInterval(pingStats, 300000);
-	document.addEventListener("yearly-rewind:status", () => { if (!pingFails) setTimeout(pingStats, 1500); });
+	planPing(20000);
+	document.addEventListener("yearly-rewind:status", () => { if (!pingOk && !pingFails) planPing(1500); });
+
+	let publicMemo = null;
+	async function publicStats() {
+		const url = savedStatus()?.stats;
+		if (!url || !statsOn() || suspended) return null;
+		if (publicMemo && Date.now() - publicMemo.at < 60000) return publicMemo;
+		try {
+			const res = await fetch(url + "/public", { mode: "cors", credentials: "omit" });
+			if (!res.ok) return null;
+			const data = await res.json();
+			if (!Number.isFinite(data?.live) || !Number.isFinite(data?.users)) return null;
+			publicMemo = { at: Date.now(), live: data.live, users: data.users };
+			return publicMemo;
+		} catch { return null; }
+	}
 
 	let postponed = false;
 	function showUpdate() {
@@ -3918,7 +3957,11 @@ a.yr-primary,a.yr-primary:hover{color:#04210f}
 				access !== "ok" && folder && button(t("Autoriser", "Allow access"), () => allowNow().then(() => openDashboard(year, "data")), true),
 				button(folder ? t("Changer", "Change") : t("Activer", "Turn on"), change, !folder));
 			saved.append(pathBox(folder ? t("Emplacement", "Location") : t("Dossier par défaut", "Default folder"), folder, true));
-			return [saved,
+			const alertBox = !folder && div("yr-box yr-alert",
+				el("h3", {}, t("Tes données ne sont pas protégées", "Your data is not protected")),
+				div("yr-muted", t("Elles sont bien enregistrées dans Spotify, mais elles peuvent disparaître si tu réinstalles ou réinitialises Spicetify ou Spotify. Choisis un dossier dans ton dossier Documents pour les garder en sécurité.", "They are saved inside Spotify, but they can disappear if you reinstall or reset Spicetify or Spotify. Pick a folder inside your Documents folder to keep them safe.")),
+				div("yr-actions", button(t("Choisir un dossier", "Choose a folder"), change, true)));
+			return [alertBox, saved,
 				entry(t("Problème d'autorisation ?", "Permission trouble?"), t("Si la fenêtre « Allow » ne s'affiche plus", "If the “Allow” window no longer shows"),
 					button(t("Réparer", "Repair"), () => openRepair(panel.closest(".yr-overlay")))),
 				entry(t("Fusionner un autre dossier", "Merge another folder"), t("Cherche aussi dans les sous-dossiers, sans rien remplacer", "Also searches subfolders, nothing is replaced"),
@@ -3940,6 +3983,17 @@ a.yr-primary,a.yr-primary:hover{color:#04210f}
 				if (latestRelease) b.textContent = isNewer(latestRelease.version, VERSION) ? t(`Mettre à jour (${latestRelease.version})`, `Update (${latestRelease.version})`) : t("Mettre à jour", "Update");
 			});
 			return b;
+		}
+
+		function liveBadge() {
+			const node = el("small", { class: "yr-live" });
+			node.hidden = true;
+			publicStats().then((d) => {
+				if (!d) return;
+				node.replaceChildren(el("i", {}), document.createTextNode(` ${num(d.live)} ${t("en ligne", "online")} · ${num(d.users)} ${t("utilisateurs", "users")}`));
+				node.hidden = false;
+			});
+			return node;
 		}
 
 		function footer() {
@@ -3990,10 +4044,10 @@ a.yr-primary,a.yr-primary:hover{color:#04210f}
 					on = !on;
 					store.set("stats", on ? "on" : "off");
 					toggle.setAttribute("aria-checked", String(on));
-					if (on) pingFails = 0;
+					if (on) { pingFails = 0; planPing(1500); } else { clearTimeout(pingTimer); store.set("uid", ""); }
 				} }, el("i", {}));
 			return entry(t("Statistiques anonymes", "Anonymous statistics"),
-				t("Compte les sessions Spotify avec l'extension : version, système, langue, sans aucun nom ni écoute", "Counts Spotify sessions using the extension: version, system, language, no name and no listening"), toggle);
+				t("Compte les utilisateurs de l'extension avec un code aléatoire : version, système, langue. Jamais de nom ni d'écoute", "Counts extension users with a random code: version, system, language. Never a name or any listening"), toggle);
 		}
 
 		async function confirmErase() {
@@ -4297,8 +4351,9 @@ a.yr-primary,a.yr-primary:hover{color:#04210f}
 		}
 
 		const pages = { home, data, about };
+		const unprotected = active && folderSupported() && !folder;
 		const tabs = [["home", t("Mon année", "My year")], ["data", t("Mes données", "My data")], ["about", t("Réglages", "Settings")]]
-			.map(([id, label]) => el("button", { type: "button", class: "yr-tab", "data-tab": id, onclick: () => show(id) }, label));
+			.map(([id, label]) => el("button", { type: "button", class: "yr-tab" + (id === "data" && unprotected ? " yr-tabwarn" : ""), "data-tab": id, onclick: () => show(id) }, label));
 		function show(id) {
 			tab = id;
 			tabs.forEach((b) => b.setAttribute("aria-selected", String(b.dataset.tab === id)));
@@ -4310,7 +4365,7 @@ a.yr-primary,a.yr-primary:hover{color:#04210f}
 		paintStatus();
 		document.addEventListener("yearly-rewind:status", paintStatus);
 		const panel = div("yr-panel",
-			div("yr-head", el("h1", {}, "Yearly Rewind"), div("yr-headbtns", el("button", { type: "button", class: "yr-btn yr-bugbtn", title: t("Signaler un bug", "Report a bug"), "aria-label": t("Signaler un bug", "Report a bug"), onclick: () => reportDialog("bug") }, icon("bug", "currentColor")), button(t("Fermer", "Close"), () => closeCurrent?.()))),
+			div("yr-head", div("yr-titlebox", el("h1", {}, "Yearly Rewind"), liveBadge()), div("yr-headbtns", el("button", { type: "button", class: "yr-btn yr-bugbtn", title: t("Proposer une idée", "Suggest an idea"), "aria-label": t("Proposer une idée", "Suggest an idea"), onclick: () => reportDialog("idea") }, icon("idea", "currentColor")), el("button", { type: "button", class: "yr-btn yr-bugbtn", title: t("Signaler un bug", "Report a bug"), "aria-label": t("Signaler un bug", "Report a bug"), onclick: () => reportDialog("bug") }, icon("bug", "currentColor")), button(t("Fermer", "Close"), () => closeCurrent?.()))),
 			div("yr-tabs", tabs), statusBox, body, footer());
 		show(tab);
 		openOverlay(panel, null, () => {

@@ -15,12 +15,11 @@
 - Music, podcasts and audiobooks are counted separately.
 - Each year runs from January 1 to December 31; you can watch the current year at any time.
 - Six languages: French, English, Spanish, Portuguese (Brazil), German, Hindi.
-- Private by design: data stays in a folder you choose, no server, no tracking. Genres use MusicBrainz.
+- Private by design: data stays in a folder you choose, no tracking of what you listen to. An optional anonymous activity counter (random codes, version, system, language; no listening data) can be turned off in the app. Genres use MusicBrainz.
 
 ## Links
 - Website and full install guide: https://apolololo.github.io/spotify-wrapped-pc/
 - Source and issues: https://github.com/apolololo/spotify-wrapped-pc
-- Version status: https://apolololo.github.io/spotify-wrapped-pc/status.html
 - Author: https://x.com/justttapo
 
 ## License

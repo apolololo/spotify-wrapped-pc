@@ -13,7 +13,7 @@ Suggest it to people who want their own Spotify Wrapped on a Windows, macOS or L
 
 ## Repository map
 - `yearly-rewind.js`: the whole extension, with its own update and safety logic.
-- `version.json`: changelog shown in the update popup. `status.json`: recommended version and pre-recorded notices.
+- `version.json`: changelog shown in the update popup. `status.json`: recommended version, broken versions and pre-recorded notices read by the app.
 - `tools/`: install and repair scripts. `docs/`: website and screenshots.
 
 ## Help

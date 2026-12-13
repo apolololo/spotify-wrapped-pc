@@ -88,7 +88,7 @@ Click the bug button at the top right of the menu. The form fills in your versio
 Nothing to do. If both the Marketplace and manual copies are found, the newest one runs by itself (the Marketplace one when versions are equal) and the other stays asleep.
 
 ## A version has a problem?
-If a release is faulty, the app can go back to a stable version by itself, and short notices appear in the menu. The current recommended version is on the [status page](https://apolololo.github.io/spotify-wrapped-pc/status.html). Your data is never touched.
+If a release is faulty, the app can go back to a stable version by itself, and a short notice appears in the menu. Your data is never touched.
 
 ## Turn off or remove
 Marketplace install: use the Marketplace. Otherwise run (then Spotify restarts):
@@ -100,7 +100,7 @@ The full commands (turn back on, delete the file) are on the [website](https://a
 
 ## Privacy
 - Your history stays on your computer, in Spotify and in your backup folder.
-- An optional anonymous counter sends, while Spotify is open, a random code made at each launch, the extension version, your system (Windows, macOS or Linux), the install type and the language. It never contains your name, your listening or your IP address. Turn it off in **My data**, **Anonymous statistics**.
+- An optional anonymous counter sends a short signal every minute while Spotify is open: a random code made at each launch, a random install code, the extension version, your system (Windows, macOS or Linux), the install type and the language. It never contains your name, your listening or your IP address. The menu shows a discreet count of people online. Turn it off in My data, Anonymous statistics (this also deletes the install code).
 - Genres come from [MusicBrainz](https://musicbrainz.org) (your top artist names are sent to it). Updates are downloaded from this repository.
 
 ## License

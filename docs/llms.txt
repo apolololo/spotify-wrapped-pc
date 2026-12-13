@@ -15,6 +15,7 @@
 - Music, podcasts and audiobooks are counted separately.
 - Each year runs from January 1 to December 31; you can watch the current year at any time.
 - Six languages: French, English, Spanish, Portuguese (Brazil), German, Hindi.
+- Matches the mcloud Spicetify theme automatically (glass look, accent colour, light or dark).
 - Private by design: data stays in a folder you choose, no tracking of what you listen to. An optional anonymous activity counter (random codes, version, system, language; no listening data) can be turned off in the app. Genres use MusicBrainz.
 
 ## Links

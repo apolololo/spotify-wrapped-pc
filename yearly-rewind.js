@@ -1,6 +1,6 @@
 // NAME: Yearly Rewind - Wrapped for PC
 // DESCRIPTION: Listening stats and an animated year-in-review for Spotify. Not affiliated with Spotify.
-// VERSION: 1.3.5
+// VERSION: 1.3.6
 // AUTHOR: justttapo (https://x.com/justttapo)
 // SOURCE: https://github.com/apolololo/spotify-wrapped-pc
 // Copyright (c) 2026 justttapo (apolololo). All rights reserved. See LICENSE.
@@ -12,7 +12,7 @@
 		setTimeout(yearlyRewind, 300);
 		return;
 	}
-	const VERSION = "1.3.5";
+	const VERSION = "1.3.6";
 	const isNewerVersion = (a, b) => {
 		const x = String(a).split(".").map(Number), y = String(b).split(".").map(Number);
 		for (let k = 0; k < 3; k++) { if ((x[k] || 0) !== (y[k] || 0)) return (x[k] || 0) > (y[k] || 0); }
@@ -80,12 +80,8 @@
 	const RELEASE = {
 		version: VERSION,
 		changelog: {
-			en: ["Interface improvements"],
-			fr: ["Améliorations de l'interface"],
-		},
-		fixes: {
-			en: ["Small fixes"],
-			fr: ["Petites corrections"],
+			en: ["Matching look with the mcloud theme, and a Menu style setting"],
+			fr: ["Style assorti au thème mcloud, avec un réglage « Style du menu »"],
 		},
 	};
 
@@ -1818,6 +1814,87 @@ a.yr-primary,a.yr-primary:hover{color:#04210f}
 	const ROOT_CSS = `.yr-root{font-family:-apple-system,"SF Pro Display","Segoe UI Variable Display",var(--font-family,system-ui),sans-serif;font-size:16px;line-height:1.4;color:#fff;pointer-events:none;-webkit-font-smoothing:antialiased;text-align:start;letter-spacing:normal;text-transform:none}
 .yr-root *{box-sizing:border-box}
 .yr-overlay,.yr-snack,.yr-toast{pointer-events:auto}`;
+
+	const MC_CSS = `
+:host(.yr-mc) .yr-root{font-family:-apple-system,BlinkMacSystemFont,"mcloud Inter","Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;letter-spacing:-.01em;color:var(--am-text,rgb(255 255 255/.847))}
+:host(.yr-mc) .yr-overlay{color:var(--am-text,rgb(255 255 255/.847));color-scheme:dark;font-family:inherit}
+:host(.yr-mc.yr-mc-light) .yr-overlay{color-scheme:light}
+:host(.yr-mc) .yr-overlay:not(.yr-ambient){background:rgb(0 0 0/.26)}
+:host(.yr-mc) .yr-confirm{background:rgb(0 0 0/.3)}
+:host(.yr-mc) :is(.yr-panel,.yr-dialog){background:color-mix(in srgb,var(--am-settings-window,#2c2c2c) 92%,transparent);border:0;border-radius:16px;backdrop-filter:blur(40px) saturate(1.8);box-shadow:var(--am-rim-lines,inset 0 0 0 .5px #000000d9,inset 0 1px #ffffff1f,inset 0 1.5px #ffffff33,inset 0 -1px #ffffff1f,inset 0 -1.5px #ffffff30),0 22px 70px #0000008c;color:var(--am-text,rgb(255 255 255/.847))}
+:host(.yr-mc.yr-mc-solid) :is(.yr-panel,.yr-dialog){background:var(--am-settings-window,#2c2c2c);backdrop-filter:none}
+:host(.yr-mc) :is(.yr-panel,.yr-dialog)::after{display:none}
+:host(.yr-mc) .yr-panel h1,:host(.yr-mc) .yr-dialog h2,:host(.yr-mc) .yr-box h3,:host(.yr-mc) .yr-dbar-title{color:var(--am-label,rgb(255 255 255/.847))}
+:host(.yr-mc) .yr-panel h1{font-weight:700;letter-spacing:-.02em}
+:host(.yr-mc) .yr-dbar-title{font-size:14px;font-weight:600}
+:host(.yr-mc) .yr-box h3{font-size:13px;font-weight:600}
+:host(.yr-mc) :is(.yr-muted,.yr-sub){color:var(--am-sub,rgb(255 255 255/.549));font-weight:400}
+:host(.yr-mc) :is(.yr-card,.yr-box,.yr-stat,.yr-mini){background:rgb(var(--am-ink,255 255 255)/.05);border:0;box-shadow:inset 0 0 0 .5px rgb(var(--am-ink,255 255 255)/.07);border-radius:10px;backdrop-filter:none}
+:host(.yr-mc) .yr-card b{font-weight:700;color:var(--am-label,rgb(255 255 255/.847))}
+:host(.yr-mc) .yr-alert{border:1px solid rgba(255,107,107,.55)!important;background:rgba(255,107,107,.1)!important}
+:host(.yr-mc) .yr-btn{border:0;border-radius:7px;background:rgb(var(--am-ink,255 255 255)/.1);color:var(--am-text,rgb(255 255 255/.847));box-shadow:inset 0 .5px rgb(var(--am-ink,255 255 255)/.1);font-weight:500;backdrop-filter:none}
+:host(.yr-mc) .yr-btn:hover{background:rgb(var(--am-ink,255 255 255)/.17)}
+:host(.yr-mc) .yr-btn:active{transform:none;background:rgb(var(--am-ink,255 255 255)/.24)}
+:host(.yr-mc) :is(.yr-primary,.yr-primary:hover){background:var(--am-accent,#fa2d48);color:#fff;border:0;box-shadow:none;font-weight:600;filter:none}
+:host(.yr-mc) .yr-primary:hover{background:var(--am-accent-focus,var(--am-accent,#ff4059))}
+:host(.yr-mc) .yr-update,:host(.yr-mc) .yr-update:hover{background:#ffc542!important;color:#2a1c00!important}
+:host(.yr-mc) :is(.yr-btn,.yr-tab,.yr-chip,.yr-switch,.yr-dx):focus-visible{outline:2px solid var(--am-accent-focus,var(--am-accent,#ff4059));outline-offset:2px}
+:host(.yr-mc) .yr-tabs{background:rgb(var(--am-ink,255 255 255)/.1);border:0;border-radius:8px;padding:2px;gap:2px;margin-top:14px}
+:host(.yr-mc) .yr-tab{border-radius:6px;padding:7px 4px;margin:0;border:0;color:var(--am-text,rgb(255 255 255/.847));font-weight:500;font-size:13px}
+:host(.yr-mc) .yr-tab[aria-selected=true]{background:rgb(var(--am-ink,255 255 255)/.24);border:0;border-image:none;box-shadow:0 1px 2px #0004;color:var(--am-label,#fff)}
+:host(.yr-mc) .yr-tabwarn{color:#ff6b6b!important}
+:host(.yr-mc) .yr-switch{width:34px;height:20px;padding:2px;background:rgb(var(--am-ink,255 255 255)/.16)}
+:host(.yr-mc) .yr-switch i{width:16px;height:16px;box-shadow:0 1px 2px #0006}
+:host(.yr-mc) .yr-switch[aria-checked="true"]{background:var(--am-accent,#fa2d48)}
+:host(.yr-mc) .yr-switch[aria-checked="true"] i{transform:translateX(14px)}
+:host(.yr-mc) .yr-chip{border:0;border-radius:7px;background:rgb(var(--am-ink,255 255 255)/.1);color:var(--am-text,rgb(255 255 255/.847));backdrop-filter:none}
+:host(.yr-mc) .yr-chip:hover{background:rgb(var(--am-ink,255 255 255)/.17)}
+:host(.yr-mc) .yr-dx{border:0;background:rgb(var(--am-ink,255 255 255)/.1);color:var(--am-text,rgb(255 255 255/.847))}
+:host(.yr-mc) .yr-dx:hover{background:rgb(var(--am-ink,255 255 255)/.2)}
+:host(.yr-mc) .yr-dbar{background:rgb(var(--am-ink,255 255 255)/.035);border-bottom-color:transparent;box-shadow:0 1px var(--am-settings-hairline,rgb(0 0 0/.4))}
+:host(.yr-mc) .yr-dbar.solo{background:none;box-shadow:none}
+:host(.yr-mc) .yr-dbar.on{border-bottom-color:transparent}
+:host(.yr-mc) .yr-input{border:0;border-radius:6px;background:rgb(var(--am-ink,255 255 255)/.1);box-shadow:inset 0 .5px rgb(var(--am-ink,255 255 255)/.1);color:var(--am-text,rgb(255 255 255/.847))}
+:host(.yr-mc) [role=option][aria-selected=true]{background:color-mix(in srgb,var(--am-accent,#fa2d48) 28%,transparent);color:var(--am-label,#fff)}
+:host(.yr-mc) [role=option][aria-selected=true] *{color:var(--am-accent,#fa2d48)}
+:host(.yr-mc) .yr-rfield{border:0;border-radius:6px;background:rgb(var(--am-ink,255 255 255)/.1);box-shadow:inset 0 .5px rgb(var(--am-ink,255 255 255)/.1);color:var(--am-text,rgb(255 255 255/.847))}
+:host(.yr-mc) .yr-rfield:focus{outline:2px solid var(--am-accent-focus,var(--am-accent,#ff4059));outline-offset:1px}
+:host(.yr-mc) .yr-rbox label{color:var(--am-label,rgb(255 255 255/.847))}
+:host(.yr-mc) :is(.yr-link,.yr-textlink){color:var(--am-accent,#fa2d48)}
+:host(.yr-mc) .yr-pos{color:var(--am-accent,#fa2d48)}
+:host(.yr-mc) .yr-hide{background:var(--am-settings-popover,#3a3a3c);border:0;color:var(--am-text,#fff);box-shadow:0 0 0 .5px rgb(var(--am-ink,255 255 255)/.14),0 4px 14px #0000004d}
+:host(.yr-mc) :is(.yr-body,.yr-dbody)::-webkit-scrollbar{width:5px}
+:host(.yr-mc) :is(.yr-body,.yr-dbody)::-webkit-scrollbar-thumb{background:rgb(var(--am-ink,255 255 255)/.15);border-radius:3px}
+:host(.yr-mc) .yr-menu{background:var(--am-settings-popover,#3a3a3c);border:0;border-radius:10px;box-shadow:0 0 0 .5px rgb(var(--am-ink,255 255 255)/.14),0 8px 24px #00000059}
+:host(.yr-mc) .yr-menu button:hover{background:var(--am-accent,#fa2d48);color:#fff}
+:host(.yr-mc) :is(.yr-live,.yr-version,.yr-status){color:var(--am-sub,rgb(255 255 255/.549))}
+:host(.yr-mc) .yr-version:hover{color:var(--am-label,#fff)}
+:host(.yr-mc) .yr-statsline{color:var(--am-sub,rgb(255 255 255/.549))}
+:host(.yr-mc) .yr-statsline.bad{color:#ff6b6b}
+`;
+	function mcloudActive() {
+		try {
+			const style = getComputedStyle(document.documentElement);
+			return Boolean(style.getPropertyValue("--am-ink").trim() && style.getPropertyValue("--am-settings-window").trim());
+		} catch { return false; }
+	}
+	const MENU_STYLES = ["auto", "default", "mcloud"];
+	const menuStyle = () => { const v = store.get("menustyle"); return MENU_STYLES.includes(v) ? v : "auto"; };
+	function syncTheme() {
+		try { applyTheme(); } catch (e) { log.warn("theme", e); }
+	}
+	function applyTheme() {
+		const host = uiNodes?.host;
+		if (!host?.isConnected) return;
+		const pref = menuStyle();
+		const on = pref === "mcloud" || (pref === "auto" && mcloudActive());
+		host.classList.toggle("yr-mc", on);
+		if (!on) { uiNodes.mc?.remove(); uiNodes.mc = null; return; }
+		if (!uiNodes.mc) { uiNodes.mc = el("style", {}, MC_CSS); host.shadowRoot.append(uiNodes.mc); }
+		const light = document.body.classList.contains("am-light") || document.documentElement.classList.contains("am-light");
+		host.classList.toggle("yr-mc-light", light);
+		host.classList.toggle("yr-mc-solid", document.body.classList.contains("am-solid"));
+	}
 	document.querySelectorAll("#yearly-rewind-style").forEach((x) => x.remove());
 	document.head.append(el("style", { id: "yearly-rewind-style" }, OUTER_CSS));
 
@@ -1831,7 +1908,8 @@ a.yr-primary,a.yr-primary:hover{color:#04210f}
 		const box = div("yr-root");
 		shadow.append(el("style", {}, CSS + ROOT_CSS), box);
 		document.body.append(host);
-		uiNodes = { host, box };
+		uiNodes = { host, box, mc: null };
+		syncTheme();
 		return box;
 	}
 
@@ -1909,6 +1987,7 @@ a.yr-primary,a.yr-primary:hover{color:#04210f}
 	function openOverlay(content, onKey, onClose, { locked = false } = {}) {
 		closeCurrent?.();
 		uiFindAll(".yr-overlay").forEach((o) => o.remove());
+		syncTheme();
 		const overlay = div("yr-overlay", content);
 		overlay.setAttribute("role", "dialog");
 		overlay.setAttribute("aria-modal", "true");
@@ -4287,7 +4366,7 @@ a.yr-primary,a.yr-primary:hover{color:#04210f}
 				if (clean(s.spicetify)) rows.push(["Spicetify", clean(s.spicetify)]);
 				rows.push(["System", labelOf(osList, osValue())], ["Install", { market: "Marketplace", manual: "Manual", unknown: "Not sure" }[installValue()]], ["Language", (LANGS.find(([c]) => c === lang) || [])[1] || lang]);
 				if (bug) {
-					rows.push(["Stats link", !statsOn() ? "off" : !savedStatus()?.stats ? "no address" : "ping " + (netState.ping || "none") + ", public " + (netState.pub || "none")], ["Detected install", (installInfo().market ? (installInfo().manual ? "marketplace (manual file also present)" : "marketplace") : installInfo().manual ? "manual" : "none")], ["Marketplace keys", installInfo().keys.slice(0, 3).join(", ") || "none"], ["Tracking", trackingOn() ? "on" : "off"], ["Window", `${window.innerWidth}x${window.innerHeight}`], ["Loaded copies", ((window.yearlyRewindCopies || []).map((c) => `${c.source} ${c.version}`).join(" + ") || SOURCE + " " + VERSION) + (window.yearlyRewindTakeover ? " (took over: " + window.yearlyRewindTakeover + ")" : "")]);
+					rows.push(["Menu style", menuStyle() + (mcloudActive() ? ", mcloud theme detected" : "")], ["Stats link", !statsOn() ? "off" : !savedStatus()?.stats ? "no address" : "ping " + (netState.ping || "none") + ", public " + (netState.pub || "none")], ["Detected install", (installInfo().market ? (installInfo().manual ? "marketplace (manual file also present)" : "marketplace") : installInfo().manual ? "manual" : "none")], ["Marketplace keys", installInfo().keys.slice(0, 3).join(", ") || "none"], ["Tracking", trackingOn() ? "on" : "off"], ["Window", `${window.innerWidth}x${window.innerHeight}`], ["Loaded copies", ((window.yearlyRewindCopies || []).map((c) => `${c.source} ${c.version}`).join(" + ") || SOURCE + " " + VERSION) + (window.yearlyRewindTakeover ? " (took over: " + window.yearlyRewindTakeover + ")" : "")]);
 					const loc = String(window.Spicetify?.Locale?.getLocale?.() || navigator.language || "").trim();
 					if (loc) rows.push(["Locale", loc]);
 				}
@@ -4370,7 +4449,15 @@ a.yr-primary,a.yr-primary:hover{color:#04210f}
 				store.set("lang", code);
 				openDashboard(year, "about");
 			});
-			return [div("yr-box yr-entry yr-over", div("", el("h3", {}, t("Langue", "Language"))), language),
+			const styleChoice = dropdown(t("Style du menu", "Menu style"), [["auto", t("Automatique", "Automatic")], ["default", t("Par défaut", "Default")], ["mcloud", t("Style mcloud", "mcloud style")]], menuStyle(), (value) => {
+				store.set("menustyle", value);
+				syncTheme();
+				openDashboard(year, "about");
+			});
+			const languageBox = div("yr-box yr-entry yr-over", div("", el("h3", {}, t("Langue", "Language"))), language);
+			languageBox.style.zIndex = "12";
+			return [languageBox,
+				div("yr-box yr-entry yr-over", div("", el("h3", {}, t("Style du menu", "Menu style")), div("yr-muted", t("Automatique : le style mcloud s'applique seulement si le thème mcloud est installé.", "Automatic: the mcloud style applies only when the mcloud theme is installed."))), styleChoice),
 				updateRow(),
 				div("yr-box yr-entry", div("", el("h3", {}, t("Soutenir le projet", "Support the project")), div("yr-muted", t("Gratuit et sans pub. Si l'extension te plaît, un petit café fait plaisir.", "Free and ad-free. If you enjoy it, a small coffee is appreciated."))),
 					link(t("Offrir un café", "Buy me a coffee"), SUPPORT_URL)),
@@ -4433,17 +4520,31 @@ a.yr-primary,a.yr-primary:hover{color:#04210f}
 
 	(function addButton() {
 		if (!S.Topbar?.Button || !S.showNotification) return setTimeout(addButton, 500);
-		const top = new S.Topbar.Button("Yearly Rewind",
-			'<span class="yr-top">' + LOGO + '</span>',
-			() => openDashboard().catch((e) => { log.error(e); notify("Yearly Rewind: " + e.message, true); }), false);
+		const open = () => openDashboard().catch((e) => { log.error(e); notify("Yearly Rewind: " + e.message, true); });
+		const html = '<span class="yr-top">' + LOGO + '</span>';
+		const top = new S.Topbar.Button("Yearly Rewind", html, open, false);
 		top.element?.classList.add("yr-topbar");
 		const paintDot = () => top.element?.classList.toggle("yr-has-update", Boolean(store.get("available")) && !suspended);
 		document.addEventListener("yearly-rewind:update", paintDot);
 		paintDot();
 		const hideOthers = () => { if (window.yearlyRewindTakeover) document.querySelectorAll(".yr-topbar").forEach((x) => { if (x !== top.element) x.style.display = "none"; }); };
 		[300, 1200, 3500].forEach((ms) => setTimeout(hideOthers, ms));
+		let missing = 0;
 		setInterval(() => {
 			if (suspended) return;
+			if (!top.element?.isConnected) {
+				missing++;
+				if (missing >= 2) {
+					missing = 0;
+					try {
+						top.deleteButton?.();
+						const again = new S.Topbar.Button("Yearly Rewind", html, open, false);
+						again.element?.classList.add("yr-topbar");
+						top.element = again.element;
+						paintDot();
+					} catch (e) { log.warn("button", e); }
+				}
+			} else missing = 0;
 			const all = [...document.querySelectorAll(".yr-topbar")];
 			if (all.length < 2) return;
 			all.forEach((x) => { if (x !== top.element && !window.yearlyRewindTakeover) x.remove(); });

@@ -77,9 +77,10 @@ Other options in **My data**: change the folder, merge another folder, and impor
 - Each year runs from January 1 to December 31. You can watch the current year any time, and the final Rewind is announced on January 1.
 - Your numbers stay blurred in the menu until you click and confirm.
 - Updates: a popup at each launch shows what is new, nothing installs until you click Update.
+- Matches the [mcloud](https://github.com/mcloudHQ/mcloud) Spicetify theme automatically (its glass look, accent colour, light or dark). With any other theme, the default design is used. Change it in Settings, Menu style.
 - Six languages: French, English, Spanish, Portuguese (Brazil), German and Hindi. Pick yours in Settings.
 
-<img src="https://raw.githubusercontent.com/apolololo/spotify-wrapped-pc/main/docs/menu.png" alt="Menu" width="360"> <img src="https://raw.githubusercontent.com/apolololo/spotify-wrapped-pc/main/docs/share-card.png" alt="Share card" width="240">
+<img src="https://raw.githubusercontent.com/apolololo/spotify-wrapped-pc/main/docs/menu.png" alt="Menu" width="360"> <img src="https://raw.githubusercontent.com/apolololo/spotify-wrapped-pc/main/docs/share-card.png" alt="Share card" width="240"> <img src="https://raw.githubusercontent.com/apolololo/spotify-wrapped-pc/main/docs/menu-mcloud.png" alt="Menu with the mcloud theme" width="360">
 
 ## Bugs and ideas
 Click the bug button at the top right of the menu. The form fills in your versions and system, then opens a ready GitHub issue or copies the message. The form also adds the last extension errors (nothing is recorded continuously) and has a field to paste Spotify's console. A free GitHub account is needed. No account? Message [@justttapo](https://x.com/justttapo) on X.
@@ -108,3 +109,5 @@ The full commands (turn back on, delete the file) are on the [website](https://a
 
 ## Support
 Yearly Rewind is free. If you enjoy it, you can [buy me a coffee](https://buymeacoffee.com/justttapo).
+
+Third-party notices are in [THIRD_PARTY.md](THIRD_PARTY.md).

@@ -1,21 +1,21 @@
 {
-	"version": "1.3.3",
+	"version": "1.3.4",
 	"changelog": {
 		"en": [
-			"A bigger, clearer dot on the extension icon when an update is available",
-			"My data now shows whether the anonymous counter is connected"
+			"The online counter in the menu always shows at least you"
 		],
 		"fr": [
-			"Un point plus gros et plus visible sur l'icône quand une mise à jour est disponible",
-			"Mes données indique maintenant si le compteur anonyme est connecté"
+			"Le compteur « en ligne » du menu compte toujours au moins toi"
 		]
 	},
 	"fixes": {
 		"en": [
-			"The online counter could stay empty with no explanation"
+			"The online counter could stay hidden after Spotify started",
+			"The anonymous counter now retries by itself if the server was unreachable"
 		],
 		"fr": [
-			"Le compteur « en ligne » pouvait rester vide sans aucune explication"
+			"Le compteur « en ligne » pouvait rester caché après le démarrage de Spotify",
+			"Le compteur anonyme réessaie tout seul si le serveur était injoignable"
 		]
 	},
 	"pending": {

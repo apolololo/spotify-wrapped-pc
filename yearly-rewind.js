@@ -1,6 +1,6 @@
 // NAME: Yearly Rewind - Wrapped for PC
 // DESCRIPTION: Listening stats and an animated year-in-review for Spotify. Not affiliated with Spotify.
-// VERSION: 1.3.3
+// VERSION: 1.3.4
 // AUTHOR: justttapo (https://x.com/justttapo)
 // SOURCE: https://github.com/apolololo/spotify-wrapped-pc
 // Copyright (c) 2026 justttapo (apolololo). All rights reserved. See LICENSE.
@@ -12,7 +12,7 @@
 		setTimeout(yearlyRewind, 300);
 		return;
 	}
-	const VERSION = "1.3.3";
+	const VERSION = "1.3.4";
 	const isNewerVersion = (a, b) => {
 		const x = String(a).split(".").map(Number), y = String(b).split(".").map(Number);
 		for (let k = 0; k < 3; k++) { if ((x[k] || 0) !== (y[k] || 0)) return (x[k] || 0) > (y[k] || 0); }
@@ -80,12 +80,12 @@
 	const RELEASE = {
 		version: VERSION,
 		changelog: {
-			en: ["A bigger, clearer dot on the extension icon when an update is available", "My data now shows whether the anonymous counter is connected"],
-			fr: ["Un point plus gros et plus visible sur l'icône quand une mise à jour est disponible", "Mes données indique maintenant si le compteur anonyme est connecté"],
+			en: ["The online counter in the menu always shows at least you"],
+			fr: ["Le compteur « en ligne » du menu compte toujours au moins toi"],
 		},
 		fixes: {
-			en: ["The online counter could stay empty with no explanation"],
-			fr: ["Le compteur « en ligne » pouvait rester vide sans aucune explication"],
+			en: ["The online counter could stay hidden after Spotify started", "The anonymous counter now retries by itself if the server was unreachable"],
+			fr: ["Le compteur « en ligne » pouvait rester caché après le démarrage de Spotify", "Le compteur anonyme réessaie tout seul si le serveur était injoignable"],
 		},
 	};
 
@@ -3686,7 +3686,7 @@ a.yr-primary,a.yr-primary:hover{color:#04210f}
 		if (suspended || !statsOn()) return;
 		const url = savedStatus()?.stats;
 		if (!url) netState.ping = "no address";
-		if (!url || pingFails >= 5 || Date.now() - lastPing < 20000) return planPing(60000);
+		if (!url || (pingFails >= 5 && Date.now() - lastPing < 600000) || Date.now() - lastPing < 20000) return planPing(60000);
 		lastPing = Date.now();
 		let next = 60;
 		try {
@@ -3993,10 +3993,17 @@ a.yr-primary,a.yr-primary:hover{color:#04210f}
 		function liveBadge() {
 			const node = el("small", { class: "yr-live" });
 			node.hidden = true;
-			publicStats().then((d) => {
-				if (!d) return;
-				node.replaceChildren(el("i", {}), document.createTextNode(` ${num(d.live)} ${t("en ligne", "online")} · ${num(d.users)} ${t("utilisateurs", "users")}`));
+			const paint = (d) => {
+				if (!d) return false;
+				node.replaceChildren(el("i", {}), document.createTextNode(` ${num(Math.max(1, d.live))} ${t("en ligne", "online")} · ${num(Math.max(1, d.users))} ${t("utilisateurs", "users")}`));
 				node.hidden = false;
+				return true;
+			};
+			publicStats().then((d) => {
+				if (paint(d)) return;
+				const retry = () => publicStats().then(paint);
+				document.addEventListener("yearly-rewind:status", retry, { once: true });
+				setTimeout(retry, 6000);
 			});
 			return node;
 		}

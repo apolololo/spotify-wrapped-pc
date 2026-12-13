@@ -1,21 +1,19 @@
 {
-	"version": "1.3.4",
+	"version": "1.3.5",
 	"changelog": {
 		"en": [
-			"The online counter in the menu always shows at least you"
+			"Interface improvements"
 		],
 		"fr": [
-			"Le compteur « en ligne » du menu compte toujours au moins toi"
+			"Améliorations de l'interface"
 		]
 	},
 	"fixes": {
 		"en": [
-			"The online counter could stay hidden after Spotify started",
-			"The anonymous counter now retries by itself if the server was unreachable"
+			"Small fixes"
 		],
 		"fr": [
-			"Le compteur « en ligne » pouvait rester caché après le démarrage de Spotify",
-			"Le compteur anonyme réessaie tout seul si le serveur était injoignable"
+			"Petites corrections"
 		]
 	},
 	"pending": {

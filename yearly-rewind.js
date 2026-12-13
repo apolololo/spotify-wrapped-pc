@@ -1,6 +1,6 @@
 // NAME: Yearly Rewind - Wrapped for PC
 // DESCRIPTION: Listening stats and an animated year-in-review for Spotify. Not affiliated with Spotify.
-// VERSION: 1.3.4
+// VERSION: 1.3.5
 // AUTHOR: justttapo (https://x.com/justttapo)
 // SOURCE: https://github.com/apolololo/spotify-wrapped-pc
 // Copyright (c) 2026 justttapo (apolololo). All rights reserved. See LICENSE.
@@ -12,7 +12,7 @@
 		setTimeout(yearlyRewind, 300);
 		return;
 	}
-	const VERSION = "1.3.4";
+	const VERSION = "1.3.5";
 	const isNewerVersion = (a, b) => {
 		const x = String(a).split(".").map(Number), y = String(b).split(".").map(Number);
 		for (let k = 0; k < 3; k++) { if ((x[k] || 0) !== (y[k] || 0)) return (x[k] || 0) > (y[k] || 0); }
@@ -80,12 +80,12 @@
 	const RELEASE = {
 		version: VERSION,
 		changelog: {
-			en: ["The online counter in the menu always shows at least you"],
-			fr: ["Le compteur « en ligne » du menu compte toujours au moins toi"],
+			en: ["Interface improvements"],
+			fr: ["Améliorations de l'interface"],
 		},
 		fixes: {
-			en: ["The online counter could stay hidden after Spotify started", "The anonymous counter now retries by itself if the server was unreachable"],
-			fr: ["Le compteur « en ligne » pouvait rester caché après le démarrage de Spotify", "Le compteur anonyme réessaie tout seul si le serveur était injoignable"],
+			en: ["Small fixes"],
+			fr: ["Petites corrections"],
 		},
 	};
 
@@ -1172,6 +1172,13 @@ a.yr-primary,a.yr-primary:hover{color:#04210f}
 .yr-line .yr-muted{white-space:nowrap}
 .yr-entry{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-top:10px}
 .yr-entry h3{margin-bottom:2px}
+.yr-entry>div:first-child{flex:1 1 260px;min-width:0}
+.yr-entry .yr-actions{flex:none}
+.yr-statsline{display:flex;align-items:center;gap:7px;margin-top:6px;font-size:12.5px;color:rgba(255,255,255,.62)}
+.yr-statsline i{width:8px;height:8px;border-radius:50%;background:#7a7a86;flex:none}
+.yr-statsline.ok i{background:#4cf08a}
+.yr-statsline.bad i{background:#ff6b6b}
+.yr-statsline.bad{color:#ff9b9b}
 .yr-actions{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
 .yr-about{margin-top:16px}
 .yr-link{color:#4cf08a;font-weight:600;font-size:13px;text-decoration:none}
@@ -1408,7 +1415,7 @@ a.yr-primary,a.yr-primary:hover{color:#04210f}
 .yr-tab[aria-selected=true]{background:none;box-shadow:none;border-bottom-color:#1ed760;color:#fff}
 .yr-tabwarn{color:#ff6b6b!important}
 .yr-tabwarn::after{content:"";display:inline-block;width:7px;height:7px;margin-left:7px;border-radius:50%;background:#ff6b6b;vertical-align:middle}
-.yr-alert{border:1px solid rgba(255,107,107,.65)!important;background:rgba(255,107,107,.1)!important}
+.yr-alert{margin-top:10px;border:1px solid rgba(255,107,107,.65)!important;background:rgba(255,107,107,.1)!important}
 .yr-alert h3{color:#ff8a8a}
 .yr-card,.yr-box{background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.08);box-shadow:none;border-radius:14px}
 .yr-chip{border-radius:10px}
@@ -3772,7 +3779,7 @@ a.yr-primary,a.yr-primary:hover{color:#04210f}
 		if (suspended) return "waiting";
 		const status = await lookForUpdate();
 		if (status !== "available") return status;
-		if (closeCurrent) return "waiting";
+		if (closeCurrent) { announceUpdate(); return "waiting"; }
 		if (postponed) { announceUpdate(); return "waiting"; }
 		if (!quiet("update:" + latestRelease.version, 60000)) { announceUpdate(); return "snoozed"; }
 		showUpdate();
@@ -4058,18 +4065,22 @@ a.yr-primary,a.yr-primary:hover{color:#04210f}
 					toggle.setAttribute("aria-checked", String(on));
 					if (on) { pingFails = 0; planPing(1500); } else { clearTimeout(pingTimer); store.set("uid", ""); }
 				} }, el("i", {}));
-			const state = () => {
-				if (!on) return t("désactivées", "turned off");
-				if (!savedStatus()?.stats) return t("serveur non configuré", "server not set up");
-				if (netState.ping === "ok") return t("connecté", "connected");
-				if (!netState.ping) return t("connexion en cours", "connecting");
-				return t("erreur : ", "error: ") + netState.ping;
+			const line = div("yr-statsline", el("i", {}), el("span", {}));
+			const paintLine = () => {
+				let text, kind = "";
+				if (!on) text = t("Désactivées", "Turned off");
+				else if (!savedStatus()?.stats) text = t("Serveur non configuré", "Server not set up");
+				else if (netState.ping === "ok") { text = t("Connecté", "Connected"); kind = "ok"; }
+				else if (!netState.ping) text = t("Connexion en cours…", "Connecting…");
+				else { text = t("Erreur : ", "Error: ") + netState.ping; kind = "bad"; }
+				line.className = "yr-statsline " + kind;
+				line.lastChild.textContent = text;
 			};
-			const line = el("span", { class: "yr-statsline" }, state());
-			toggle.addEventListener("click", () => setTimeout(() => { line.textContent = state(); }, 50));
-			setTimeout(() => { line.textContent = state(); }, 4000);
+			paintLine();
+			toggle.addEventListener("click", () => setTimeout(paintLine, 50));
+			setTimeout(paintLine, 4000);
 			return entry(t("Statistiques anonymes", "Anonymous statistics"),
-				el("span", {}, t("Compte les utilisateurs de l'extension avec un code aléatoire : version, système, langue. Jamais de nom ni d'écoute. État : ", "Counts extension users with a random code: version, system, language. Never a name or any listening. Status: "), line), toggle);
+				div("", t("Compte les utilisateurs avec un code aléatoire (version, système, langue). Jamais de nom ni d'écoute.", "Counts users with a random code (version, system, language). Never a name or any listening."), line), toggle);
 		}
 
 		async function confirmErase() {
@@ -4449,6 +4460,7 @@ a.yr-primary,a.yr-primary:hover{color:#04210f}
 		};
 		[300, 1200, 3500].forEach((ms) => setTimeout(align, ms));
 		window.addEventListener("resize", align);
+		setTimeout(() => { if (store.get("setup")) lookForUpdate().then((state) => { if (state === "available" && closeCurrent) announceUpdate(); }).catch(() => {}); }, 6000);
 		setTimeout(async () => {
 			if (store.get("setup") && !trackingOn()) return;
 			await startupCheck().catch((e) => log.warn("[Rewind] startup check", e));

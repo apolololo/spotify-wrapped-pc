@@ -1,6 +1,6 @@
 // NAME: Yearly Rewind - Wrapped for PC
 // DESCRIPTION: Listening stats and an animated year-in-review for Spotify. Not affiliated with Spotify.
-// VERSION: 1.3.7
+// VERSION: 1.3.8
 // AUTHOR: justttapo (https://x.com/justttapo)
 // SOURCE: https://github.com/apolololo/spotify-wrapped-pc
 // Copyright (c) 2026 justttapo (apolololo). All rights reserved. See LICENSE.
@@ -12,7 +12,7 @@
 		setTimeout(yearlyRewind, 300);
 		return;
 	}
-	const VERSION = "1.3.7";
+	const VERSION = "1.3.8";
 	const isNewerVersion = (a, b) => {
 		const x = String(a).split(".").map(Number), y = String(b).split(".").map(Number);
 		for (let k = 0; k < 3; k++) { if ((x[k] || 0) !== (y[k] || 0)) return (x[k] || 0) > (y[k] || 0); }
@@ -80,8 +80,8 @@
 	const RELEASE = {
 		version: VERSION,
 		changelog: {
-			en: ["New Modern menu style"],
-			fr: ["Nouveau style de menu Moderne"],
+			en: ["Light mode and interface improvements"],
+			fr: ["Mode clair et améliorations de l'interface"],
 		},
 	};
 
@@ -1443,6 +1443,21 @@ a.yr-primary,a.yr-primary:hover{color:#04210f}
 .yr-topbar{position:relative!important;align-self:center!important}
 .yr-topbar::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.16;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 1.5 0 0 0 -.5'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 .yr-topbar:hover{filter:brightness(1.18)}
+.yr-themepill{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);z-index:100000;display:flex;align-items:center;gap:10px;padding:9px 16px;border-radius:999px;background:rgba(20,16,36,.94);color:#fff;font:600 13px/1.2 -apple-system,"Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;box-shadow:0 8px 28px rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.14);pointer-events:none;white-space:nowrap}
+.yr-themespin{width:14px;height:14px;border-radius:50%;border:2px solid rgba(255,255,255,.25);border-top-color:#4cf08a;animation:yr-spin .8s linear infinite}
+.yr-themepill.done .yr-themespin{animation:none;border-color:#4cf08a;background:#4cf08a}
+:host(.yr-light) .yr-themepill{background:#fff;color:#1d1830;border-color:rgba(34,28,66,.14);box-shadow:0 8px 28px rgba(34,28,66,.22)}
+:host(.yr-light) .yr-themespin{border-color:rgba(34,28,66,.18);border-top-color:#14a84e}
+:host(.yr-light) .yr-themepill.done .yr-themespin{border-color:#14a84e;background:#14a84e}
+.yr-chip.yr-bk{width:292px;max-width:100%;flex:none}
+.yr-chip.yr-bk .yr-chipbox{min-width:0;flex:1}
+.yr-chip.yr-bk .yr-chiptext,.yr-chip.yr-bk small{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-variant-numeric:tabular-nums}
+.yr-topbar.yr-env-light{border-color:rgba(34,28,66,.2)!important;color:#2a2150!important;background:radial-gradient(90% 90% at 10% 0,rgba(139,92,255,.5),transparent 62%),radial-gradient(80% 80% at 100% 100%,rgba(46,230,255,.5),transparent 62%),radial-gradient(60% 60% at 100% 0,rgba(255,94,122,.35),transparent 70%),#fff!important}
+.yr-topbar.yr-env-light::after{display:none}
+.yr-topbar.yr-env-light.yr-has-update::before{border-color:#fff}
+.yr-topbar.yr-env-mc{border-color:rgb(var(--am-ink,255 255 255)/.16)!important;color:rgb(var(--am-ink,255 255 255)/.92)!important;background:rgb(var(--am-ink,255 255 255)/.1)!important}
+.yr-topbar.yr-env-mc::after{display:none}
+.yr-topbar.yr-env-mc.yr-has-update::before{border-color:var(--am-settings-window,#2c2c2c)}
 .yr-top{position:relative;z-index:1;display:inline-flex;align-items:center;justify-content:center;width:100%;height:100%;line-height:0}
 .yr-top svg{width:20px;height:20px;stroke-width:2.2}
 .yr-top b{font-weight:800;letter-spacing:-.01em;white-space:nowrap}
@@ -1916,16 +1931,199 @@ a.yr-primary,a.yr-primary:hover{color:#04210f}
 :host(.yr-md) .yr-spinner{animation-duration:.7s}
 :host(.yr-md) .yr-overlay:not(.yr-ambient) :is(.yr-in,.yr-pop,.yr-slide){animation:yr-fade .12s ease-out both;animation-delay:0s!important}
 `;
+	const LP = ":host(.yr-light) .yr-overlay:not(.yr-ambient)";
+	const LIGHT_HAND = `
+${LP}{background:rgba(232,226,247,.62);color:#1d1830;color-scheme:light}
+${LP} :is(.yr-panel,.yr-dialog){background:radial-gradient(70% 50% at 0 0,rgba(139,92,255,.17),transparent 70%),radial-gradient(60% 45% at 100% 100%,rgba(46,230,255,.15),transparent 70%),radial-gradient(40% 30% at 85% 0,rgba(255,94,122,.1),transparent 70%),#f8f6fd;border:1px solid rgba(34,28,66,.12);box-shadow:0 30px 80px rgba(34,28,66,.3),inset 0 1px 0 #fff;backdrop-filter:none}
+${LP} :is(.yr-panel,.yr-dialog)::after{display:none}
+${LP} :is(.yr-card,.yr-box,.yr-stat,.yr-mini){background:rgba(255,255,255,.78);border:1px solid rgba(34,28,66,.09);box-shadow:0 1px 3px rgba(34,28,66,.07)}
+${LP} .yr-btn{background:rgba(255,255,255,.85);border:1px solid rgba(34,28,66,.14);color:#2a2150;box-shadow:0 1px 2px rgba(34,28,66,.08)}
+${LP} .yr-btn:hover{background:#fff;border-color:rgba(139,92,255,.45)}
+${LP} :is(.yr-primary,.yr-primary:hover){background:linear-gradient(180deg,#4cf08a,#1ed760);color:#04210f;border-color:rgba(8,90,40,.25)}
+${LP} :is(.yr-danger,.yr-danger:hover){background:linear-gradient(180deg,#ff5b50,#e0352b);color:#fff;border-color:transparent}
+${LP} .yr-update,${LP} .yr-update:hover{background:#ffc542!important;color:#2a1c00!important}
+${LP} .yr-tabs{border-bottom-color:rgba(34,28,66,.12)}
+${LP} .yr-tab{color:rgba(34,28,66,.6)}
+${LP} .yr-tab[aria-selected=true]{color:#1d1830}
+${LP} .yr-tabwarn{color:#d1383d!important}
+${LP} .yr-chip{background:rgba(255,255,255,.85);border:1px solid rgba(34,28,66,.14);color:#2a2150;backdrop-filter:none}
+${LP} .yr-chip:hover{background:#fff}
+${LP} .yr-dx{background:rgba(255,255,255,.9);border:1px solid rgba(34,28,66,.16);color:#2a2150}
+${LP} .yr-dx:hover{background:#fff}
+${LP} .yr-dbar{background:#f8f6fd}
+${LP} .yr-dbar.solo{background:none}
+${LP} .yr-dbar.on{border-bottom-color:rgba(34,28,66,.1)}
+${LP} :is(.yr-input,.yr-rfield){background:#fff;border:1px solid rgba(34,28,66,.18);color:#1d1830}
+${LP} :is(.yr-menu,.yr-hide){background:#fff;border:1px solid rgba(34,28,66,.14);color:#1d1830;box-shadow:0 10px 30px rgba(34,28,66,.22);backdrop-filter:none}
+${LP} .yr-menu button:hover{background:rgba(139,92,255,.12)}
+${LP} .yr-switch{background:rgba(34,28,66,.22)}
+${LP} .yr-switch[aria-checked="true"]{background:#1ed760}
+${LP} .yr-switch i{background:#fff;box-shadow:0 1px 3px rgba(34,28,66,.35)}
+${LP} .yr-confirm{background:rgba(232,226,247,.7)}
+${LP} .yr-path{background:rgba(34,28,66,.06);border-color:rgba(34,28,66,.1)}
+${LP} .yr-chg{--c:#6a3fe0;--cb:rgba(106,63,224,.12)}
+${LP} .yr-chg.fix{--c:#b35a00;--cb:rgba(179,90,0,.13)}
+${LP} .yr-spinner{border-color:rgba(34,28,66,.15);border-top-color:#1ed760}
+${LP} .yr-version{color:rgba(34,28,66,.6)}
+${LP} .yr-version:hover{color:#1d1830}
+${LP} :is(.yr-btn,.yr-tab,.yr-chip,.yr-version,.yr-menu button):focus-visible{outline-color:#8b5cff}
+${LP} :is(.yr-body,.yr-dbody)::-webkit-scrollbar-thumb{background:rgba(34,28,66,.22)}
+`;
+	const LIGHT_TEXT = { "#4cf08a": "#0d8a45", "#4cf0a8": "#0d8a45", "#1ed760": "#0d8a45", "#ff6b6b": "#d1383d", "#ff9a9a": "#c0343a", "#ffd2cf": "#7a1c18", "#ffc542": "#8a5a00", "#ffd23f": "#8a5a00", "#ffe7b0": "#6b4a00", "#ffb347": "#a35a00", "#ff6961": "#d1383d", "#b69cff": "#6a3fe0", "#ffa14a": "#b35a00" };
+	let lightCache = "";
+	function lightCss() {
+		if (lightCache) return lightCache;
+		let src = CSS;
+		[/@keyframes[^{]+\{(?:[^{}]*\{[^{}]*\})*\s*\}/g, /@media[^{]+\{(?:[^{}]*\{[^{}]*\})*\s*\}/g, /@[a-z-]+[^{]*\{[^{}]*\}/g].forEach((re) => { src = src.replace(re, ""); });
+		const props = /^(color|background|background-color|background-image|border|border-color|border-top|border-bottom|border-left|border-right|box-shadow|text-shadow|outline|fill|stroke)$/;
+		const white = /#fff(?:fff)?\b|rgba\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)\s*,\s*([\d.]+)\s*\)/gi;
+		const darken = (hex) => "#" + [1, 3, 5].map((i) => Math.round(parseInt(hex.slice(i, i + 2), 16) * 0.52).toString(16).padStart(2, "0")).join("");
+		const lumHex = (hex) => (0.2126 * parseInt(hex.slice(1, 3), 16) + 0.7152 * parseInt(hex.slice(3, 5), 16) + 0.0722 * parseInt(hex.slice(5, 7), 16)) / 255;
+		const out = [];
+		src.replace(/([^{}]+)\{([^{}]*)\}/g, (m, sel, body) => {
+			sel = sel.trim();
+			if (!/\.yr-/.test(sel) || sel.includes("::") || sel.includes("yr-ambient") || sel.startsWith("@")) return m;
+			const list = []; let depth = 0, cur = "";
+			for (const ch of body) {
+				if (ch === "(") depth++; else if (ch === ")") depth--;
+				if (ch === ";" && !depth) { list.push(cur); cur = ""; } else cur += ch;
+			}
+			list.push(cur);
+			const keep = [];
+			list.forEach((d) => {
+				const i = d.indexOf(":");
+				if (i < 0) return;
+				const prop = d.slice(0, i).trim().toLowerCase();
+				if (!props.test(prop)) return;
+				let val = d.slice(i + 1);
+				const before = val;
+				val = val.replace(white, (x, r, g, b, a) => {
+					if (a === undefined) return "#1d1830";
+					const lo = Math.min(r, g, b), hi = Math.max(r, g, b);
+					return lo >= 215 && hi - lo <= 40 ? `rgba(34,28,66,${a})` : x;
+				});
+				if (prop === "color") val = val.replace(/#[0-9a-f]{3,6}\b/gi, (raw) => { const x = raw.length === 4 ? "#" + raw.slice(1).replace(/./g, "$&$&") : raw; return LIGHT_TEXT[x.toLowerCase()] || (x.length === 7 && lumHex(x) > 0.5 && x.toLowerCase() !== "#ffffff" ? darken(x) : raw); });
+				keep.push(prop + ":" + val.trim());
+			});
+			if (keep.length) out.push(`${LP} :is(${sel}){${keep.join(";")}}`);
+			return m;
+		});
+		lightCache = out.join("\n") + LIGHT_HAND;
+		return lightCache;
+	}
+	const MD_LIGHT = `
+:host(.yr-md.yr-light) .yr-overlay:not(.yr-ambient){background:rgba(236,233,246,.7);color:#1d1830;color-scheme:light}
+:host(.yr-md.yr-light) .yr-overlay:not(.yr-ambient) :is(.yr-panel,.yr-dialog){background:#fbfaff;border:1px solid rgba(34,28,66,.1);box-shadow:0 12px 40px rgba(34,28,66,.22)}
+:host(.yr-md.yr-light) .yr-overlay:not(.yr-ambient) :is(.yr-panel h1,.yr-dialog h2,.yr-dbar-title,.yr-card b,.yr-box h3){color:#1d1830}
+:host(.yr-md.yr-light) .yr-overlay:not(.yr-ambient) :is(.yr-muted,.yr-sub){color:rgba(34,28,66,.62)}
+:host(.yr-md.yr-light) .yr-overlay:not(.yr-ambient) :is(.yr-card,.yr-box,.yr-stat,.yr-mini){background:#fff;border:1px solid rgba(34,28,66,.08)}
+:host(.yr-md.yr-light) .yr-overlay:not(.yr-ambient) .yr-btn{background:#fff;border:1px solid rgba(34,28,66,.14);color:#2a2150}
+:host(.yr-md.yr-light) .yr-overlay:not(.yr-ambient) .yr-btn:hover{background:#f1eefb;border-color:rgba(34,28,66,.22)}
+:host(.yr-md.yr-light) .yr-overlay:not(.yr-ambient) :is(.yr-primary,.yr-primary:hover){background:#1ed760;color:#04210f;border-color:transparent}
+:host(.yr-md.yr-light) .yr-overlay:not(.yr-ambient) .yr-primary:hover{background:#3be477}
+:host(.yr-md.yr-light) .yr-overlay:not(.yr-ambient) :is(.yr-danger,.yr-danger:hover){background:#e5484d;color:#fff}
+:host(.yr-md.yr-light) .yr-overlay:not(.yr-ambient) .yr-tabs{border-bottom-color:rgba(34,28,66,.1)}
+:host(.yr-md.yr-light) .yr-overlay:not(.yr-ambient) .yr-tab{color:rgba(34,28,66,.58)}
+:host(.yr-md.yr-light) .yr-overlay:not(.yr-ambient) .yr-tab:hover{color:#1d1830}
+:host(.yr-md.yr-light) .yr-overlay:not(.yr-ambient) .yr-tab[aria-selected=true]{color:#1d1830;border-bottom-color:#14a84e}
+:host(.yr-md.yr-light) .yr-overlay:not(.yr-ambient) .yr-switch{background:rgba(34,28,66,.2)}
+:host(.yr-md.yr-light) .yr-overlay:not(.yr-ambient) .yr-switch[aria-checked="true"]{background:#1ed760}
+:host(.yr-md.yr-light) .yr-overlay:not(.yr-ambient) .yr-switch i{background:#fff;box-shadow:0 1px 3px rgba(34,28,66,.35)}
+:host(.yr-md.yr-light) .yr-overlay:not(.yr-ambient) .yr-chip{background:#fff;border:1px solid rgba(34,28,66,.14);color:#2a2150}
+:host(.yr-md.yr-light) .yr-overlay:not(.yr-ambient) .yr-chip:hover{background:#f1eefb}
+:host(.yr-md.yr-light) .yr-overlay:not(.yr-ambient) .yr-dx{background:#fff;border:1px solid rgba(34,28,66,.14);color:#2a2150}
+:host(.yr-md.yr-light) .yr-overlay:not(.yr-ambient) .yr-dx:hover{background:#f1eefb}
+:host(.yr-md.yr-light) .yr-overlay:not(.yr-ambient) .yr-dbar{background:#fbfaff}
+:host(.yr-md.yr-light) .yr-overlay:not(.yr-ambient) .yr-dbar.solo{background:none}
+:host(.yr-md.yr-light) .yr-overlay:not(.yr-ambient) .yr-dbar.on{border-bottom-color:rgba(34,28,66,.1)}
+:host(.yr-md.yr-light) .yr-overlay:not(.yr-ambient) :is(.yr-input,.yr-rfield){background:#fff;border:1px solid rgba(34,28,66,.16);color:#1d1830}
+:host(.yr-md.yr-light) .yr-overlay:not(.yr-ambient) :is(.yr-menu,.yr-hide){background:#fff;border:1px solid rgba(34,28,66,.12);color:#1d1830;box-shadow:0 10px 28px rgba(34,28,66,.2)}
+:host(.yr-md.yr-light) .yr-overlay:not(.yr-ambient) .yr-menu button:hover{background:#f1eefb}
+:host(.yr-md.yr-light) .yr-overlay:not(.yr-ambient) .yr-confirm{background:rgba(236,233,246,.7)}
+:host(.yr-md.yr-light) .yr-overlay:not(.yr-ambient) .yr-version{color:rgba(34,28,66,.6)}
+:host(.yr-md.yr-light) .yr-overlay:not(.yr-ambient) .yr-version:hover{color:#1d1830}
+:host(.yr-md.yr-light) .yr-overlay:not(.yr-ambient) :is(.yr-body,.yr-dbody)::-webkit-scrollbar-thumb{background:rgba(34,28,66,.22)}
+`;
 	function mcloudActive() {
 		try {
 			const style = getComputedStyle(document.documentElement);
 			return Boolean(style.getPropertyValue("--am-ink").trim() && style.getPropertyValue("--am-settings-window").trim());
 		} catch { return false; }
 	}
+	function envLight() {
+		try {
+			const root = document.documentElement, body = document.body;
+			if (body?.classList.contains("am-light") || root.classList.contains("am-light")) return true;
+			const lum = (r, g, b) => (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255;
+			const cs = getComputedStyle(root);
+			const raw = (cs.getPropertyValue("--spice-main") || cs.getPropertyValue("--background-base") || "").trim();
+			const hex = raw.match(/^#?([0-9a-f]{6})$/i);
+			if (hex) { const n = parseInt(hex[1], 16); return lum(n >> 16 & 255, n >> 8 & 255, n & 255) > 0.62; }
+			const bg = body ? getComputedStyle(body).backgroundColor.match(/[\d.]+/g) : null;
+			if (bg && bg.length >= 3 && (bg.length < 4 || Number(bg[3]) > 0.5)) return lum(Number(bg[0]), Number(bg[1]), Number(bg[2])) > 0.62;
+		} catch {}
+		return false;
+	}
+	const APPEARANCES = ["auto", "dark", "light"];
+	const appearance = () => { const v = store.get("appearance"); return APPEARANCES.includes(v) ? v : "auto"; };
 	const MENU_STYLES = ["auto", "default", "mcloud", "modern"];
 	const menuStyle = () => { const v = store.get("menustyle"); return MENU_STYLES.includes(v) ? v : "auto"; };
+	function paintEnv() {
+		const mc = mcloudActive(), light = !mc && envLight();
+		document.querySelectorAll(".yr-topbar").forEach((x) => { x.classList.toggle("yr-env-mc", mc); x.classList.toggle("yr-env-light", light); });
+	}
 	function syncTheme() {
-		try { applyTheme(); } catch (e) { log.warn("theme", e); }
+		try { paintEnv(); applyTheme(); } catch (e) { log.warn("theme", e); }
+	}
+	const envKey = () => [mcloudActive(), envLight(), document.documentElement.className.includes("am-solid") || document.body?.className.includes("am-solid"), Spicetify?.Config?.current_theme, Spicetify?.Config?.color_scheme].join("|");
+	function themePill(loading) {
+		const box = uiBox();
+		let pill = box.querySelector(".yr-themepill");
+		if (!pill) {
+			pill = div("yr-themepill", div("yr-themespin"), el("span", {}));
+			box.append(pill);
+		}
+		pill.classList.toggle("done", !loading);
+		pill.lastChild.textContent = loading ? t("Thème en cours de chargement, quelques secondes…", "Loading the theme, a few seconds…") : t("Thème appliqué", "Theme applied");
+		return pill;
+	}
+	function watchTheme() {
+		let last = envKey(), settle = 0, hide = 0, shown = false;
+		const finish = () => {
+			const now = envKey();
+			if (now === last && !shown) return;
+			last = now;
+			syncTheme();
+			if (shown) {
+				themePill(false);
+				clearTimeout(hide);
+				hide = setTimeout(() => { uiNodes?.box?.querySelector(".yr-themepill")?.remove(); shown = false; }, 1600);
+			}
+		};
+		let pending = 0;
+		const check = () => {
+			pending = 0;
+			if (!shown && envKey() !== last) {
+				shown = true;
+				clearTimeout(hide);
+				try { themePill(true); } catch (e) { log.warn("themepill", e); }
+			}
+			if (shown) { clearTimeout(settle); settle = setTimeout(finish, 1200); }
+		};
+		const bump = () => { if (!pending) pending = setTimeout(check, 400); };
+		const mo = new MutationObserver(bump);
+		mo.observe(document.documentElement, { attributes: true, attributeFilter: ["class", "data-theme"] });
+		if (document.body) mo.observe(document.body, { attributes: true, attributeFilter: ["class"] });
+		mo.observe(document.head, { childList: true });
+		const stored = store.get("themekey");
+		const now = envKey();
+		store.set("themekey", now);
+		if (stored && stored !== now) {
+			shown = true;
+			try { themePill(true); } catch (e) { log.warn("themepill", e); }
+			settle = setTimeout(finish, 2500);
+		}
+		window.addEventListener("pagehide", () => { try { store.set("themekey", envKey()); } catch {} });
 	}
 	function applyTheme() {
 		const host = uiNodes?.host;
@@ -1934,13 +2132,21 @@ a.yr-primary,a.yr-primary:hover{color:#04210f}
 		const on = pref === "mcloud" || (pref === "auto" && mcloudActive());
 		const modern = pref === "modern";
 		host.classList.toggle("yr-md", modern);
-		if (modern && !uiNodes.md) { uiNodes.md = el("style", {}, MD_CSS); host.shadowRoot.append(uiNodes.md); }
-		if (!modern && uiNodes.md) { uiNodes.md.remove(); uiNodes.md = null; }
+		const ap = appearance();
+		const light = !on && (ap === "light" || (ap === "auto" && envLight()));
+		host.classList.toggle("yr-light", light);
+		const css = (key, wanted, text) => {
+			if (wanted && !uiNodes[key]) { uiNodes[key] = el("style", {}, text()); host.shadowRoot.append(uiNodes[key]); }
+			if (!wanted && uiNodes[key]) { uiNodes[key].remove(); uiNodes[key] = null; }
+		};
+		css("md", modern, () => MD_CSS);
+		css("mdl", modern && light, () => MD_LIGHT);
+		css("lt", light, lightCss);
 		host.classList.toggle("yr-mc", on);
 		if (!on) { uiNodes.mc?.remove(); uiNodes.mc = null; return; }
 		if (!uiNodes.mc) { uiNodes.mc = el("style", {}, MC_CSS); host.shadowRoot.append(uiNodes.mc); }
-		const light = document.body.classList.contains("am-light") || document.documentElement.classList.contains("am-light");
-		host.classList.toggle("yr-mc-light", light);
+		const mcLight = document.body.classList.contains("am-light") || document.documentElement.classList.contains("am-light");
+		host.classList.toggle("yr-mc-light", mcLight);
 		host.classList.toggle("yr-mc-solid", document.body.classList.contains("am-solid"));
 	}
 	document.querySelectorAll("#yearly-rewind-style").forEach((x) => x.remove());
@@ -4029,7 +4235,7 @@ a.yr-primary,a.yr-primary:hover{color:#04210f}
 		const backupDot = div("yr-dot");
 		const backupText = el("span", { class: "yr-chiptext" });
 		const backupWhen = el("small", {});
-		const backupChip = el("button", { type: "button", class: "yr-chip", onclick: () => (folder && access !== "ok" ? allowNow().then(() => openDashboard(year, "data")) : show("data")) }, backupDot, el("span", { class: "yr-chipbox" }, backupText, backupWhen));
+		const backupChip = el("button", { type: "button", class: "yr-chip yr-bk", onclick: () => (folder && access !== "ok" ? allowNow().then(() => openDashboard(year, "data")) : show("data")) }, backupDot, el("span", { class: "yr-chipbox" }, backupText, backupWhen));
 		function ago(ms) {
 			const sec = Math.max(0, Math.round((Date.now() - ms) / 1000));
 			if (sec < 60) return t(`il y a ${sec} s`, `${sec} s ago`);
@@ -4045,13 +4251,14 @@ a.yr-primary,a.yr-primary:hover{color:#04210f}
 				: folder ? t("Sauvegarde en pause : cliquer pour régler", "Backup paused: click to fix")
 					: t("Sauvegarde désactivée", "Backup off");
 			if (!on) { backupWhen.textContent = ""; return; }
-			const stamp = at ? new Date(at).toLocaleString(dateLocale(), { weekday: "short", day: "numeric", month: "short", year: "numeric", hour: "numeric", minute: "2-digit", second: "2-digit" }) : "";
+			const same = at && new Date(at).toDateString() === new Date().toDateString();
+			const stamp = at ? new Date(at).toLocaleString(dateLocale(), same ? { hour: "numeric", minute: "2-digit" } : { day: "numeric", month: "short", hour: "numeric", minute: "2-digit" }) : "";
 			let next = "";
 			if (!trackingOn()) next = "";
 			else if (wasPlaying) {
 				const left = Math.max(0, Math.ceil((Math.max(lastBackup, at) + BACKUP_EVERY - Date.now()) / 1000));
-				next = left ? t(`prochaine dans ${left} s`, `next in ${left} s`) : t("en cours…", "saving…");
-			} else next = t("prochaine à la prochaine écoute", "next one at your next listen");
+				next = left ? t(`dans ${left} s`, `in ${left} s`) : t("en cours…", "saving…");
+			} else next = t("à la prochaine écoute", "at your next listen");
 			backupWhen.textContent = [stamp ? t("Dernière : ", "Last: ") + stamp : t("Pas encore de sauvegarde", "No backup yet"), next].filter(Boolean).join(" · ");
 		}
 		refreshBackup();
@@ -4414,7 +4621,7 @@ a.yr-primary,a.yr-primary:hover{color:#04210f}
 				if (clean(s.spicetify)) rows.push(["Spicetify", clean(s.spicetify)]);
 				rows.push(["System", labelOf(osList, osValue())], ["Install", { market: "Marketplace", manual: "Manual", unknown: "Not sure" }[installValue()]], ["Language", (LANGS.find(([c]) => c === lang) || [])[1] || lang]);
 				if (bug) {
-					rows.push(["Menu style", menuStyle() + (mcloudActive() ? ", mcloud theme detected" : "")], ["Stats link", !statsOn() ? "off" : !savedStatus()?.stats ? "no address" : "ping " + (netState.ping || "none") + ", public " + (netState.pub || "none")], ["Detected install", (installInfo().market ? (installInfo().manual ? "marketplace (manual file also present)" : "marketplace") : installInfo().manual ? "manual" : "none")], ["Marketplace keys", installInfo().keys.slice(0, 3).join(", ") || "none"], ["Tracking", trackingOn() ? "on" : "off"], ["Window", `${window.innerWidth}x${window.innerHeight}`], ["Loaded copies", ((window.yearlyRewindCopies || []).map((c) => `${c.source} ${c.version}`).join(" + ") || SOURCE + " " + VERSION) + (window.yearlyRewindTakeover ? " (took over: " + window.yearlyRewindTakeover + ")" : "")]);
+					rows.push(["Menu style", menuStyle() + (mcloudActive() ? ", mcloud theme detected" : "")], ["Appearance", appearance() + (envLight() ? ", Spotify looks light" : ", Spotify looks dark")], ["mcloud variables", (() => { try { const cs = getComputedStyle(document.documentElement); return ["--am-ink", "--am-accent", "--am-text", "--am-settings-window"].map((k) => k + (cs.getPropertyValue(k).trim() ? " ok" : " missing")).join(", "); } catch { return "unreadable"; } })()], ["Stats link", !statsOn() ? "off" : !savedStatus()?.stats ? "no address" : "ping " + (netState.ping || "none") + ", public " + (netState.pub || "none")], ["Detected install", (installInfo().market ? (installInfo().manual ? "marketplace (manual file also present)" : "marketplace") : installInfo().manual ? "manual" : "none")], ["Marketplace keys", installInfo().keys.slice(0, 3).join(", ") || "none"], ["Tracking", trackingOn() ? "on" : "off"], ["Window", `${window.innerWidth}x${window.innerHeight}`], ["Loaded copies", ((window.yearlyRewindCopies || []).map((c) => `${c.source} ${c.version}`).join(" + ") || SOURCE + " " + VERSION) + (window.yearlyRewindTakeover ? " (took over: " + window.yearlyRewindTakeover + ")" : "")]);
 					const loc = String(window.Spicetify?.Locale?.getLocale?.() || navigator.language || "").trim();
 					if (loc) rows.push(["Locale", loc]);
 				}
@@ -4502,10 +4709,18 @@ a.yr-primary,a.yr-primary:hover{color:#04210f}
 				syncTheme();
 				openDashboard(year, "about");
 			});
+			const appearanceChoice = dropdown(t("Apparence", "Appearance"), [["auto", t("Automatique", "Automatic")], ["dark", t("Sombre", "Dark")], ["light", t("Clair", "Light")]], appearance(), (value) => {
+				store.set("appearance", value);
+				syncTheme();
+				openDashboard(year, "about");
+			});
 			const languageBox = div("yr-box yr-entry yr-over", div("", el("h3", {}, t("Langue", "Language"))), language);
-			languageBox.style.zIndex = "12";
+			languageBox.style.zIndex = "14";
+			const styleBox = div("yr-box yr-entry yr-over", div("", el("h3", {}, t("Style du menu", "Menu style")), div("yr-muted", t("Automatique : le style mcloud s'applique seulement avec le thème mcloud.", "Automatic: the mcloud style applies only with the mcloud theme."))), styleChoice);
+			styleBox.style.zIndex = "13";
 			return [languageBox,
-				div("yr-box yr-entry yr-over", div("", el("h3", {}, t("Style du menu", "Menu style")), div("yr-muted", t("Automatique : le style mcloud s'applique seulement avec le thème mcloud.", "Automatic: the mcloud style applies only with the mcloud theme."))), styleChoice),
+				styleBox,
+				div("yr-box yr-entry yr-over", div("", el("h3", {}, t("Apparence", "Appearance")), div("yr-muted", t("Automatique : suit le thème clair ou sombre de Spotify. Sans effet avec le style mcloud, qui suit son thème.", "Automatic: follows the light or dark theme of Spotify. No effect with the mcloud style, which follows its own theme."))), appearanceChoice),
 				updateRow(),
 				div("yr-box yr-entry", div("", el("h3", {}, t("Soutenir le projet", "Support the project")), div("yr-muted", t("Gratuit et sans pub. Si l'extension te plaît, un petit café fait plaisir.", "Free and ad-free. If you enjoy it, a small coffee is appreciated."))),
 					link(t("Offrir un café", "Buy me a coffee"), SUPPORT_URL)),
@@ -4572,6 +4787,8 @@ a.yr-primary,a.yr-primary:hover{color:#04210f}
 		const html = '<span class="yr-top">' + LOGO + '</span>';
 		const top = new S.Topbar.Button("Yearly Rewind", html, open, false);
 		top.element?.classList.add("yr-topbar");
+		syncTheme();
+		watchTheme();
 		const paintDot = () => top.element?.classList.toggle("yr-has-update", Boolean(store.get("available")) && !suspended);
 		document.addEventListener("yearly-rewind:update", paintDot);
 		paintDot();

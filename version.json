@@ -1,11 +1,11 @@
 {
-	"version": "1.3.7",
+	"version": "1.3.8",
 	"changelog": {
 		"en": [
-			"New Modern menu style"
+			"Light mode and interface improvements"
 		],
 		"fr": [
-			"Nouveau style de menu Moderne"
+			"Mode clair et améliorations de l'interface"
 		]
 	},
 	"pending": {

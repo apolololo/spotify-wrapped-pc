@@ -1,6 +1,6 @@
 // NAME: Yearly Rewind - Wrapped for PC
 // DESCRIPTION: Listening stats and an animated year-in-review for Spotify. Not affiliated with Spotify.
-// VERSION: 1.3.8
+// VERSION: 1.3.9
 // AUTHOR: justttapo (https://x.com/justttapo)
 // SOURCE: https://github.com/apolololo/spotify-wrapped-pc
 // Copyright (c) 2026 justttapo (apolololo). All rights reserved. See LICENSE.
@@ -12,7 +12,7 @@
 		setTimeout(yearlyRewind, 300);
 		return;
 	}
-	const VERSION = "1.3.8";
+	const VERSION = "1.3.9";
 	const isNewerVersion = (a, b) => {
 		const x = String(a).split(".").map(Number), y = String(b).split(".").map(Number);
 		for (let k = 0; k < 3; k++) { if ((x[k] || 0) !== (y[k] || 0)) return (x[k] || 0) > (y[k] || 0); }
@@ -80,8 +80,8 @@
 	const RELEASE = {
 		version: VERSION,
 		changelog: {
-			en: ["Light mode and interface improvements"],
-			fr: ["Mode clair et améliorations de l'interface"],
+			en: ["New Appearance menu and interface fixes"],
+			fr: ["Nouveau menu Apparence et corrections de l'interface"],
 		},
 	};
 
@@ -1123,6 +1123,14 @@
 .yr-steps i.on{background:#4cf08a}
 .yr-actions.center{justify-content:center}
 .yr-selected,.yr-selected:hover{background:rgba(76,240,138,.22);border-color:#4cf08a}
+.yr-instant,.yr-instant *{animation:none!important}
+.yr-themebox{align-items:stretch;text-align:left}
+.yr-themebox h2{text-align:center}
+.yr-tcol{display:flex;flex-direction:column;gap:8px;align-items:stretch}
+.yr-seg{display:flex;flex-wrap:wrap;gap:8px}
+.yr-seg .yr-btn{flex:1 1 90px;min-width:0;padding:9px 10px}
+.yr-seg.off{opacity:.45}
+.yr-seg.off .yr-btn{cursor:not-allowed}
 .yr-warning{font-size:13px;line-height:1.5;padding:10px 14px;border-radius:14px;background:rgba(255,69,58,.14);border:1px solid rgba(255,105,97,.45);color:#ffd2cf}
 .yr-danger,.yr-danger:hover{background:linear-gradient(180deg,#ff5b50,#e0352b);border-color:rgba(255,255,255,.35);color:#fff}
 .yr-danger:hover{filter:brightness(1.1)}
@@ -1886,6 +1894,16 @@ a.yr-primary,a.yr-primary:hover{color:#04210f}
 :host(.yr-mc) .yr-version:hover{color:var(--am-label,#fff)}
 :host(.yr-mc) .yr-statsline{color:var(--am-sub,rgb(255 255 255/.549))}
 :host(.yr-mc) .yr-statsline.bad{color:#ff6b6b}
+:host(.yr-mc) .yr-menu button{background:none;color:var(--am-text,rgb(255 255 255/.847))}
+:host(.yr-mc) .yr-menu button[aria-selected=true]{background:color-mix(in srgb,var(--am-accent,#fa2d48) 24%,transparent);color:var(--am-label,#fff)}
+:host(.yr-mc) .yr-menu button:hover{background:var(--am-accent,#fa2d48);color:#fff}
+:host(.yr-mc) .yr-path{background:rgb(var(--am-ink,255 255 255)/.06);border:0;box-shadow:inset 0 0 0 .5px rgb(var(--am-ink,255 255 255)/.1)}
+:host(.yr-mc) .yr-path :is(code,small){color:var(--am-text,rgb(255 255 255/.847))}
+:host(.yr-mc) .yr-selected,:host(.yr-mc) .yr-selected:hover{background:color-mix(in srgb,var(--am-accent,#fa2d48) 26%,transparent);color:var(--am-label,#fff);box-shadow:inset 0 0 0 1px var(--am-accent,#fa2d48)}
+:host(.yr-mc) :is(.yr-danger,.yr-danger:hover){color:#fff}
+:host(.yr-mc.yr-mc-fb){--am-ink:0 0 0;--am-text:rgb(0 0 0/.85);--am-label:#1d1d1f;--am-sub:rgb(0 0 0/.55);--am-settings-window:#f5f5f7;--am-settings-popover:#ffffff;--am-settings-hairline:rgb(0 0 0/.12);--am-rim-lines:inset 0 0 0 .5px rgb(0 0 0/.12)}
+:host(.yr-mc.yr-mc-fb) .yr-overlay:not(.yr-ambient){background:rgb(0 0 0/.18)}
+:host(.yr-mc.yr-mc-fb) .yr-tab[aria-selected=true]{background:#fff;box-shadow:0 1px 3px #0002}
 `;
 	const MD_CSS = `
 :host(.yr-md) .yr-root{letter-spacing:-.006em}
@@ -1933,41 +1951,44 @@ a.yr-primary,a.yr-primary:hover{color:#04210f}
 `;
 	const LP = ":host(.yr-light) .yr-overlay:not(.yr-ambient)";
 	const LIGHT_HAND = `
-${LP}{background:rgba(232,226,247,.62);color:#1d1830;color-scheme:light}
-${LP} :is(.yr-panel,.yr-dialog){background:radial-gradient(70% 50% at 0 0,rgba(139,92,255,.17),transparent 70%),radial-gradient(60% 45% at 100% 100%,rgba(46,230,255,.15),transparent 70%),radial-gradient(40% 30% at 85% 0,rgba(255,94,122,.1),transparent 70%),#f8f6fd;border:1px solid rgba(34,28,66,.12);box-shadow:0 30px 80px rgba(34,28,66,.3),inset 0 1px 0 #fff;backdrop-filter:none}
+${LP}{background:rgba(205,192,244,.6);color:#1d1236;color-scheme:light}
+${LP} .yr-panel{background:radial-gradient(75% 55% at 0 0,rgba(139,92,255,.36),transparent 70%),radial-gradient(65% 50% at 100% 100%,rgba(46,230,255,.3),transparent 70%),radial-gradient(45% 35% at 92% 0,rgba(255,94,122,.2),transparent 70%),#e7dffa;border:1px solid rgba(139,92,255,.3);box-shadow:0 30px 80px rgba(60,30,130,.35),inset 0 1px 0 rgba(255,255,255,.7);backdrop-filter:none}
+${LP} .yr-dialog{background:radial-gradient(70% 40% at 50% 100%,rgba(46,230,255,.22),transparent 72%),#e9e2fb;border:1px solid rgba(139,92,255,.3);box-shadow:0 30px 80px rgba(60,30,130,.35),inset 0 1px 0 rgba(255,255,255,.7);backdrop-filter:none}
 ${LP} :is(.yr-panel,.yr-dialog)::after{display:none}
-${LP} :is(.yr-card,.yr-box,.yr-stat,.yr-mini){background:rgba(255,255,255,.78);border:1px solid rgba(34,28,66,.09);box-shadow:0 1px 3px rgba(34,28,66,.07)}
-${LP} .yr-btn{background:rgba(255,255,255,.85);border:1px solid rgba(34,28,66,.14);color:#2a2150;box-shadow:0 1px 2px rgba(34,28,66,.08)}
-${LP} .yr-btn:hover{background:#fff;border-color:rgba(139,92,255,.45)}
-${LP} :is(.yr-primary,.yr-primary:hover){background:linear-gradient(180deg,#4cf08a,#1ed760);color:#04210f;border-color:rgba(8,90,40,.25)}
+${LP} :is(.yr-card,.yr-box,.yr-stat,.yr-mini){background:rgba(255,255,255,.46);border:1px solid rgba(139,92,255,.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.6)}
+${LP} .yr-btn{background:rgba(255,255,255,.55);border:1px solid rgba(139,92,255,.3);color:#2a1a5c;box-shadow:none}
+${LP} .yr-btn:hover{background:rgba(255,255,255,.85);border-color:rgba(139,92,255,.6)}
+${LP} :is(.yr-primary,.yr-primary:hover){background:linear-gradient(180deg,#4cf08a,#1ed760);color:#04210f;border-color:rgba(8,90,40,.3)}
 ${LP} :is(.yr-danger,.yr-danger:hover){background:linear-gradient(180deg,#ff5b50,#e0352b);color:#fff;border-color:transparent}
 ${LP} .yr-update,${LP} .yr-update:hover{background:#ffc542!important;color:#2a1c00!important}
-${LP} .yr-tabs{border-bottom-color:rgba(34,28,66,.12)}
-${LP} .yr-tab{color:rgba(34,28,66,.6)}
-${LP} .yr-tab[aria-selected=true]{color:#1d1830}
+${LP} .yr-selected,${LP} .yr-selected:hover{background:rgba(30,215,96,.28);border-color:#14a84e;color:#0a4a22}
+${LP} .yr-tabs{border-bottom-color:rgba(139,92,255,.28)}
+${LP} .yr-tab{color:rgba(42,26,92,.62)}
+${LP} .yr-tab[aria-selected=true]{color:#1d1236}
 ${LP} .yr-tabwarn{color:#d1383d!important}
-${LP} .yr-chip{background:rgba(255,255,255,.85);border:1px solid rgba(34,28,66,.14);color:#2a2150;backdrop-filter:none}
-${LP} .yr-chip:hover{background:#fff}
-${LP} .yr-dx{background:rgba(255,255,255,.9);border:1px solid rgba(34,28,66,.16);color:#2a2150}
-${LP} .yr-dx:hover{background:#fff}
-${LP} .yr-dbar{background:#f8f6fd}
+${LP} :is(.yr-chip,.yr-dx){background:rgba(255,255,255,.6);border:1px solid rgba(139,92,255,.3);color:#2a1a5c;backdrop-filter:none}
+${LP} :is(.yr-chip,.yr-dx):hover{background:rgba(255,255,255,.88)}
+${LP} .yr-dbar{background:#e9e2fb}
 ${LP} .yr-dbar.solo{background:none}
-${LP} .yr-dbar.on{border-bottom-color:rgba(34,28,66,.1)}
-${LP} :is(.yr-input,.yr-rfield){background:#fff;border:1px solid rgba(34,28,66,.18);color:#1d1830}
-${LP} :is(.yr-menu,.yr-hide){background:#fff;border:1px solid rgba(34,28,66,.14);color:#1d1830;box-shadow:0 10px 30px rgba(34,28,66,.22);backdrop-filter:none}
-${LP} .yr-menu button:hover{background:rgba(139,92,255,.12)}
-${LP} .yr-switch{background:rgba(34,28,66,.22)}
+${LP} .yr-dbar.on{border-bottom-color:rgba(139,92,255,.26)}
+${LP} :is(.yr-input,.yr-rfield){background:rgba(255,255,255,.75);border:1px solid rgba(139,92,255,.32);color:#1d1236}
+${LP} :is(.yr-menu,.yr-hide){background:#f4f0fe;border:1px solid rgba(139,92,255,.32);color:#1d1236;box-shadow:0 12px 32px rgba(60,30,130,.3);backdrop-filter:none}
+${LP} .yr-menu button{color:#1d1236}
+${LP} .yr-menu button:hover{background:rgba(139,92,255,.2)}
+${LP} .yr-menu button[aria-selected=true]{background:rgba(139,92,255,.2)}
+${LP} .yr-switch{background:rgba(60,30,130,.24)}
 ${LP} .yr-switch[aria-checked="true"]{background:#1ed760}
-${LP} .yr-switch i{background:#fff;box-shadow:0 1px 3px rgba(34,28,66,.35)}
-${LP} .yr-confirm{background:rgba(232,226,247,.7)}
-${LP} .yr-path{background:rgba(34,28,66,.06);border-color:rgba(34,28,66,.1)}
-${LP} .yr-chg{--c:#6a3fe0;--cb:rgba(106,63,224,.12)}
-${LP} .yr-chg.fix{--c:#b35a00;--cb:rgba(179,90,0,.13)}
-${LP} .yr-spinner{border-color:rgba(34,28,66,.15);border-top-color:#1ed760}
-${LP} .yr-version{color:rgba(34,28,66,.6)}
-${LP} .yr-version:hover{color:#1d1830}
+${LP} .yr-switch i{background:#fff;box-shadow:0 1px 3px rgba(60,30,130,.4)}
+${LP} .yr-confirm{background:rgba(205,192,244,.68)}
+${LP} .yr-chg{--c:#6a3fe0;--cb:rgba(106,63,224,.14)}
+${LP} .yr-chg.fix{--c:#b35a00;--cb:rgba(179,90,0,.14)}
+${LP} :is(.yr-rfield,.yr-input) option{background:#fff;color:#1d1236}
+${LP} .yr-path{background:rgba(255,255,255,.5);border-color:rgba(139,92,255,.22)}
+${LP} .yr-spinner{border-color:rgba(60,30,130,.18);border-top-color:#1ed760}
+${LP} .yr-version{color:rgba(42,26,92,.62)}
+${LP} .yr-version:hover{color:#1d1236}
 ${LP} :is(.yr-btn,.yr-tab,.yr-chip,.yr-version,.yr-menu button):focus-visible{outline-color:#8b5cff}
-${LP} :is(.yr-body,.yr-dbody)::-webkit-scrollbar-thumb{background:rgba(34,28,66,.22)}
+${LP} :is(.yr-body,.yr-dbody)::-webkit-scrollbar-thumb{background:rgba(60,30,130,.28)}
 `;
 	const LIGHT_TEXT = { "#4cf08a": "#0d8a45", "#4cf0a8": "#0d8a45", "#1ed760": "#0d8a45", "#ff6b6b": "#d1383d", "#ff9a9a": "#c0343a", "#ffd2cf": "#7a1c18", "#ffc542": "#8a5a00", "#ffd23f": "#8a5a00", "#ffe7b0": "#6b4a00", "#ffb347": "#a35a00", "#ff6961": "#d1383d", "#b69cff": "#6a3fe0", "#ffa14a": "#b35a00" };
 	let lightCache = "";
@@ -2143,10 +2164,13 @@ ${LP} :is(.yr-body,.yr-dbody)::-webkit-scrollbar-thumb{background:rgba(34,28,66,
 		css("mdl", modern && light, () => MD_LIGHT);
 		css("lt", light, lightCss);
 		host.classList.toggle("yr-mc", on);
-		if (!on) { uiNodes.mc?.remove(); uiNodes.mc = null; return; }
+		if (!on) { uiNodes.mc?.remove(); uiNodes.mc = null; host.classList.remove("yr-mc-fb", "yr-mc-light", "yr-mc-solid"); return; }
 		if (!uiNodes.mc) { uiNodes.mc = el("style", {}, MC_CSS); host.shadowRoot.append(uiNodes.mc); }
 		const mcLight = document.body.classList.contains("am-light") || document.documentElement.classList.contains("am-light");
-		host.classList.toggle("yr-mc-light", mcLight);
+		const realMc = mcloudActive();
+		const fbLight = !realMc && (ap === "light" || (ap === "auto" && envLight()));
+		host.classList.toggle("yr-mc-fb", fbLight);
+		host.classList.toggle("yr-mc-light", realMc ? mcLight : fbLight);
 		host.classList.toggle("yr-mc-solid", document.body.classList.contains("am-solid"));
 	}
 	document.querySelectorAll("#yearly-rewind-style").forEach((x) => x.remove());
@@ -2238,11 +2262,11 @@ ${LP} :is(.yr-body,.yr-dbody)::-webkit-scrollbar-thumb{background:rgba(34,28,66,
 		return bar;
 	}
 
-	function openOverlay(content, onKey, onClose, { locked = false } = {}) {
+	function openOverlay(content, onKey, onClose, { locked = false, instant = false } = {}) {
 		closeCurrent?.();
 		uiFindAll(".yr-overlay").forEach((o) => o.remove());
 		syncTheme();
-		const overlay = div("yr-overlay", content);
+		const overlay = div("yr-overlay" + (instant ? " yr-instant" : ""), content);
 		overlay.setAttribute("role", "dialog");
 		overlay.setAttribute("aria-modal", "true");
 		if (!locked && content.classList?.contains("yr-dialog") && !/yr-(loading|setup)/.test(content.className) && !content.querySelector(":scope>.yr-dbar")) content.prepend(dialogBar(() => close()));
@@ -2316,7 +2340,7 @@ ${LP} :is(.yr-body,.yr-dbody)::-webkit-scrollbar-thumb{background:rgba(34,28,66,
 	const PREVIEWS = new Map();
 
 	function previewFor(track) {
-		const key = track.uri || norm(track.artist) + "|" + norm(track.name);
+		const key = norm(track.artist) + "|" + norm(track.name);
 		if (PREVIEWS.has(key)) return PREVIEWS.get(key);
 		const found = (async () => {
 			const get = async (url) => {
@@ -2747,6 +2771,7 @@ ${LP} :is(.yr-body,.yr-dbody)::-webkit-scrollbar-thumb{background:rgba(34,28,66,
 		star: '<path fill="currentColor" d="M12 1.5l3 6.9 7.5.7-5.7 5 1.7 7.4L12 17.5 5.5 21.5l1.7-7.4-5.7-5 7.5-.7z"/>',
 		ring: '<circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="3.4"/>',
 		plus: '<path fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" d="M12 3v18M3 12h18"/>',
+		palette: '<g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18c1.100 0 1.700-.8 1.700-1.600 0-.5-.2-.9-.5-1.300-.3-.4-.4-.8-.4-1.200 0-1 .8-1.900 1.900-1.900H17a4 4 0 0 0 4-4c0-4.400-4-8-9-8Z"/><circle cx="7.500" cy="11" r="1" fill="currentColor"/><circle cx="10.500" cy="7" r="1" fill="currentColor"/><circle cx="15" cy="7.500" r="1" fill="currentColor"/></g>',
 		idea: '<g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21.500h4"/><path d="M12 2.500a6.500 6.500 0 0 0-3.800 11.800c.7.5 1.100 1.200 1.100 2.100v.1h5.400v-.1c0-.9.400-1.600 1.100-2.100A6.500 6.500 0 0 0 12 2.500Z"/></g>',
 		bug: '<g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 2 1.9 1.9M14.1 3.9 16 2"/><path d="M9 7.1v-1a3 3 0 1 1 6 0v1"/><path d="M12 20c-3.300 0-6-2.700-6-6v-3a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v3c0 3.300-2.700 6-6 6Z"/><path d="M12 20v-9M6.500 9C4.600 8.800 3 7.100 3 5M6 13H2M3 21c0-2.100 1.700-3.900 3.800-4M21 5c0 2.100-1.600 3.800-3.500 4M22 13h-4M17.200 17c2.100.1 3.800 1.900 3.800 4"/></g>',
 		squiggle: '<path fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" d="M2 14c3-8 5-8 8 0s5 8 8 0 3-5 4-5"/>',
@@ -4698,29 +4723,39 @@ ${LP} :is(.yr-body,.yr-dbody)::-webkit-scrollbar-thumb{background:rgba(34,28,66,
 			return layer;
 		}
 
+		function themeDialog() {
+			const host = uiFind(".yr-overlay");
+			if (!host) return;
+			uiFindAll(".yr-themedlg").forEach((x) => x.remove());
+			const layer = div("yr-confirm yr-themedlg");
+			const styles = [["auto", t("Automatique", "Automatic")], ["default", t("Par défaut", "Default")], ["mcloud", "mcloud"], ["modern", t("Moderne", "Modern")]];
+			const modes = [["auto", t("Auto", "Auto")], ["dark", t("Sombre", "Dark")], ["light", t("Clair", "Light")]];
+			const seg = (list, value, pick, off) => div("yr-seg" + (off ? " off" : ""), ...list.map(([v, label]) => el("button", { type: "button", class: "yr-btn" + (v === value ? " yr-selected" : ""), "aria-pressed": String(v === value), ...(off ? { disabled: "" } : {}), onclick: () => { if (v !== value) pick(v); } }, label)));
+			const render = (instant) => {
+				const follows = mcloudActive() && ["auto", "mcloud"].includes(menuStyle());
+				const box = div("yr-dialog yr-themebox", dialogX(layer), el("h2", {}, t("Apparence", "Appearance")),
+					div("yr-box yr-tcol", el("h3", {}, t("Style du menu", "Menu style")),
+						div("yr-muted", t("Automatique : le style mcloud s'applique seulement avec le thème mcloud installé.", "Automatic: the mcloud style applies only when the mcloud theme is installed.")),
+						seg(styles, menuStyle(), (v) => { store.set("menustyle", v); syncTheme(); render(true); })),
+					div("yr-box yr-tcol", el("h3", {}, t("Mode clair ou sombre", "Light or dark mode")),
+						div("yr-muted", follows ? t("Le menu suit le thème mcloud installé, ce réglage est désactivé.", "The menu follows the installed mcloud theme, so this setting is off.") : t("Automatique : suit le thème clair ou sombre de Spotify.", "Automatic: follows the light or dark look of Spotify.")),
+						seg(modes, appearance(), (v) => { store.set("appearance", v); syncTheme(); render(true); }, follows)));
+				if (instant) layer.classList.add("yr-instant");
+				layer.replaceChildren(box);
+			};
+			render(false);
+			host.append(layer);
+		}
+
 		function about() {
 			const language = dropdown(t("Langue", "Language"), LANGS, lang, (code) => {
 				lang = code;
 				store.set("lang", code);
-				openDashboard(year, "about");
-			});
-			const styleChoice = dropdown(t("Style du menu", "Menu style"), [["auto", t("Automatique", "Automatic")], ["default", t("Par défaut", "Default")], ["mcloud", t("Style mcloud", "mcloud style")], ["modern", t("Moderne (rapide)", "Modern (fast)")]], menuStyle(), (value) => {
-				store.set("menustyle", value);
-				syncTheme();
-				openDashboard(year, "about");
-			});
-			const appearanceChoice = dropdown(t("Apparence", "Appearance"), [["auto", t("Automatique", "Automatic")], ["dark", t("Sombre", "Dark")], ["light", t("Clair", "Light")]], appearance(), (value) => {
-				store.set("appearance", value);
-				syncTheme();
-				openDashboard(year, "about");
+				openDashboard(year, "about", { instant: true, scroll: body.scrollTop });
 			});
 			const languageBox = div("yr-box yr-entry yr-over", div("", el("h3", {}, t("Langue", "Language"))), language);
 			languageBox.style.zIndex = "14";
-			const styleBox = div("yr-box yr-entry yr-over", div("", el("h3", {}, t("Style du menu", "Menu style")), div("yr-muted", t("Automatique : le style mcloud s'applique seulement avec le thème mcloud.", "Automatic: the mcloud style applies only with the mcloud theme."))), styleChoice);
-			styleBox.style.zIndex = "13";
 			return [languageBox,
-				styleBox,
-				div("yr-box yr-entry yr-over", div("", el("h3", {}, t("Apparence", "Appearance")), div("yr-muted", t("Automatique : suit le thème clair ou sombre de Spotify. Sans effet avec le style mcloud, qui suit son thème.", "Automatic: follows the light or dark theme of Spotify. No effect with the mcloud style, which follows its own theme."))), appearanceChoice),
 				updateRow(),
 				div("yr-box yr-entry", div("", el("h3", {}, t("Soutenir le projet", "Support the project")), div("yr-muted", t("Gratuit et sans pub. Si l'extension te plaît, un petit café fait plaisir.", "Free and ad-free. If you enjoy it, a small coffee is appreciated."))),
 					link(t("Offrir un café", "Buy me a coffee"), SUPPORT_URL)),
@@ -4748,7 +4783,7 @@ ${LP} :is(.yr-body,.yr-dbody)::-webkit-scrollbar-thumb{background:rgba(34,28,66,
 		paintStatus();
 		document.addEventListener("yearly-rewind:status", paintStatus);
 		const panel = div("yr-panel",
-			div("yr-head", div("yr-titlebox", el("h1", {}, "Yearly Rewind"), liveBadge()), div("yr-headbtns", el("button", { type: "button", class: "yr-btn yr-bugbtn", title: t("Proposer une idée", "Suggest an idea"), "aria-label": t("Proposer une idée", "Suggest an idea"), onclick: () => reportDialog("idea") }, icon("idea", "currentColor")), el("button", { type: "button", class: "yr-btn yr-bugbtn", title: t("Signaler un bug", "Report a bug"), "aria-label": t("Signaler un bug", "Report a bug"), onclick: () => reportDialog("bug") }, icon("bug", "currentColor")), button(t("Fermer", "Close"), () => closeCurrent?.()))),
+			div("yr-head", div("yr-titlebox", el("h1", {}, "Yearly Rewind"), liveBadge()), div("yr-headbtns", el("button", { type: "button", class: "yr-btn yr-bugbtn", title: t("Apparence", "Appearance"), "aria-label": t("Apparence", "Appearance"), onclick: () => themeDialog() }, icon("palette", "currentColor")), el("button", { type: "button", class: "yr-btn yr-bugbtn", title: t("Proposer une idée", "Suggest an idea"), "aria-label": t("Proposer une idée", "Suggest an idea"), onclick: () => reportDialog("idea") }, icon("idea", "currentColor")), el("button", { type: "button", class: "yr-btn yr-bugbtn", title: t("Signaler un bug", "Report a bug"), "aria-label": t("Signaler un bug", "Report a bug"), onclick: () => reportDialog("bug") }, icon("bug", "currentColor")), button(t("Fermer", "Close"), () => closeCurrent?.()))),
 			div("yr-tabs", tabs), statusBox, body, footer());
 		show(tab);
 		openOverlay(panel, null, () => {
@@ -4756,7 +4791,8 @@ ${LP} :is(.yr-body,.yr-dbody)::-webkit-scrollbar-thumb{background:rgba(34,28,66,
 			listeners.forEach((l) => document.removeEventListener("yearly-rewind:update", l));
 			document.removeEventListener("yearly-rewind:status", paintStatus);
 			if (!trackingOn()) closeDb();
-		});
+		}, { instant: !!opts.instant });
+		if (opts.scroll) body.scrollTop = opts.scroll;
 		if (active) lookForUpdate();
 		if (opts.report) reportDialog(opts.report);
 	}

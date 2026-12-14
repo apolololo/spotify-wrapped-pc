@@ -62,7 +62,7 @@ macOS and Linux (needs `python3`):
 ```bash
 curl -fsSL https://raw.githubusercontent.com/apolololo/spotify-wrapped-pc/main/tools/reset-folder-access.sh | bash
 ```
-It only resets the stored file permissions. Your history and backup files are not touched. The same command is in **My data → Repair**.
+It only resets the stored folder permission and asks no question: Spotify closes and reopens by itself. Your history and backup files are not touched. Spotify keeps this permission for its whole interface, so it cannot be reset for Yearly Rewind alone. The same command is in **My data → Repair**.
 
 Other options in **My data**: change the folder, merge another folder, and import your Spotify history (request it from [your Spotify privacy page](https://www.spotify.com/account/privacy/), then import the `.json` files). After reinstalling, turn on the backup and pick the same folder to get your history back.
 
@@ -85,6 +85,9 @@ Other options in **My data**: change the folder, merge another folder, and impor
 ## Bugs and ideas
 Click the bug button at the top right of the menu. The form fills in your versions and system, then opens a ready GitHub issue or copies the message. The form also adds the last extension errors (nothing is recorded continuously) and has a field to paste Spotify's console. A free GitHub account is needed. No account? Message [@justttapo](https://x.com/justttapo) on X.
 
+## The button is missing from the top bar?
+Open your profile menu (your avatar) and click **Yearly Rewind**. It opens the same menu. Some themes can hide top bar buttons, the extension puts its button back by itself within a few seconds.
+
 ## Installed twice?
 Nothing to do. If both the Marketplace and manual copies are found, the newest one runs by itself (the Marketplace one when versions are equal) and the other stays asleep.
 
@@ -101,7 +104,7 @@ The full commands (turn back on, delete the file) are on the [website](https://a
 
 ## Privacy
 - Your history stays on your computer, in Spotify and in your backup folder.
-- An optional anonymous counter sends a short signal every minute while Spotify is open: a random code made at each launch, a random install code, the extension version, your system (Windows, macOS or Linux), the install type and the language. It never contains your name, your listening or your IP address. The menu shows a discreet count of people online. Turn it off in My data, Anonymous statistics (this also deletes the install code).
+- An anonymous counter, always on, sends a short signal every few minutes while Spotify is open: a random code made at each launch, a random install code, the extension version, your system (Windows, macOS or Linux), the install type and the language. It never contains your name, your listening or your IP address. The menu shows a discreet count of people online. It has no switch in the app. If the counter server is unreachable, nothing is shown and nothing breaks.
 - Genres come from [MusicBrainz](https://musicbrainz.org) (your top artist names are sent to it). Updates are downloaded from this repository.
 
 ## License

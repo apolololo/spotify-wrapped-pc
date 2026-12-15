@@ -1,6 +1,6 @@
 // NAME: Yearly Rewind - Wrapped for PC
 // DESCRIPTION: Listening stats and an animated year-in-review for Spotify. Not affiliated with Spotify.
-// VERSION: 1.3.10
+// VERSION: 1.3.11
 // AUTHOR: justttapo (https://x.com/justttapo)
 // SOURCE: https://github.com/apolololo/spotify-wrapped-pc
 // Copyright (c) 2026 justttapo (apolololo). All rights reserved. See LICENSE.
@@ -12,7 +12,7 @@
 		setTimeout(yearlyRewind, 300);
 		return;
 	}
-	const VERSION = "1.3.10";
+	const VERSION = "1.3.11";
 	const isNewerVersion = (a, b) => {
 		const x = String(a).split(".").map(Number), y = String(b).split(".").map(Number);
 		for (let k = 0; k < 3; k++) { if ((x[k] || 0) !== (y[k] || 0)) return (x[k] || 0) > (y[k] || 0); }
@@ -81,8 +81,8 @@
 	const RELEASE = {
 		version: VERSION,
 		changelog: {
-			en: ["Interface fixes, a rescue entry in the profile menu and a lighter anonymous counter"],
-			fr: ["Corrections de l'interface, accès de secours dans le menu du profil et compteur anonyme allégé"],
+			en: ["Transparent menu background and window dragging fix"],
+			fr: ["Fond de menu transparent et correction du déplacement de la fenêtre"],
 		},
 	};
 
@@ -1182,7 +1182,6 @@ a.yr-primary,a.yr-primary:hover{color:#04210f}
 .yr-entry>div:first-child{flex:1 1 260px;min-width:0}
 .yr-entry .yr-actions{flex:none}
 .yr-btn.yr-off{opacity:.4;cursor:not-allowed}
-.yr-statsnote{padding:0 4px;font-size:12px}
 .yr-statsline{display:flex;align-items:center;gap:7px;margin-top:6px;font-size:12.5px;color:rgba(255,255,255,.62)}
 .yr-statsline i{width:8px;height:8px;border-radius:50%;background:#7a7a86;flex:none}
 .yr-statsline.ok i{background:#4cf08a}
@@ -1824,8 +1823,9 @@ a.yr-primary,a.yr-primary:hover{color:#04210f}
 .yr-dbar .yr-dx{position:static;margin-left:auto;flex:none}
 .yr-dbody{flex:1 1 auto;min-height:0;align-self:stretch;overflow:auto;display:flex;flex-direction:column;overscroll-behavior:contain}
 
+.yr-overlay:not(.yr-ambient):not(.yr-ambient):not(.yr-ambient):not(.yr-ambient):not(.yr-ambient):not(.yr-ambient),.yr-overlay:not(.yr-ambient):not(.yr-ambient):not(.yr-ambient):not(.yr-ambient):not(.yr-ambient):not(.yr-ambient)>.yr-confirm{background:transparent!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
 .yr-hit{position:fixed;inset:0;z-index:99998;background:transparent;-webkit-app-region:drag;clip-path:polygon(84px 0,calc(100% - 160px) 0,calc(100% - 160px) 44px,100% 44px,100% 100%,0 100%,0 44px,84px 44px)}
-.yr-overlay{pointer-events:none;-webkit-app-region:no-drag}
+.yr-overlay{pointer-events:none}
 .yr-overlay>*{pointer-events:auto}
 .yr-overlay>.yr-confirm{clip-path:polygon(84px 0,calc(100% - 160px) 0,calc(100% - 160px) 44px,100% 44px,100% 100%,0 100%,0 44px,84px 44px)}
 .yr-overlay *{-webkit-app-region:no-drag}
@@ -2112,7 +2112,7 @@ ${LP} :is(.yr-body,.yr-dbody)::-webkit-scrollbar-thumb{background:rgba(60,30,130
 		document.querySelectorAll(".yr-topbar").forEach((x) => { x.classList.toggle("yr-env-mc", mc); x.classList.toggle("yr-env-light", light); });
 	}
 	function syncTheme() {
-		try { paintEnv(); applyTheme(); if (uiFind(".yr-overlay")) paintChrome(true); } catch (e) { log.warn("theme", e); }
+		try { paintEnv(); applyTheme(); } catch (e) { log.warn("theme", e); }
 	}
 	const envKey = () => [mcloudActive(), envLight(), document.documentElement.className.includes("am-solid") || document.body?.className.includes("am-solid"), Spicetify?.Config?.current_theme, Spicetify?.Config?.color_scheme].join("|");
 	function themePill(loading) {
@@ -2281,34 +2281,6 @@ ${LP} :is(.yr-body,.yr-dbody)::-webkit-scrollbar-thumb{background:rgba(60,30,130
 		return bar;
 	}
 
-	let chromeSaved = [];
-	function paintChrome(on) {
-		chromeSaved.forEach(([node, style]) => { if (style == null) node.removeAttribute("style"); else node.setAttribute("style", style); });
-		chromeSaved = [];
-		if (!on) return;
-		const host = uiNodes?.host;
-		const light = (host?.classList.contains("yr-light") || host?.classList.contains("yr-mc-light")) && !uiFind(".yr-ambient");
-		const ink = light ? "#1d1830" : "#ffffff";
-		const keep = (node) => { if (!chromeSaved.some(([n]) => n === node)) chromeSaved.push([node, node.getAttribute("style")]); };
-		let count = 0;
-		document.querySelectorAll("button,[role=button],a[href]").forEach((b) => {
-			if (count >= 14 || b.classList.contains("yr-topbar")) return;
-			const r = b.getBoundingClientRect();
-			if (r.width < 8 || r.height < 8 || r.bottom > 56 || !(r.right <= 90 || r.left >= innerWidth - 170)) return;
-			count++;
-			keep(b);
-			b.style.setProperty("color", ink, "important");
-			[...b.querySelectorAll("svg, svg *")].slice(0, 40).forEach((node) => {
-				const cs = getComputedStyle(node);
-				const fill = cs.fill && cs.fill !== "none", stroke = cs.stroke && cs.stroke !== "none";
-				if (!fill && !stroke) return;
-				keep(node);
-				if (fill) node.style.setProperty("fill", ink, "important");
-				if (stroke) node.style.setProperty("stroke", ink, "important");
-			});
-		});
-	}
-
 	function openOverlay(content, onKey, onClose, { locked = false, instant = false } = {}) {
 		closeCurrent?.();
 		uiFindAll(".yr-overlay, .yr-hit").forEach((o) => o.remove());
@@ -2336,13 +2308,11 @@ ${LP} :is(.yr-body,.yr-dbody)::-webkit-scrollbar-thumb{background:rgba(60,30,130
 			window.removeEventListener("keyup", keyUp, true);
 			overlay.remove();
 			hit.remove();
-			paintChrome(false);
 			closeCurrent = null;
 			onClose?.();
 		}
 		window.addEventListener("keydown", key, true);
 		uiBox().append(hit, overlay);
-		paintChrome(true);
 		closeCurrent = close;
 		return close;
 	}
@@ -4631,7 +4601,6 @@ ${LP} :is(.yr-body,.yr-dbody)::-webkit-scrollbar-thumb{background:rgba(60,30,130
 			const entry = (title, hint, ...actions) => div("yr-box yr-entry", div("", el("h3", {}, title), div("yr-muted", hint)), div("yr-actions", actions));
 			return [file,
 				trackingEntry(entry),
-				div("yr-muted yr-statsnote", t("Un code aléatoire compte les utilisateurs (version, système, langue). Jamais de nom ni d'écoute.", "A random code counts the users (version, system, language). Never a name or any listening.")),
 				...[folderEntry(entry)].flat().filter(Boolean).map(greyed),
 				greyed(entry(t("Importer mon historique", "Import my history"), t("Fichiers JSON envoyés par Spotify", "JSON files sent by Spotify"),
 					link(t("Demander mes données", "Request my data"), "https://www.spotify.com/account/privacy/"),

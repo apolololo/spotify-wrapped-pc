@@ -88,6 +88,9 @@ Click the bug button at the top right of the menu. The form fills in your versio
 ## The button is missing from the top bar?
 Open your profile menu (your avatar) and click **Yearly Rewind**. It opens the same menu. Some themes can hide top bar buttons, the extension puts its button back by itself within a few seconds.
 
+## What about my phone?
+Yearly Rewind only counts what plays in Spotify on the computer where it is installed. To add your phone listening, request your history on your [Spotify privacy page](https://www.spotify.com/account/privacy/) and import the files in **My data, Import**.
+
 ## Installed twice?
 Nothing to do. If both the Marketplace and manual copies are found, the newest one runs by itself (the Marketplace one when versions are equal) and the other stays asleep.
 

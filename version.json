@@ -1,11 +1,11 @@
 {
-	"version": "1.3.10",
+	"version": "1.3.11",
 	"changelog": {
 		"en": [
-			"Interface fixes, a rescue entry in the profile menu and a lighter anonymous counter"
+			"Transparent menu background and window dragging fix"
 		],
 		"fr": [
-			"Corrections de l'interface, accès de secours dans le menu du profil et compteur anonyme allégé"
+			"Fond de menu transparent et correction du déplacement de la fenêtre"
 		]
 	},
 	"pending": {

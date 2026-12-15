@@ -216,11 +216,15 @@ h1{line-height:1.14}
 .vbtn.paused .ip{display:none}
 .vbtn.paused .ia{display:block}
 .subh{font-size:20px;margin:30px 0 16px}
-.screens{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:26px;align-items:start}
+.screens{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:22px;align-items:start}
+.screens.others{display:flex;flex-wrap:wrap;gap:30px;margin-top:38px}
+.screens.others figure{min-width:190px}
+.screens.others figcaption{width:0;min-width:100%}
 .screens figure{margin:0}
 .screens figcaption{margin-top:10px;font-size:14px;line-height:1.5;color:var(--mute)}
 .screens figcaption b{color:#fff}
-.screens img.shot{display:block;height:320px;width:100%;object-fit:contain;object-position:left top;border:0;box-shadow:none}
+.screens img.shot{display:block;width:100%;height:auto;border:0;box-shadow:none}
+.screens.others img.shot{width:auto;height:300px;max-width:100%}
 .toc{background:transparent;backdrop-filter:none;border-bottom:1px solid transparent;transition:background .2s,border-color .2s,box-shadow .2s,padding .2s}
 .toc.stuck{background:rgba(14,11,24,.96);border-bottom-color:rgba(255,255,255,.18);box-shadow:0 14px 28px rgba(0,0,0,.45);padding:12px 18px 10px;margin-left:-18px;margin-right:-18px;border-radius:0 0 16px 16px}
 #features{overflow-x:clip}
@@ -305,9 +309,11 @@ body.lbopen{overflow:hidden}
 <figure><img class="shot" src="site/menu-mcloud.webp" alt="Yearly Rewind menu with the mcloud theme" width="808" height="688" loading="lazy"><figcaption><b>With the mcloud theme.</b> The menu takes the theme's look by itself. Other themes keep the default design.</figcaption></figure>
 <figure><img class="shot" src="site/menu-modern.webp" alt="Yearly Rewind menu in the Modern style" width="808" height="688" loading="lazy"><figcaption><b>Modern style.</b> Flat surfaces and almost no animation. Pick it with the palette button.</figcaption></figure>
 <figure><img class="shot" src="site/menu-light.webp" alt="Yearly Rewind menu in light mode" width="808" height="688" loading="lazy"><figcaption><b>Light mode.</b> Follows your Spotify theme, or pick it with the palette button.</figcaption></figure>
+</div>
+<div class="screens others">
 <figure><img class="shot" src="site/share-card.webp" alt="Shareable image of your year" width="540" height="960" loading="lazy"><figcaption><b>Shareable image.</b> Download your year, or any single story, with no buttons on it.</figcaption></figure>
 <figure><img class="shot" src="site/report-bug.webp" alt="Bug report form" width="588" height="909" loading="lazy"><figcaption><b>Built-in report.</b> One click fills in your versions and system, then prepares a tidy GitHub message.</figcaption></figure>
-<figure><img class="shot" src="site/update-popup.webp" alt="Update popup with the new features" width="540" height="330" loading="lazy"><figcaption><b>Updates you control.</b> A popup shows what is new. Nothing is installed until you click Update.</figcaption></figure>
+<figure><img class="shot" src="site/update-popup.webp" alt="Update popup with the new features" width="540" height="411" loading="lazy"><figcaption><b>Updates you control.</b> A popup shows what is new. Nothing is installed until you click Update.</figcaption></figure>
 </div>
 </div></section>
 
@@ -434,6 +440,7 @@ spicetify apply</code><button type="button">Copy</button></div></div>
 <div class="label">Windows</div><div class="cmd"><code>irm https://raw.githubusercontent.com/apolololo/spotify-wrapped-pc/main/tools/reset-folder-access.ps1 | iex</code><button type="button">Copy</button></div>
 <div class="label">macOS and Linux</div><div class="cmd"><code>curl -fsSL https://raw.githubusercontent.com/apolololo/spotify-wrapped-pc/main/tools/reset-folder-access.sh | bash</code><button type="button">Copy</button></div></details>
 <details><summary>Is it safe? What does it send?</summary><ul><li>Your listening history stays on your computer, in the folder you choose.</li><li>It only contacts GitHub, to check for updates, and public music catalogs for short song previews.</li><li>It only writes inside the single folder you allow.</li><li>The code is a single readable file in the repository.</li></ul></details>
+<details><summary>Does it count what I listen to on my phone?</summary><p>No. Yearly Rewind only sees what plays in Spotify on the computer where it is installed. To add your phone listening, request your extended streaming history on your <a href="https://www.spotify.com/account/privacy/" target="_blank" rel="noopener">Spotify privacy page</a> and import the files in <b>My data, Import</b>.</p></details>
 <details><summary>Is it the real Spotify Wrapped?</summary><p>No. Yearly Rewind builds its own statistics from what you play while it is installed. It is an independent project, not affiliated with or endorsed by Spotify.</p></details>
 <details><summary>Is there a mobile version?</summary><p>No. Spicetify only exists for Spotify on Windows, macOS and Linux computers, so Yearly Rewind has no phone version. The site itself works on your phone.</p></details>
 <details><summary>I found a bug or I have an idea</summary><p>Click the bug button at the top right of the extension menu, or use Report a bug or Suggest an idea in Settings. The form detects your Spotify, Spicetify and system versions, lets you correct them in drop-down menus, and builds a tidy message you can open on GitHub or copy. A free GitHub account is needed to post. You can also open an issue on <a href="https://github.com/apolololo/spotify-wrapped-pc/issues" rel="noopener">GitHub</a> directly, or message <a href="https://x.com/justttapo" rel="noopener">@justttapo</a> on X.</p></details>

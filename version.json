@@ -1,11 +1,11 @@
 {
-	"version": "1.3.12",
+	"version": "1.3.13",
 	"changelog": {
 		"en": [
-			"Round top bar button fix"
+			"Story improvements and small fixes"
 		],
 		"fr": [
-			"Correction du bouton rond de la barre du haut"
+			"Améliorations des stories et petites corrections"
 		]
 	},
 	"pending": {

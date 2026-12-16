@@ -88,6 +88,8 @@ Click the bug button at the top right of the menu. The form fills in your versio
 ## The button is missing from the top bar?
 Open your profile menu (your avatar) and click **Yearly Rewind**. It opens the same menu. Some themes can hide top bar buttons, the extension puts its button back by itself within a few seconds.
 
+Window buttons (minimize, close) or the top left menu gone after removing the mcloud theme? Yearly Rewind brings them back the next time Spotify starts.
+
 ## What about my phone?
 Yearly Rewind only counts what plays in Spotify on the computer where it is installed. To add your phone listening, request your history on your [Spotify privacy page](https://www.spotify.com/account/privacy/) and import the files in **My data, Import**.
 

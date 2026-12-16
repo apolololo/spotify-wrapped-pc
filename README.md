@@ -76,6 +76,7 @@ Other options in **My data**: change the folder, merge another folder, and impor
 - Animated stories: top artists, songs, albums, genres, calendar, habits and a summary, plus a shareable image.
 - Each year runs from January 1 to December 31. You can watch the current year any time, and the final Rewind is announced on January 1.
 - Your numbers stay blurred in the menu until you click and confirm.
+- A "Show my stats" button keeps every number visible if you prefer, and remembers your choice.
 - Updates: a popup at each launch shows what is new, nothing installs until you click Update.
 - Matches the [mcloud](https://github.com/mcloudHQ/mcloud) Spicetify theme automatically (its glass look, accent colour, light or dark). With any other theme, the default design is used. Change it with the palette button: Automatic, Default, mcloud or Modern (a flatter, faster look with almost no animation). Light or dark follows your Spotify theme by default. Change both with the palette button at the top of the menu. The top bar button adapts to the theme too.
 - Six languages: French, English, Spanish, Portuguese (Brazil), German and Hindi. Pick yours in Settings.

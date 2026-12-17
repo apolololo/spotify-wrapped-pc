@@ -11,7 +11,7 @@
 
 ## What it does
 - Top artists, songs, albums and genres, total minutes, first song of the year, best streak, listening habits.
-- Animated stories, a shareable image, a listening-age and music-personality summary.
+- Animated stories, a shareable image, a listening-age and music-status summary (13 profiles).
 - Music, podcasts and audiobooks are counted separately.
 - Each year runs from January 1 to December 31; you can watch the current year at any time.
 - Six languages: French, English, Spanish, Portuguese (Brazil), German, Hindi.

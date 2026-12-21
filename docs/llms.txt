@@ -19,7 +19,8 @@
 - Private by design: data stays in a folder you choose, no tracking of what you listen to. An anonymous activity counter, always on (random codes, version, system, language; no listening data). Genres use MusicBrainz.
 
 ## Links
-- Website and full install guide: https://apolololo.github.io/spotify-wrapped-pc/
+- Website: https://apolololo.github.io/spotify-wrapped-pc/
+- Documentation (install, commands, fixes): https://apolololo.github.io/spotify-wrapped-pc/docs.html
 - Source and issues: https://github.com/apolololo/spotify-wrapped-pc
 - Author: https://x.com/justttapo
 

@@ -1,126 +1,82 @@
 <p align="center"><img src="https://raw.githubusercontent.com/apolololo/spotify-wrapped-pc/main/logo/logo.png" width="120" alt="Yearly Rewind logo"></p>
 
-# Yearly Rewind: Wrapped for Spotify on PC
+<h1 align="center">Yearly Rewind</h1>
 
-## What is this
-Yearly Rewind is a [Spicetify](https://spicetify.app) extension that tracks your music, podcasts and audiobooks and turns it into **listening stats** and an animated **Wrapped-style year in review**, any time of the year: minutes listened, top artists, top songs, top albums, genres and a shareable card.
+<p align="center">Your own Spotify Wrapped on PC, any day of the year.<br>A free <a href="https://spicetify.app">Spicetify</a> extension for Windows, macOS and Linux.</p>
 
-Website: [apolololo.github.io/spotify-wrapped-pc](https://apolololo.github.io/spotify-wrapped-pc/)
+<p align="center">
+<a href="https://github.com/apolololo/spotify-wrapped-pc/stargazers"><img src="https://img.shields.io/github/stars/apolololo/spotify-wrapped-pc?style=flat&logo=github&logoColor=white&label=stars&color=b6ff3b&labelColor=24202e" alt="GitHub stars"></a>
+<img src="https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-2ee6ff?style=flat&labelColor=24202e" alt="Platforms">
+<img src="https://img.shields.io/badge/Spicetify-extension-7c3aed?style=flat&labelColor=24202e" alt="Spicetify extension">
+<a href="LICENSE"><img src="https://img.shields.io/badge/license-all%20rights%20reserved-9a96aa?style=flat&labelColor=24202e" alt="License"></a>
+</p>
 
-Made by [@justttapo](https://x.com/justttapo) · Not affiliated with, or endorsed by, Spotify. "Spotify Wrapped" is a Spotify trademark.
+<p align="center"><a href="https://apolololo.github.io/spotify-wrapped-pc/">Website</a> · <a href="https://apolololo.github.io/spotify-wrapped-pc/docs.html">Documentation</a> · <a href="https://apolololo.github.io/spotify-wrapped-pc/docs.html#install">Install guide</a> · <a href="https://github.com/apolololo/spotify-wrapped-pc/issues">Issues</a></p>
 
 ![Yearly Rewind stories (fictional data)](https://raw.githubusercontent.com/apolololo/spotify-wrapped-pc/main/docs/stories.png)
 
+## What is this
+Yearly Rewind counts what you listen to in Spotify (music, podcasts and audiobooks) and turns it into stats and an animated Wrapped-style year in review. Open it whenever you like, not only in December.
+
+- Stories with top artists, songs, albums and genres, listening time, listening age and quizzes
+- A card to share, of your whole year or of a single story
+- Private: your data stays on your computer, in a folder you choose
+- Six languages, light and dark, and a menu that matches the [mcloud](https://github.com/mcloudHQ/mcloud) theme
+
+Made by [@justttapo](https://x.com/justttapo). Not affiliated with, or endorsed by, Spotify. "Spotify Wrapped" is a Spotify trademark.
+
 ## Install
-Open a terminal for the commands below: on Windows press the Windows key, type `PowerShell`, press Enter. On macOS press Cmd+Space, type `Terminal`. On Linux press Ctrl+Alt+T.
+You need the desktop Spotify from [spotify.com](https://www.spotify.com/download/) (not the Microsoft Store or Snap version) and [Spicetify](https://spicetify.app). There is no mobile version: Spicetify only runs on computers.
 
-**1. Spicetify.** Check if you have it with `spicetify -v`. If it prints a version, go to step 2. Otherwise install it (official commands), then close and reopen the terminal. When it asks about the Marketplace, type `Y` and press Enter.
+1. **Spicetify.** Run `spicetify -v` in a terminal. If it prints a version, skip this step. Otherwise install it, and answer `Y` when it asks about the Marketplace.
 
-Windows:
-```powershell
-iwr -useb https://raw.githubusercontent.com/spicetify/cli/main/install.ps1 | iex
-```
-macOS and Linux:
-```bash
-curl -fsSL https://raw.githubusercontent.com/spicetify/cli/main/install.sh | sh
-```
-Spotify must be the desktop app from [spotify.com](https://www.spotify.com/download/) (Windows: [direct installer](https://download.scdn.co/SpotifySetup.exe), not the Microsoft Store version; Linux: not the Snap version).
+   Windows (PowerShell):
+   ```powershell
+   iwr -useb https://raw.githubusercontent.com/spicetify/cli/main/install.ps1 | iex
+   ```
+   macOS and Linux:
+   ```bash
+   curl -fsSL https://raw.githubusercontent.com/spicetify/cli/main/install.sh | sh
+   ```
 
-**2. Yearly Rewind.** Pick one:
-- **Marketplace (easiest):** in Spotify, open the Marketplace (shopping bag icon), then Extensions, search `Yearly Rewind` and click Install.
-- **One command:**
+2. **Yearly Rewind.** In Spotify, open the Marketplace (shopping bag icon), then Extensions, search `Yearly Rewind` and click Install. Or use one command:
 
-Windows:
-```powershell
-irm https://raw.githubusercontent.com/apolololo/spotify-wrapped-pc/main/tools/install.ps1 | iex
-```
-macOS and Linux:
-```bash
-curl -fsSL https://raw.githubusercontent.com/apolololo/spotify-wrapped-pc/main/tools/install.sh | bash
-```
+   Windows (PowerShell):
+   ```powershell
+   irm https://raw.githubusercontent.com/apolololo/spotify-wrapped-pc/main/tools/install.ps1 | iex
+   ```
+   macOS and Linux:
+   ```bash
+   curl -fsSL https://raw.githubusercontent.com/apolololo/spotify-wrapped-pc/main/tools/install.sh | bash
+   ```
 
-**3. First launch.** A round Yearly Rewind button appears in Spotify's top bar. Click it, choose your language and a backup folder. Counting starts right away.
-
-<img src="https://raw.githubusercontent.com/apolololo/spotify-wrapped-pc/main/docs/setup-language.png" alt="Choose your language" width="360"> <img src="https://raw.githubusercontent.com/apolololo/spotify-wrapped-pc/main/docs/setup-backup.png" alt="Choose the backup folder" width="360">
-
-Already installed, or something is missing? The [website](https://apolololo.github.io/spotify-wrapped-pc/#install) has the checks for every case. After a Spotify update, run `spicetify backup apply` if the button disappears.
+3. **First launch.** A round button appears in Spotify's top bar. Click it, choose your language and a backup folder. Counting starts right away.
 
 ## Backup folder and permissions
-In **My data**, click **Turn on** and pick a folder (Documents is fine). The extension creates `YearlyRewind/data` inside it and updates it within seconds of each listen.
-Without a backup folder, your data stays only inside Spotify and can be lost if you reinstall or reset Spotify or Spicetify. A small hint on the backup button in the menu reminds you of this.
+In **My data**, click **Turn on** and pick a folder (Documents is fine). Without a backup folder your data stays only inside Spotify and can be lost if you reinstall or reset Spotify or Spicetify.
 
-Spotify then asks for permission. Click **Allow on every visit** (three choices) or **Allow** (two choices), and do not click elsewhere while the window is open. The first time, Spotify may only offer **Allow**. After each Spotify restart a window asks once more: click **Allow access**, then **Allow on every visit** so it stays.
+Spotify then asks for permission. Click **Allow on every visit** (three choices) or **Allow** (two choices), and do not click elsewhere while the window is open. The first time Spotify may only offer **Allow**, and after each restart it asks once more: choose **Allow on every visit** then.
 
 <img src="https://raw.githubusercontent.com/apolololo/spotify-wrapped-pc/main/docs/permission-visit.png" alt="Allow on every visit" width="360"> <img src="https://raw.githubusercontent.com/apolololo/spotify-wrapped-pc/main/docs/permission-allow.png" alt="Allow" width="360">
 
-**The Allow window does not show anymore?** Spotify blocks it after several refusals. Close Spotify, then run:
+**The window does not show anymore?** Spotify blocks it after several refusals. Close Spotify, then run the repair command from the [command cheat sheet](https://apolololo.github.io/spotify-wrapped-pc/docs.html#cmd-permission). It only resets the stored folder permission, your data is not touched.
 
-Windows:
-```powershell
-irm https://raw.githubusercontent.com/apolololo/spotify-wrapped-pc/main/tools/reset-folder-access.ps1 | iex
-```
-macOS and Linux (needs `python3`):
-```bash
-curl -fsSL https://raw.githubusercontent.com/apolololo/spotify-wrapped-pc/main/tools/reset-folder-access.sh | bash
-```
-It only resets the stored folder permission and asks no question: Spotify closes and reopens by itself. Your history and backup files are not touched. Spotify keeps this permission for its whole interface, so it cannot be reset for Yearly Rewind alone. The same command is in **My data → Repair**.
+## Help
+All the commands, with when to use each one, and the fixes for common problems are in the [documentation](https://apolololo.github.io/spotify-wrapped-pc/docs.html):
 
-Other options in **My data**: change the folder, merge another folder, and import your Spotify history (request it from [your Spotify privacy page](https://www.spotify.com/account/privacy/), then import the `.json` files). After reinstalling, turn on the backup and pick the same folder to get your history back.
-
-## How it works
-- While Spotify runs, the extension counts what you listen to and stores it on your computer. Nothing is calculated until you open your Rewind.
-- You open the Rewind from the round button in Spotify's top bar, any day of the year.
-- Your data is backed up to a folder you choose, so you can reinstall or move to another computer without losing it.
-
-## Features
-- Music, podcasts and audiobooks, counted separately (podcast and audiobook detection depends on what Spotify reports).
-- Animated stories: top artists, songs, albums, genres, calendar, habits and a summary, plus a shareable image.
-- Each year runs from January 1 to December 31. You can watch the current year any time, and the final Rewind is announced on January 1.
-- Your numbers stay blurred in the menu until you click them.
-- A "Show my stats" button keeps every number visible if you prefer, and remembers your choice.
-- Updates: a popup at each launch shows what is new, nothing installs until you click Update.
-- Matches the [mcloud](https://github.com/mcloudHQ/mcloud) Spicetify theme automatically (its glass look, accent colour, light or dark). With any other theme, the default design is used. Change it with the palette button: Automatic, Default, mcloud, Modern (a flatter, faster look with almost no animation) or Soft (rounded pill tabs and soft colours). Light or dark follows your Spotify theme by default. Change both with the palette button at the top of the menu. The top bar button adapts to the theme too.
-- Six languages: French, English, Spanish, Portuguese (Brazil), German and Hindi. Pick yours in Settings.
-
-<img src="https://raw.githubusercontent.com/apolololo/spotify-wrapped-pc/main/docs/menu.png" alt="Menu" width="360"> <img src="https://raw.githubusercontent.com/apolololo/spotify-wrapped-pc/main/docs/share-card.png" alt="Share card" width="240"> <img src="https://raw.githubusercontent.com/apolololo/spotify-wrapped-pc/main/docs/menu-mcloud.png" alt="Menu with the mcloud theme" width="360">
-
-## Bugs and ideas
-Click the bug button at the top right of the menu. The form fills in your versions and system, then opens a ready GitHub issue or copies the message. The form also adds the last extension errors (nothing is recorded continuously) and has a field to paste Spotify's console. A free GitHub account is needed. No account? Message [@justttapo](https://x.com/justttapo) on X.
-
-## The button is missing from the top bar?
-Open your profile menu (your avatar) and click **Yearly Rewind**. It opens the same menu. Some themes can hide top bar buttons, the extension puts its button back by itself within a few seconds.
-
-Window buttons (minimize, close) or the top left menu gone after removing the mcloud theme? Yearly Rewind brings them back the next time Spotify starts.
-
-## What about my phone?
-Yearly Rewind only counts what plays in Spotify on the computer where it is installed. To add your phone listening, request your history on your [Spotify privacy page](https://www.spotify.com/account/privacy/) and import the files in **My data, Import**.
-
-## Installed twice?
-Nothing to do. If both the Marketplace and manual copies are found, the newest one runs by itself (the Marketplace one when versions are equal) and the other stays asleep. If the extension ever vanishes with both installed, update to the latest version, or delete the manual file and restart Spotify.
-
-## A version has a problem?
-If a release is faulty, the app can go back to a stable version by itself, and a short notice appears in the menu. Your data is never touched.
-
-## Turn off or remove
-Marketplace install: use the Marketplace. Otherwise run (then Spotify restarts):
-```
-spicetify config extensions yearly-rewind.js-
-spicetify apply
-```
-The full commands (turn back on, delete the file) are on the [website](https://apolololo.github.io/spotify-wrapped-pc/#help). There is no mobile version: Spicetify only exists on Windows, macOS and Linux computers.
+- [Command cheat sheet](https://apolololo.github.io/spotify-wrapped-pc/docs.html#commands): turn off, turn on, remove, repair after a Spotify update
+- [Fixing problems](https://apolololo.github.io/spotify-wrapped-pc/docs.html#fix): missing button, permission window, double install
+- [Report a bug or idea](https://apolololo.github.io/spotify-wrapped-pc/docs.html#report): use the bug button at the top right of the menu, it fills in your versions and system
 
 ## Privacy
 - Your history stays on your computer, in Spotify and in your backup folder.
-- An anonymous counter, always on, sends a short signal every few minutes while Spotify is open: a random code made at each launch, a random install code, the extension version, your system (Windows, macOS or Linux), the install type and the language. It never contains your name, your listening or your IP address. The menu shows a discreet count of people online. It has no switch in the app. If the counter server is unreachable, nothing is shown and nothing breaks.
-- Genres come from [MusicBrainz](https://musicbrainz.org) (your top artist names are sent to it). Updates are downloaded from this repository.
-
-## License
-© 2026 justttapo (apolololo). All rights reserved. Free to use and to share the link; no modification, republishing or selling. See [LICENSE](LICENSE).
+- An anonymous counter, always on, sends a short signal every few minutes while Spotify is open: random codes, the extension version, your system, the install type and the language. Never your name, your listening or your files.
+- Genres come from [MusicBrainz](https://musicbrainz.org) (your top artist names are sent to it). Updates are downloaded from this repository, and only when you click Update.
 
 ## More from the same developer
-[Auto Repeat](https://github.com/apolololo/spotify-auto-repeat) is a Spicetify extension that keeps your repeat when you skip a song. It is also listed in the extension's Settings, under My other extensions.
+[Auto Repeat](https://github.com/apolololo/spotify-auto-repeat) keeps your repeat when you skip a song. Search `justttapo` in the Marketplace to see all my extensions.
 
-## Support
-Yearly Rewind is free. If you enjoy it, you can [buy me a coffee](https://buymeacoffee.com/justttapo).
+## Support and license
+Free to use. If you enjoy it, you can [buy me a coffee](https://buymeacoffee.com/justttapo), or star the repository.
 
-Third-party notices are in [THIRD_PARTY.md](THIRD_PARTY.md).
+© 2026 justttapo (apolololo). All rights reserved. Free to use and to share the link; no modification, republishing or selling. See [LICENSE](LICENSE) and [THIRD_PARTY.md](THIRD_PARTY.md).

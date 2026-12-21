@@ -2,5 +2,10 @@
 	"stable": "",
 	"blocked": [],
 	"stats": "https://yearly-rewind-stats.ssss-a75.workers.dev",
-	"notice": null
+	"notice": {
+		"id": 1,
+		"code": "update",
+		"version": "1.3.16",
+		"bad": ""
+	}
 }

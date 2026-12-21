@@ -47,8 +47,9 @@ Already installed, or something is missing? The [website](https://apolololo.gith
 
 ## Backup folder and permissions
 In **My data**, click **Turn on** and pick a folder (Documents is fine). The extension creates `YearlyRewind/data` inside it and updates it within seconds of each listen.
+Without a backup folder, your data stays only inside Spotify and can be lost if you reinstall or reset Spotify or Spicetify. A small hint on the backup button in the menu reminds you of this.
 
-Spotify then asks for permission. Click **Allow on every visit** (three choices) or **Allow** (two choices), and do not click elsewhere while the window is open.
+Spotify then asks for permission. Click **Allow on every visit** (three choices) or **Allow** (two choices), and do not click elsewhere while the window is open. The first time, Spotify may only offer **Allow**. After each Spotify restart a window asks once more: click **Allow access**, then **Allow on every visit** so it stays.
 
 <img src="https://raw.githubusercontent.com/apolololo/spotify-wrapped-pc/main/docs/permission-visit.png" alt="Allow on every visit" width="360"> <img src="https://raw.githubusercontent.com/apolololo/spotify-wrapped-pc/main/docs/permission-allow.png" alt="Allow" width="360">
 
@@ -78,7 +79,7 @@ Other options in **My data**: change the folder, merge another folder, and impor
 - Your numbers stay blurred in the menu until you click them.
 - A "Show my stats" button keeps every number visible if you prefer, and remembers your choice.
 - Updates: a popup at each launch shows what is new, nothing installs until you click Update.
-- Matches the [mcloud](https://github.com/mcloudHQ/mcloud) Spicetify theme automatically (its glass look, accent colour, light or dark). With any other theme, the default design is used. Change it with the palette button: Automatic, Default, mcloud or Modern (a flatter, faster look with almost no animation). Light or dark follows your Spotify theme by default. Change both with the palette button at the top of the menu. The top bar button adapts to the theme too.
+- Matches the [mcloud](https://github.com/mcloudHQ/mcloud) Spicetify theme automatically (its glass look, accent colour, light or dark). With any other theme, the default design is used. Change it with the palette button: Automatic, Default, mcloud, Modern (a flatter, faster look with almost no animation) or Soft (rounded pill tabs and soft colours). Light or dark follows your Spotify theme by default. Change both with the palette button at the top of the menu. The top bar button adapts to the theme too.
 - Six languages: French, English, Spanish, Portuguese (Brazil), German and Hindi. Pick yours in Settings.
 
 <img src="https://raw.githubusercontent.com/apolololo/spotify-wrapped-pc/main/docs/menu.png" alt="Menu" width="360"> <img src="https://raw.githubusercontent.com/apolololo/spotify-wrapped-pc/main/docs/share-card.png" alt="Share card" width="240"> <img src="https://raw.githubusercontent.com/apolololo/spotify-wrapped-pc/main/docs/menu-mcloud.png" alt="Menu with the mcloud theme" width="360">
@@ -95,7 +96,7 @@ Window buttons (minimize, close) or the top left menu gone after removing the mc
 Yearly Rewind only counts what plays in Spotify on the computer where it is installed. To add your phone listening, request your history on your [Spotify privacy page](https://www.spotify.com/account/privacy/) and import the files in **My data, Import**.
 
 ## Installed twice?
-Nothing to do. If both the Marketplace and manual copies are found, the newest one runs by itself (the Marketplace one when versions are equal) and the other stays asleep.
+Nothing to do. If both the Marketplace and manual copies are found, the newest one runs by itself (the Marketplace one when versions are equal) and the other stays asleep. If the extension ever vanishes with both installed, update to the latest version, or delete the manual file and restart Spotify.
 
 ## A version has a problem?
 If a release is faulty, the app can go back to a stable version by itself, and a short notice appears in the menu. Your data is never touched.
@@ -115,6 +116,9 @@ The full commands (turn back on, delete the file) are on the [website](https://a
 
 ## License
 © 2026 justttapo (apolololo). All rights reserved. Free to use and to share the link; no modification, republishing or selling. See [LICENSE](LICENSE).
+
+## More from the same developer
+[Auto Repeat](https://github.com/apolololo/spotify-auto-repeat) is a Spicetify extension that keeps your repeat when you skip a song. It is also listed in the extension's Settings, under My other extensions.
 
 ## Support
 Yearly Rewind is free. If you enjoy it, you can [buy me a coffee](https://buymeacoffee.com/justttapo).
